@@ -16,6 +16,9 @@ no Brasil e na América Latina como fundo.
 | Texto-fonte da turma | `dados/caderno.txt` |
 | Gerador do HTML | `scripts/gerar-deck.mjs` |
 | Conferência “o texto está inteiro?” | `scripts/conferir-texto.mjs` |
+| Roteiro de aula do professor (1 página) | `docs/roteiro-de-aula-professor.md` e `.pdf` |
+| Resumo de aula dos alunos (1 página) | `docs/resumo-de-aula-alunos.md` e `.pdf` |
+| Gerador dos PDFs de uma página | `scripts/gerar-pdf.py` |
 
 O HTML gerado é independente: qualquer navegador abre `index.html`.
 
