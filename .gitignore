@@ -7,3 +7,6 @@ Thumbs.db
 
 # Node
 node_modules/
+
+# Wrangler (Cloudflare Pages) — cache local, não vai para o repositório
+.wrangler/
