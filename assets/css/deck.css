@@ -1,0 +1,479 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   CADERNO NEOEXTRATIVISMO — folha de estilo
+
+   Mesmo design system da proposta do site da RENAP / portal Controle Popular:
+   tokens `--cp-*` em `temas/temas.css`, títulos em Clash Display, corpo em
+   General Sans, raia de bioma à esquerda, casca no topo, telas de 100 vh.
+   O que muda aqui é só o necessário para um caderno de leitura: foto de fundo
+   em tela cheia com véu, trechos em cartão e rubrica de seção.
+
+   Regras respeitadas: piso de 12 px, nada encosta em nada, rolagem dentro da
+   tela, `prefers-reduced-motion` desliga o movimento, impressão legível.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ═══ 1. ESCALA, RITMO E COR DA FAIXA ═════════════════════════════════════ */
+:root {
+  --t-capa: clamp(2rem, 5.8vw, 3.9rem);
+  --t-titulo: clamp(1.6rem, 4.4vw, 2.7rem);
+  --t-secao: clamp(1.9rem, 6vw, 3.4rem);
+  --t-olho: clamp(.8rem, 1.7vw, .86rem);
+  --t-corpo: clamp(1rem, 1.9vw, 1.07rem);
+  --t-peq: clamp(.86rem, 1.8vw, .94rem);
+  --t-min: .8rem;                 /* 12,8 px — acima do piso de 12 px */
+  --t-numero: clamp(2.2rem, 8vw, 3.8rem);
+
+  --e1: 4px; --e2: 8px; --e3: 12px; --e4: 20px; --e5: 32px; --e6: 56px;
+
+  --dur-rapida: 160ms;
+  --dur-tela: 420ms;
+  --curva: cubic-bezier(.2, 0, 0, 1);
+
+  --faixa: 10px;
+  --bioma-1: #f2701d;
+  --bioma-2: #ffc300;
+  --bioma-3: #3a6b35;
+  --bioma-4: #d97724;
+
+  --altura-casca: 64px;
+}
+[data-theme="high-contrast"] { --faixa: 0px; }
+
+/* ═══ 2. BASE ═════════════════════════════════════════════════════════════ */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--cp-bg);
+  color: var(--cp-text);
+  font-size: var(--t-corpo);
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  overflow: hidden;
+  transition: background var(--dur-tela) var(--curva), color var(--dur-tela) var(--curva);
+}
+h1, h2, h3 { margin: 0; line-height: 1.06; letter-spacing: -.018em; font-weight: 600; }
+p { margin: 0; }
+img { max-width: 100%; }
+a { color: var(--cor-link, var(--cp-primary)); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--cp-focus); outline-offset: 3px; border-radius: 4px; }
+
+/* ═══ 3. CASCA: RAIA, TOPO, PROGRESSO ═════════════════════════════════════ */
+.raia { position: fixed; left: 0; top: 0; bottom: 0; width: var(--faixa); z-index: 40; display: flex; flex-direction: column; }
+[data-theme="high-contrast"] .raia { display: none; }
+.raia i { flex: 1; }
+.raia .b1 { background: var(--bioma-1); }
+.raia .b2 { background: var(--bioma-2); }
+.raia .b3 { background: var(--bioma-3); }
+.raia .b4 { background: var(--bioma-4); }
+
+.casca {
+  position: fixed; inset: 0 0 auto var(--faixa); z-index: 30;
+  min-height: var(--altura-casca);
+  display: flex; align-items: center; gap: var(--e3); flex-wrap: wrap;
+  padding: var(--e2) var(--e4);
+  background: color-mix(in srgb, var(--cp-bg) 96%, transparent);
+  border-bottom: 1px solid var(--cp-border);
+  backdrop-filter: blur(10px);
+}
+.casca__marca { display: flex; align-items: baseline; gap: var(--e2); min-width: 0; }
+.casca__marca b {
+  font-family: var(--font-display); font-size: .95rem; font-weight: 600;
+  letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.casca__marca span { font-size: var(--t-min); color: var(--cp-text-soft); white-space: nowrap; }
+.casca .vao { flex: 1; }
+@media (max-width: 900px) {
+  .casca__marca span { display: none; }
+  .casca .vao { display: none; }
+  .casca__link { margin-left: auto; }
+}
+@media (max-width: 560px) {
+  .casca { flex-wrap: nowrap; gap: var(--e2); padding: var(--e2) var(--e3); }
+  .casca__marca { display: none; }
+  .campo-tema label { display: none; }
+  .campo-tema select { max-width: 8.5rem; }
+}
+.casca a.casca__link {
+  font-size: var(--t-peq); color: var(--cp-text-soft); text-decoration: none;
+  min-height: 36px; display: inline-flex; align-items: center; padding: 0 var(--e2);
+  border-radius: 8px;
+}
+.casca a.casca__link:hover { color: var(--cp-primary); }
+.campo-tema { display: flex; align-items: center; gap: var(--e2); }
+.campo-tema label { font-size: var(--t-min); color: var(--cp-text-soft); }
+.campo-tema select {
+  font: inherit; font-family: var(--font-body); font-size: var(--t-min);
+  min-height: 36px; max-width: 10rem;
+  padding: .35rem .6rem .35rem .6rem;
+  color: var(--cp-text); background-color: var(--cp-surface);
+  border: 1px solid var(--cp-border); border-radius: 8px;
+}
+.contador { font-size: var(--t-min); color: var(--cp-text-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.progresso { position: fixed; left: var(--faixa); right: 0; top: 0; height: 3px; z-index: 35; }
+.progresso b { display: block; height: 100%; width: 0; background: var(--cp-primary); transition: width var(--dur-tela) var(--curva); }
+
+/* ═══ 4. TELAS ════════════════════════════════════════════════════════════ */
+.deck { position: fixed; inset: 0; }
+.tela {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; justify-content: flex-start;
+  padding: calc(var(--altura-casca) + var(--e5)) 0 var(--e5) var(--faixa);
+  opacity: 0; visibility: hidden; transform: translateX(22px);
+  transition: opacity var(--dur-tela) var(--curva), transform var(--dur-tela) var(--curva),
+              visibility 0s linear var(--dur-tela);
+  overflow-y: auto; overflow-x: hidden;
+  scrollbar-width: thin;
+}
+.tela[data-ativa="true"] {
+  opacity: 1; visibility: visible; transform: none;
+  transition: opacity var(--dur-tela) var(--curva), transform var(--dur-tela) var(--curva);
+}
+.miolo { width: 100%; max-width: 60rem; margin: auto; padding: 0 var(--e5); flex: 0 0 auto; }
+.estreito { max-width: 46rem; }
+
+/* Tela de leitura: o texto começa sempre na mesma linha, de tela em tela.
+   Centrar faria o olho pular a cada mudança de tamanho do trecho. */
+.tela--trechos { justify-content: flex-start; }
+.tela--trechos .miolo { margin: 0 auto 0; }
+
+.tela[data-ativa="true"] .sobe {
+  animation: sobe var(--dur-tela) var(--curva) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+@keyframes sobe { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* Olho: a etiqueta de seção. Tem texto, não só cor (regra do design system). */
+.olho {
+  display: flex; align-items: center; gap: var(--e2); flex-wrap: wrap;
+  font-size: var(--t-olho); font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--cp-text-soft); margin-bottom: var(--e3);
+}
+.olho::before { content: ""; width: 10px; height: 10px; flex: 0 0 auto; background: var(--cp-accent); border-radius: 2px; }
+.olho:has(.emoji)::before { display: none; }
+.emoji { margin-right: .35em; font-style: normal; }
+
+h1.titulo-capa { font-size: var(--t-capa); font-family: var(--font-display); max-width: 22ch; }
+h2.titulo { font-size: var(--t-titulo); max-width: 26ch; }
+h2.titulo--secao { font-size: var(--t-secao); max-width: 18ch; }
+.resumo { margin-top: var(--e4); color: var(--cp-text-soft); max-width: 52ch; font-size: var(--t-peq); }
+.credito {
+  margin-top: var(--e4); display: inline-flex; align-items: center; gap: var(--e2);
+  font-size: var(--t-peq); color: var(--cp-text-soft);
+}
+.credito::before { content: ""; width: 22px; height: 2px; background: var(--cp-primary); }
+
+/* Rubrica: o subtítulo que veio do caderno (1.2, 1.3, "Territorialidades..."). */
+.rubrica {
+  display: block;
+  margin: 0 0 var(--e4);
+  padding: 2px 0 2px var(--e3);
+  border-left: 3px solid color-mix(in srgb, var(--cp-primary) 70%, transparent);
+  font-size: var(--t-peq); font-weight: 600; line-height: 1.5;
+  color: var(--cp-text);
+  max-width: 62ch;
+}
+.rubrica span {
+  display: inline-block; margin-right: .5em;
+  font-size: var(--t-min); letter-spacing: .1em; text-transform: uppercase;
+  color: var(--cp-primary); font-weight: 700;
+}
+
+/* ═══ 5. TRECHOS ══════════════════════════════════════════════════════════ */
+.excertos { display: grid; gap: var(--e3); max-width: 42rem; }
+.excerto {
+  position: relative;
+  padding: var(--e3) var(--e4) var(--e3) var(--e4);
+  background: color-mix(in srgb, var(--cp-surface) 74%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cp-border) 80%, transparent);
+  border-left: 3px solid var(--cp-primary);
+  border-radius: 0 12px 12px 0;
+  backdrop-filter: blur(10px) saturate(1.04);
+  font-size: var(--t-corpo);
+  line-height: 1.62;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.excerto--destaque {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.6vw, 1.5rem);
+  line-height: 1.32;
+  letter-spacing: -.01em;
+  padding: var(--e4);
+}
+
+.folha {
+  margin-top: var(--e5); padding-top: var(--e3);
+  border-top: 1px solid color-mix(in srgb, var(--cp-border) 70%, transparent);
+  display: flex; justify-content: space-between; gap: var(--e3); flex-wrap: wrap;
+  font-size: var(--t-min); color: var(--cp-text-soft); line-height: 1.45;
+}
+.folha b { color: var(--cp-text); font-weight: 600; }
+.folha a { color: inherit; }
+
+/* ═══ 6. CAPA E ABERTURAS ═════════════════════════════════════════════════ */
+.tela--capa, .tela--secao, .tela--prancha { justify-content: center; }
+/* Janela baixa: capa e abertura encostam no topo e respiram, sem cortar o
+   título nem esconder a autoria atrás da barra. */
+@media (max-height: 620px) {
+  .tela--secao { justify-content: flex-start; }
+  .tela--secao .resumo { display: none; }
+  .tela--capa { justify-content: flex-start; padding-top: calc(var(--altura-casca) + var(--e4)); }
+  .tela--capa .capa-fio { margin: var(--e4) 0 var(--e3); }
+  .tela--capa .capa-autoria { display: none; }
+}
+.tela--capa .miolo { max-width: 56rem; }
+.capa-carimbo {
+  display: inline-flex; align-items: center; gap: var(--e2);
+  font-size: var(--t-min); font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--cp-text-soft); margin-bottom: var(--e4);
+  padding: .3rem .7rem; border: 1px solid var(--cp-border); border-radius: 999px;
+  background: color-mix(in srgb, var(--cp-bg) 55%, transparent);
+}
+.capa-carimbo::before { content: ""; width: 8px; height: 8px; background: var(--cp-primary); border-radius: 50%; }
+.capa-fio { width: 96px; height: 3px; background: var(--cp-primary); margin: var(--e5) 0 var(--e4); }
+.capa-autoria { font-size: var(--t-peq); color: var(--cp-text-soft); line-height: 1.6; }
+.capa-autoria b { color: var(--cp-text); font-weight: 600; }
+
+.secao-numero {
+  font-family: var(--font-display); font-size: var(--t-numero); font-weight: 700;
+  line-height: .9; color: var(--cp-primary); letter-spacing: -.04em; margin-bottom: var(--e3);
+}
+.secao-paginas { font-size: var(--t-peq); color: var(--cp-text-soft); margin-top: var(--e4); }
+
+/* Ficha de quem apresenta: sem foto, para o nome ficar sozinho na tela. */
+.tela--bio { justify-content: flex-start; }
+@media (min-height: 700px) { .tela--bio { justify-content: center; } }
+.tela--bio .titulo { max-width: 22ch; }
+.tela--bio .ficha { margin-top: var(--e4); }
+.tela--bio .ficha li { font-size: var(--t-peq); }
+.tela--bio .ficha li b { font-weight: 700; }
+
+/* ═══ 7. PRANCHA DE FOTOS ═════════════════════════════════════════════════ */
+.prancha { display: grid; gap: var(--e3); grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--e3); }
+@media (min-width: 640px) { .prancha { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.prancha figure { margin: 0; display: grid; gap: 5px; align-content: start; }
+.prancha img {
+  display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover;
+  border-radius: 10px; border: 1px solid var(--cp-border);
+  background: var(--cp-surface-2);
+}
+.prancha figcaption { font-size: var(--t-min); color: var(--cp-text-soft); line-height: 1.35; }
+.prancha figcaption b { display: block; color: var(--cp-text); font-size: var(--t-min); font-weight: 700; }
+.prancha figcaption span { display: block; }
+.prancha figcaption span:last-child { color: color-mix(in srgb, var(--cp-text-soft) 82%, transparent); }
+@media (max-height: 720px) {
+  .tela--prancha .resumo { display: none; }
+  .tela--prancha .prancha img { aspect-ratio: 16 / 10; }
+}
+
+/* ═══ 8. SUMÁRIO E FICHA TÉCNICA ══════════════════════════════════════════ */
+.sumario { list-style: none; margin: var(--e4) 0 0; padding: 0; display: grid; gap: var(--e2); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 640px) { .sumario { grid-template-columns: 1fr; } }
+.sumario a {
+  display: grid; grid-template-columns: auto 1fr auto; gap: var(--e2); align-items: baseline;
+  padding: var(--e3) var(--e3); border-radius: 10px; text-decoration: none;
+  border: 1px solid color-mix(in srgb, var(--cp-border) 70%, transparent);
+  background: color-mix(in srgb, var(--cp-surface) 62%, transparent);
+  color: var(--cp-text);
+  transition: border-color var(--dur-rapida) var(--curva), transform var(--dur-rapida) var(--curva);
+}
+.sumario a:hover, .sumario a:focus-visible { border-color: var(--cp-primary); transform: translateY(-2px); }
+.sumario b { font-family: var(--font-display); font-weight: 600; font-size: .98rem; line-height: 1.25; }
+.sumario small { font-size: var(--t-min); color: var(--cp-text-soft); display: block; margin-top: 2px; }
+.sumario .num { font-family: var(--font-display); color: var(--cp-primary); font-variant-numeric: tabular-nums; font-size: var(--t-peq); }
+.sumario .pos { font-size: var(--t-min); color: var(--cp-text-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.ficha { list-style: none; margin: var(--e4) 0 0; padding: 0; display: grid; gap: var(--e3); }
+.ficha li { position: relative; padding-left: 18px; font-size: var(--t-peq); line-height: 1.55; color: var(--cp-text); }
+.ficha li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 50%; background: var(--cp-primary); }
+.ficha li span { color: var(--cp-text-soft); }
+
+.creditos-fotos {
+  list-style: none; margin: var(--e4) 0 0; padding: 0;
+  display: grid; gap: var(--e2); grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.creditos-fotos li {
+  position: relative; padding-left: 14px;
+  font-size: var(--t-min); line-height: 1.45; color: var(--cp-text-soft);
+}
+.creditos-fotos li::before {
+  content: ""; position: absolute; left: 0; top: .55em;
+  width: 5px; height: 5px; border-radius: 50%; background: var(--cp-primary);
+}
+.creditos-fotos b { color: var(--cp-text); font-weight: 700; }
+@media (max-width: 700px) { .creditos-fotos { grid-template-columns: 1fr; } }
+
+/* ═══ 9. FOTO DE FUNDO ════════════════════════════════════════════════════ */
+/* Duas camadas: a foto (::before) e o véu na cor do tema (::after). A máscara
+   da foto libera o lado direito; o véu protege a coluna de texto à esquerda. */
+.tela::before {
+  content: ""; position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background-image: var(--fundo, none);
+  background-position: 62% center;
+  background-size: cover; background-repeat: no-repeat;
+  filter: brightness(.7) saturate(.95);
+  opacity: var(--fundo-op, .95);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.45) 30%, #000 62%);
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.45) 30%, #000 62%);
+  transition: opacity var(--dur-tela) var(--curva);
+}
+.tela::after {
+  content: ""; position: fixed; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(100deg,
+    color-mix(in srgb, var(--cp-bg) 92%, transparent) 0%,
+    color-mix(in srgb, var(--cp-bg) 84%, transparent) 30%,
+    color-mix(in srgb, var(--cp-bg) 58%, transparent) 62%,
+    color-mix(in srgb, var(--cp-bg) 34%, transparent) 100%);
+}
+.tela .miolo { position: relative; z-index: 3; }
+
+/* Capa e aberturas: a foto vale mais, o texto é curto. */
+.tela--capa, .tela--secao { --fundo-op: 1; }
+.tela--capa::before, .tela--secao::before {
+  -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,.25) 0%, #000 42%);
+  mask-image: linear-gradient(to right, rgba(0,0,0,.25) 0%, #000 42%);
+}
+.tela--capa::after, .tela--secao::after {
+  background: linear-gradient(100deg,
+    color-mix(in srgb, var(--cp-bg) 80%, transparent) 0%,
+    color-mix(in srgb, var(--cp-bg) 62%, transparent) 42%,
+    color-mix(in srgb, var(--cp-bg) 22%, transparent) 100%);
+}
+
+/* Faixa das setas: no computador, o texto não passa por baixo delas. */
+@media (min-width: 761px) {
+  .tela { padding-left: calc(var(--faixa) + 62px); padding-right: 62px; }
+  .tela .miolo { padding: 0 var(--e4); }
+}
+
+/* No celular a foto fica atrás de tudo, com véu mais fechado: a coluna de
+   texto passa a ocupar a largura inteira. */
+@media (max-width: 760px) {
+  .tela::before {
+    background-position: 60% center;
+    opacity: calc(var(--fundo-op, .72) * .8);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.5) 55%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.5) 55%, transparent 100%);
+  }
+  .tela::after {
+    background: linear-gradient(180deg,
+      color-mix(in srgb, var(--cp-bg) 92%, transparent) 0%,
+      color-mix(in srgb, var(--cp-bg) 86%, transparent) 55%,
+      color-mix(in srgb, var(--cp-bg) 70%, transparent) 100%);
+  }
+  .miolo { padding: 0 var(--e4); }
+}
+
+/* ═══ 10. NAVEGAÇÃO ═══════════════════════════════════════════════════════ */
+.setas { position: fixed; inset: 0; z-index: 31; pointer-events: none; }
+.setas__botao {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 56px; height: 56px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 1.4rem; line-height: 1;
+  cursor: pointer; pointer-events: auto;
+  border: 1px solid var(--cp-border);
+  background: var(--cp-primary); color: var(--cp-primary-ink);
+  box-shadow: 0 10px 26px rgb(0 0 0 / .28);
+  transition: transform var(--dur-rapida) var(--curva), opacity var(--dur-rapida) var(--curva);
+}
+.setas__botao:hover { filter: brightness(1.08); transform: translateY(-50%) scale(1.05); }
+.setas__botao:disabled { opacity: .22; cursor: default; }
+#seta-esquerda { left: 14px; }
+#seta-direita { right: 14px; }
+
+/* No celular as setas grandes cobririam o texto: a navegação vai para o
+   rodapé, em botões de 40 px, e o deslize continua valendo. */
+@media (max-width: 760px) {
+  .setas { display: none; }
+}
+.rodape-nav__botoes { display: none; gap: 6px; }
+.rodape-nav__botoes button {
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid var(--cp-border); background: var(--cp-surface);
+  color: var(--cp-text); font-size: 1rem; cursor: pointer;
+}
+.rodape-nav__botoes button:hover { border-color: var(--cp-primary); color: var(--cp-primary); }
+.rodape-nav__botoes button:disabled { opacity: .35; }
+@media (max-width: 760px) {
+  .rodape-nav { padding: 4px var(--e3); }
+  .rodape-nav__botoes { display: inline-flex; }
+  .rodape-nav__conta { display: none; }
+}
+
+.rodape-nav {
+  position: fixed; left: var(--faixa); right: 0; bottom: 0; z-index: 30;
+  display: flex; align-items: center; justify-content: space-between; gap: var(--e3);
+  padding: 6px var(--e4);
+  font-size: var(--t-min); color: var(--cp-text-soft);
+  background: color-mix(in srgb, var(--cp-bg) 82%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--cp-border) 70%, transparent);
+  backdrop-filter: blur(8px);
+}
+.rodape-nav kbd {
+  font-family: var(--font-body); font-size: var(--t-min);
+  border: 1px solid var(--cp-border); border-radius: 4px; padding: 0 5px;
+  background: var(--cp-surface);
+}
+.rodape-nav .vao { flex: 1; }
+.rodape-nav a { color: var(--cp-text-soft); text-decoration: none; }
+.rodape-nav a:hover { color: var(--cp-primary); }
+@media (max-width: 700px) { .rodape-nav .teclas { display: none; } }
+
+/* Rolagem interna: os botões só aparecem quando o texto passa da tela. */
+.rolagem { position: fixed; right: 12px; bottom: 52px; z-index: 32; display: none; flex-direction: column; gap: 6px; }
+.rolagem.mostra { display: flex; }
+.rolagem button {
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid var(--cp-border); background: var(--cp-surface);
+  color: var(--cp-text); font-size: 1rem; cursor: pointer;
+  box-shadow: 0 6px 16px rgb(0 0 0 / .18);
+}
+.rolagem button:hover { border-color: var(--cp-primary); color: var(--cp-primary); }
+
+[hidden] { display: none !important; }
+
+/* ═══ 11. IMPRESSÃO ═══════════════════════════════════════════════════════ */
+@media print {
+  @page { size: A4; margin: 14mm 14mm; }
+  html, body { background: #fff !important; color: #111 !important; overflow: visible; }
+  .raia, .casca, .progresso, .setas, .rodape-nav, .rolagem { display: none !important; }
+  .deck { position: static; }
+  .tela {
+    position: static !important; inset: auto !important;
+    display: block !important; opacity: 1 !important; visibility: visible !important;
+    transform: none !important; overflow: visible !important;
+    padding: 0 0 6mm 0 !important; margin: 0 0 8mm 0 !important;
+    break-after: page; page-break-after: always;
+    border-bottom: 1px solid #ddd;
+  }
+  .tela:last-child { break-after: auto; page-break-after: auto; }
+  .tela::before, .tela::after { display: none !important; }
+  .miolo { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+  h1, h2, h3, .titulo, .titulo--secao, .secao-numero { color: #111 !important; }
+  .titulo--secao { font-size: 22pt !important; }
+  .olho, .rubrica { color: #7a1c0e !important; }
+  .resumo, .excerto, .cap-autoria, .ficha li, .folha, .secao-paginas {
+    color: #222 !important; font-size: 10.5pt !important; line-height: 1.5 !important;
+  }
+  .excerto {
+    background: #faf7f2 !important; border: 1px solid #e0d6c8 !important;
+    border-left: 3px solid #7a1c0e !important; border-radius: 2mm !important;
+    padding: 3mm 4mm !important; margin: 0 0 3mm !important;
+    break-inside: avoid; backdrop-filter: none !important;
+  }
+  .folha { border-top: 0 !important; margin-top: 3mm !important; padding-top: 0 !important; }
+  .prancha { display: block !important; }
+  .prancha figure { display: block; width: 31%; margin: 0 1% 4mm !important; break-inside: avoid; }
+  .prancha img { border: 1px solid #ddd; }
+  .sumario a { display: block !important; padding: 1mm 0 !important; border: 0 !important; background: none !important; }
+  .sumario .pos { float: right; }
+  a { color: #333 !important; text-decoration: none !important; }
+}
+
+/* ═══ 12. MOVIMENTO REDUZIDO ══════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,51 @@
+# As fronteiras do neoextrativismo na América Latina — caderno de leitura
+
+Apresentação em telas do fichamento coletivo da turma **PPGER 2026.2** sobre o livro
+de **Maristella Svampa** (Elefante, 2019), com fotos de exemplos de neoextrativismo
+no Brasil e na América Latina como fundo.
+
+## O que está aqui
+
+| Item | Onde |
+|---|---|
+| Versão final, um arquivo só | `index.html` |
+| Folha de estilo própria | `assets/css/deck.css` |
+| Navegação (setas, teclado, toque, tema) | `assets/js/deck.js` |
+| Fotos já otimizadas | `assets/fotos/*.jpg` |
+| Metadados das fotos (autor, licença, link) | `dados/fotos.json` |
+| Texto-fonte da turma | `dados/caderno.txt` |
+| Gerador do HTML | `scripts/gerar-deck.mjs` |
+| Conferência “o texto está inteiro?” | `scripts/conferir-texto.mjs` |
+
+O HTML gerado é independente: qualquer navegador abre `index.html`.
+
+## Como usar
+
+Abra o arquivo no navegador (duplo clique). Navegue com as setas, com as teclas
+`←`, `→`, `Home`, `End`, `PageUp`, `PageDown`, `espaço`, deslizando o dedo ou
+pelos botões da barra inferior. A tecla `S` volta ao sumário; o endereço guarda
+a tela (`#12`). No canto superior direito há oito temas de cor, incluindo alto
+contraste — a escolha fica gravada no navegador.
+
+## Regras desta edição
+
+- **O caderno aparece na íntegra.** Nenhum parágrafo foi cortado, resumido ou
+  reescrito — inclusive grafias e pontuação originais. A conferência roda assim:
+  `node scripts/conferir-texto.mjs`.
+- **No máximo três trechos por tela**, sempre com corte entre parágrafos.
+- **Repetições:** três passagens aparecem duas vezes no arquivo original
+  (uma terminando em “(p. 30)”, outra em “(Svampa, 2019, p. 30)”); ficam uma vez.
+- **Imagens:** todas vêm do Wikimedia Commons, são ilustrativas do tema e estão
+  creditadas na última tela e no rodapé de cada tela onde aparecem.
+- **Limite do arquivo:** o caderno da turma termina no capítulo 2. A apresentação
+  termina ali também, sem completar o que não foi fichado.
+
+## Reconstruir depois de mexer no texto
+
+```bash
+node scripts/gerar-deck.mjs "caminho/do/caderno.txt"
+node scripts/conferir-texto.mjs
+```
+
+São necessários Node 18+ (só para gerar). O resultado pode ser servido como
+arquivo estático, inclusive no GitHub Pages.
