@@ -117,7 +117,7 @@ const SECOES = {
     id: 'capitulo-2',
     titulo: 'Conflitos socioambientais e linguagem de valorização',
     sobre: 'Capítulo 2 — escalas, fases e as lutas que o modelo encontra.',
-    fotos: ['belo-monte', 'brumadinho-lama', 'atl-2019', 'cerro-de-pasco']
+    fotos: ['mab-assembleia', 'mab-vista-aerea-1', 'mab-vista-aerea-2', 'mab-ato', 'mab-atingidos', 'mab-itinga', 'mab-ato-amazonia', 'atl-2019']
   }
 };
 
@@ -142,14 +142,16 @@ function fotoDaSecao() {
   const lista = SECOES[secao].fotos;
   const f = lista[indiceFoto % lista.length];
   indiceFoto++;
-  return f;
+  return f || null;
 }
 
 function abreSecao(nome) {
   const cfg = SECOES[nome];
   secao = nome;
   rubrica = null;
-  indiceFoto = telas.length % 4;
+  /* O índice começa em 1 porque a própria abertura já usa a primeira foto
+     da lista — assim nenhuma tela repete a imagem imediatamente anterior. */
+  indiceFoto = 1;
   telas.push({
     tipo: 'secao',
     chave: cfg.id,
@@ -239,10 +241,10 @@ const PRANCHAS = {
     fotos: ['soja', 'eucalipto-estrada', 'reduc', 'porto-santos']
   },
   'prancha-3': {
-    olho: 'Onde a conta chega',
-    titulo: 'Territórios e resistências',
-    resumo: 'A cidade escavada, a lama, a usina e a marcha indígena. O conflito não é acidente: é o modo de funcionamento.',
-    fotos: ['cerro-de-pasco', 'brumadinho-lama', 'belo-monte', 'atl-2019']
+    olho: 'Territórios',
+    titulo: 'Territórios onde isso acontece',
+    resumo: 'A usina na Amazônia, a cidade escavada pelo minério, a lama do desastre e a refinaria ao lado da comunidade.',
+    fotos: ['belo-monte', 'cerro-de-pasco', 'brumadinho-lama', 'reduc']
   }
 };
 
@@ -264,7 +266,11 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 function creditoFoto(chave) {
   const f = FOTOS[chave];
   if (!f) return '';
-  return `<span class="credito-foto">Foto: <a href="${esc(f.pagina)}" target="_blank" rel="noopener">${esc(f.autor)}</a> / ${esc(f.licenca)} — ${esc(f.local)}</span>`;
+  /* Sem página de origem (acervo do próprio movimento), o crédito sai sem link. */
+  const quem = f.pagina
+    ? `<a href="${esc(f.pagina)}" target="_blank" rel="noopener">${esc(f.autor)}</a>`
+    : esc(f.autor);
+  return `<span class="credito-foto">Foto: ${quem} / ${esc(f.licenca)} — ${esc(f.local)}</span>`;
 }
 
 function folha(extraDireita) {
@@ -332,7 +338,7 @@ function telaNota() {
       <li><b>Nada foi reescrito.</b> <span>Os trechos são a transcrição literal do arquivo da turma, inclusive a grafia e a pontuação originais.</span></li>
       <li><b>Até três trechos por tela.</b> <span>O corte acontece sempre entre parágrafos — nenhuma frase fica pela metade.</span></li>
       <li><b>${repetidos} passagens repetidas</b> <span>no próprio arquivo aparecem uma vez só. A ficha técnica registra quais.</span></li>
-      <li><b>As fotos são ilustrativas</b> <span>do tema — mineração no Chile, na Colômbia e no Peru; lítio na Argentina; barragem de rejeitos em Minas Gerais; eucalipto e soja no Brasil; refino e porto. Vêm do Wikimedia Commons, com autor e licença creditados em cada tela.</span></li>
+      <li><b>As fotos são ilustrativas</b> <span>do tema — mineração no Chile, na Colômbia e no Peru; lítio na Argentina; barragem de rejeitos em Minas Gerais; eucalipto e soja no Brasil; refino e porto. Vêm do Wikimedia Commons ou do acervo do <b>MAB — Movimento dos Atingidos por Barragens</b>, com autor e licença creditados em cada tela.</span></li>
       <li><b>O caderno termina no capítulo 2.</b> <span>Esta leitura termina onde o arquivo termina, sem inventar o que falta.</span></li>
     </ul>
     ${folha(creditoFoto('soja'))}
@@ -446,7 +452,7 @@ function telaCreditos() {
     <ul class="ficha sobe" style="--i:2">
       <li><b>Texto:</b> <span>“Caderno Coletivo Turma PPGER 2026_2”, fichamento de <i>As fronteiras do neoextrativismo na América Latina</i>, de Maristella Svampa (Elefante, 2019). Transcrição literal; nenhuma frase foi reescrita.</span></li>
       <li><b>Repetições:</b> <span>${repetidos} passagens apareciam duas vezes no arquivo (uma com “(p. 30)”, outra com “(Svampa, 2019, p. 30)”) e foram exibidas uma vez.</span></li>
-      <li><b>Imagens:</b> <span>fotos de acervos livres do Wikimedia Commons, usadas como ilustração do tema — não documentam, necessariamente, o caso citado no trecho ao lado. Autoria e licença em cada tela e na lista seguinte.</span></li>
+      <li><b>Imagens:</b> <span>fotos ilustrativas do tema, de duas origens: o acervo livre do Wikimedia Commons (autor, licença e link em cada tela e na lista seguinte) e o acervo do <b>MAB — Movimento dos Atingidos por Barragens</b>, cedido para esta apresentação e usado nas partes sobre conflitos, resistências e movimentos sociais.</span></li>
       <li><b>Design:</b> <span>design system do Controle Popular e da proposta do site da RENAP (MIT): tokens <code>--cp-*</code>, Clash Display e General Sans, raia de bioma e casca de navegação.</span></li>
       <li><b>Código:</b> <span>HTML, CSS e JavaScript sem dependência externa; fonte do caderno e gerador no repositório.</span></li>
     </ul>
@@ -456,14 +462,19 @@ function telaCreditos() {
 }
 
 function telaFotografias() {
-  const itens = Object.values(FOTOS).map(f => `
-      <li><b>${esc(f.local)}</b> — ${esc(f.legenda)} Foto: <a href="${esc(f.pagina)}" target="_blank" rel="noopener">${esc(f.autor)}</a>, ${esc(f.licenca)}.</li>`).join('');
+  const itens = Object.values(FOTOS).map(f => {
+    const quem = f.pagina
+      ? `<a href="${esc(f.pagina)}" target="_blank" rel="noopener">${esc(f.autor)}</a>, ${esc(f.licenca)}`
+      : `${esc(f.autor)}, ${esc(f.licenca)} (acervo cedido)`;
+    return `
+      <li><b>${esc(f.local)}</b> — ${esc(f.legenda)} Foto: ${quem}.</li>`;
+  }).join('');
   return `
 <section class="tela" aria-label="Fotografias e licenças">
   <div class="miolo">
     <p class="olho sobe" style="--i:0">Fotografias</p>
     <h2 class="titulo sobe" style="--i:1">De onde vem cada imagem</h2>
-    <p class="resumo sobe" style="--i:2">Todas do Wikimedia Commons. O link abre a página do arquivo original, com a licença completa.</p>
+    <p class="resumo sobe" style="--i:2">Wikimedia Commons com autor, licença e link. As fotos do acervo do MAB foram cedidas para esta apresentação.</p>
     <ul class="creditos-fotos sobe" style="--i:3">${itens}</ul>
   </div>
 </section>`;

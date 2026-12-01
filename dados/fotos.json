@@ -126,5 +126,68 @@
     "autor": "INPE / OBT",
     "licenca": "CC BY-SA 2.0",
     "pagina": "https://commons.wikimedia.org/wiki/File:Burn_scar_at_Colniza,_Mato_Grosso_State.jpg"
+  },
+  "mab-ato": {
+    "arquivo": "assets/fotos/mab-ato.jpg",
+    "local": "Ato do MAB",
+    "legenda": "Mobilização de atingidos e atingidas por barragens em ato público.",
+    "autor": "MAB",
+    "licenca": "acervo do movimento",
+    "pagina": "",
+    "credito": "Foto: Acervo MAB — Movimento dos Atingidos por Barragens"
+  },
+  "mab-itinga": {
+    "arquivo": "assets/fotos/mab-itinga.jpg",
+    "local": "Base do MAB",
+    "legenda": "Registro de atividade de base do movimento.",
+    "autor": "MAB",
+    "licenca": "acervo do movimento",
+    "pagina": "",
+    "credito": "Foto: Acervo MAB — Movimento dos Atingidos por Barragens"
+  },
+  "mab-vista-aerea-1": {
+    "arquivo": "assets/fotos/mab-vista-aerea-1.jpg",
+    "local": "Território visto de cima",
+    "legenda": "Imagem aérea de acompanhamento de área atingida (drone).",
+    "autor": "MAB",
+    "licenca": "acervo do movimento",
+    "pagina": "",
+    "credito": "Foto: Acervo MAB — Movimento dos Atingidos por Barragens"
+  },
+  "mab-vista-aerea-2": {
+    "arquivo": "assets/fotos/mab-vista-aerea-2.jpg",
+    "local": "Território visto de cima",
+    "legenda": "Imagem aérea de acompanhamento de área atingida (drone).",
+    "autor": "MAB",
+    "licenca": "acervo do movimento",
+    "pagina": "",
+    "credito": "Foto: Acervo MAB — Movimento dos Atingidos por Barragens"
+  },
+  "mab-assembleia": {
+    "arquivo": "assets/fotos/mab-assembleia.jpg",
+    "local": "Assembleia",
+    "legenda": "Reunião de atingidos e atingidas por barragens.",
+    "autor": "MAB",
+    "licenca": "acervo do movimento",
+    "pagina": "",
+    "credito": "Foto: Acervo MAB — Movimento dos Atingidos por Barragens"
+  },
+  "mab-ato-amazonia": {
+    "arquivo": "assets/fotos/mab-ato-amazonia.jpg",
+    "local": "Dia da Amazônia, 2025",
+    "legenda": "Ato público pelo Dia da Amazônia, setembro de 2025.",
+    "autor": "MAB",
+    "licenca": "acervo do movimento",
+    "pagina": "",
+    "credito": "Foto: Acervo MAB — Movimento dos Atingidos por Barragens"
+  },
+  "mab-atingidos": {
+    "arquivo": "assets/fotos/mab-atingidos.jpg",
+    "local": "Participantes",
+    "legenda": "Atingidos e atingidas em atividade do MAB.",
+    "autor": "MAB",
+    "licenca": "acervo do movimento",
+    "pagina": "",
+    "credito": "Foto: Acervo MAB — Movimento dos Atingidos por Barragens"
   }
 }
