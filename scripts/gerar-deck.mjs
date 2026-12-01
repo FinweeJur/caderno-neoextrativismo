@@ -19,6 +19,12 @@ const FOTOS = JSON.parse(fs.readFileSync(path.join(RAIZ, 'dados', 'fotos.json'),
 const LIMITE_CHARS = 680;   // por tela: três trechos ainda cabem no celular
 const MAX_TRECHOS = 3;
 
+/* Endereços e pessoas do curso — aparecem na capa, na ficha e nos créditos. */
+const SITE = 'https://fronteirasneoextrativismo.pages.dev';
+const DISCIPLINA = 'História Contemporânea da América Latina · Graduação em História — UFVJM';
+const PROFESSOR = 'Prof. Dr. Alessandro Peregalli';
+const ACADEMIA = 'https://ufvjm.academia.edu/AlessandroPeregalli';
+
 const norm = s => s.toLowerCase().replace(/[“”"«»]/g, '').replace(/\s+/g, ' ').replace(/[.,;:]+$/, '').trim();
 const inicio = s => norm(s).slice(0, 120);
 
@@ -285,28 +291,29 @@ function telaCapa() {
     <h1 class="titulo-capa sobe" style="--i:1">As fronteiras do neoextrativismo na América Latina</h1>
     <div class="capa-fio sobe" style="--i:2"></div>
     <p class="resumo sobe" style="--i:3">Conflitos socioambientais, giro ecoterritorial e novas dependências. Fichamento do livro de Maristella Svampa, trecho por trecho, com imagens de mineração, barragens, monocultura e petróleo na América Latina.</p>
-    <p class="capa-autoria sobe" style="--i:4"><b>Maristella Svampa</b> · tradução de Ligia Azevedo · São Paulo: Elefante, 2019<br />Leitura integral do caderno da turma, em ${trechos.length} trechos.<br />Apresentação de <b>Artur Freixedas Colito</b>.</p>
-    <p class="folha sobe" style="--i:5"><span><b>Use as setas</b>, o teclado ou deslize o dedo.</span><span>${creditoFoto('chuquicamata')}</span></p>
+    <p class="capa-autoria sobe" style="--i:4"><b>Maristella Svampa</b> · tradução de Ligia Azevedo · São Paulo: Elefante, 2019<br />Leitura integral do caderno da turma, em ${trechos.length} trechos.<br />Condução: <b>Artur Colito</b> — MAB, PPGER-UFVJM/CAPES, RENAP, CNDH.</p>
+    <p class="folha sobe" style="--i:5"><span><b>Use as setas</b>, o teclado ou deslize o dedo.</span><span><b>${esc(SITE)}</b> · ${creditoFoto('chuquicamata')}</span></p>
   </div>
 </section>`;
 }
 
 function telaBiografia() {
   return `
-<section class="tela tela--bio" aria-label="Quem apresenta o caderno">
+<section class="tela tela--bio" aria-label="Quem conduz esta aula">
   <div class="miolo estreito">
-    <p class="olho sobe" style="--i:0">Quem apresenta</p>
-    <h2 class="titulo sobe" style="--i:1">Artur Freixedas Colito</h2>
-    <p class="resumo sobe" style="--i:2">Autor do fichamento e responsável pela aula.</p>
+    <p class="olho sobe" style="--i:0">Quem conduz</p>
+    <h2 class="titulo sobe" style="--i:1">Artur Colito</h2>
+    <p class="resumo sobe" style="--i:2">${esc(DISCIPLINA)} — aula em estágio de docência pelo PPGER-UFVJM/CAPES, com o fichamento coletivo da turma PPGER 2026.2.</p>
     <ul class="ficha sobe" style="--i:3">
+      <li>Mestrando em Estudos Rurais na <b>UFVJM</b> e bolsista <b>CAPES</b>, em estágio de docência nesta disciplina.</li>
       <li>Integrante do Coletivo de Direitos Humanos do <b>MAB — Movimento dos Atingidos por Barragens</b>.</li>
-      <li>Mestrando em Estudos Rurais na <b>UFVJM</b> e bolsista <b>CAPES</b>.</li>
       <li>Especialista em <b>Direitos Humanos, Difusos e Coletivos</b>.</li>
       <li>Membro consultor da <b>Comissão Nacional de Direitos Humanos da OAB</b>.</li>
       <li>Integra a <b>RENAP — Rede Nacional de Advogadas/os Populares</b>.</li>
       <li><b>Comissão Terra e Água</b> do Conselho Nacional de Direitos Humanos — <b>CNDH</b>.</li>
     </ul>
-    <p class="folha"><span><b>Caderno coletivo</b> · Turma PPGER 2026.2</span><span>Svampa (2019)</span></p>
+    <p class="resumo sobe" style="--i:4"><b>Professor da disciplina:</b> ${esc(PROFESSOR)} — currículo em <b>${esc(ACADEMIA)}</b></p>
+    <p class="folha"><span><b>Contato:</b> artur.colito@ufvjm.edu.br · instagram.com/arturcolito</span><span><b>Slides:</b> ${esc(SITE)}</span></p>
   </div>
 </section>`;
 }
@@ -323,6 +330,7 @@ function telaFicha() {
       <li><b>Citação narrativa:</b> <span>Svampa (2019)</span></li>
     </ul>
     <p class="resumo sobe" style="--i:3">O caderno é um fichamento de turma: reúne paráfrases e citações diretas do livro, com a página indicada no fim de cada passagem, como no original.</p>
+    <p class="resumo sobe" style="--i:4"><b>${esc(DISCIPLINA)}</b><br />Professor: ${esc(PROFESSOR)} — <b>${esc(ACADEMIA)}</b></p>
     ${folha(creditoFoto('litio-argentina'))}
   </div>
 </section>`;
