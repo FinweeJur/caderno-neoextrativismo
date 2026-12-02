@@ -18,7 +18,6 @@ export const CORTES = [
   'Por fim, o Cáp. 5 aborda do contexto geopolítico',
   /* Telas de um cartão só, com ideia repetida em outra tela. */
   'Henri Lefebvre diz sobre dialética do capital',
-  '4º lugar - O Neoextrativismo nos dá uma janela',
   'Trata das diferentes escalas e histórico do neoextrativismo',
   '32% dos investimentos planejados na IIRSA'
 ];

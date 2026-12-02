@@ -14,7 +14,7 @@
 
 ## 2. Abertura — 3 min (telas 1–4)
 
-Apresentar quem conduz a aula e de onde vem o fichamento: trabalho coletivo da turma, publicado trecho por trecho, em edição de aula — oito parágrafos ficam de fora e o arquivo completo segue no repositório. A referência do livro e o contrato de leitura (nada foi reescrito nos trechos publicados; de um a cinco trechos por tela) ficam no apêndice final, para consulta.
+Apresentar quem conduz a aula e de onde vem o fichamento: trabalho coletivo da turma, publicado trecho por trecho, em edição de aula - sete parágrafos ficam de fora e o arquivo completo segue no repositório. A referência do livro e o contrato de leitura (nada foi reescrito nos trechos publicados; de um a cinco trechos por tela) ficam no apêndice final, para consulta.
 
 ## 3. Apresentação e Introdução — 7 min (telas 5–11)
 

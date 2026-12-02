@@ -102,6 +102,9 @@ let ultimo = '';
 let cortados = 0;
 for (const b of blocos) {
   if (cortado(b.texto)) { cortados++; ultimo = ''; continue; }
+  /* O 4º lugar do capítulo 1 é rubricado no arquivo, mas precisa dividir a
+     tela com o 3º: vira trecho e entra como cartão no fim daquela tela. */
+  if (b.tipo === 'rubrica' && /^4º\s*lugar/i.test(b.texto)) b.tipo = 'p';
   if (b.tipo === 'p') {
     if (b.texto.length > 120 && inicio(b.texto) === inicio(ultimo)) {
       repetidos++;
@@ -512,6 +515,7 @@ function renderRubrica(texto) {
    expressões do livro, não de palavras soltas — negrito em tudo vira ruído. */
 const CONCEITOS = [
   '+ extrativismo = − democracia', '+ extrativismo = - democracia',
+  '4º lugar',
   'neoextrativismo', 'extrativismo', 'extrativismos', 'extrativista',
   'consenso das commodities', 'consenso dos commodities', 'commodities', 'commodity',
   'ilusão desenvolvimentista', 'desenvolvimento', 'desenvolvimentismo',
@@ -531,8 +535,7 @@ const CONCEITOS = [
   'governos progressistas', 'esquerda progressista', 'projeto progressista',
   'progressismo', 'progressista', 'progressistas', 'novas dependências',
   'superexploração', 'divisão internacional do trabalho', 'padrão latinoamericano',
-  'padrão latino-americano', 'policentrismo', 'território', 'territórios',
-  'territorial', 'territorialidade', 'grilagem de terras', 'grilagem',
+  'padrão latino-americano', 'policentrismo', 'território', 'territórios',  'territorial', 'territorialidade', 'grilagem de terras', 'grilagem',
   'povos originários', 'povos indígenas', 'movimentos indígenas',
   'necropolítica', 'psicopolítica', 'cosmopolítica', 'IIRSA', 'COSIPLAN',
   'integração regional', 'capitalismo'
