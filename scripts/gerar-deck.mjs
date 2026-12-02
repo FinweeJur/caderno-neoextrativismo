@@ -174,7 +174,7 @@ const SECOES = {
     id: 'capitulo-2',
     titulo: 'Conflitos socioambientais e linguagem de valorização',
     sobre: 'Capítulo 2 — escalas, fases e as lutas que o modelo encontra.',
-    fotos: ['mab-assembleia', 'mab-vista-aerea-1', 'mab-vista-aerea-2', 'mab-ato', 'soja-santa-fe']
+    fotos: ['mab-assembleia', 'mab-vista-aerea-1', 'mab-vista-aerea-2', 'mab-ato', 'soja-formosa']
   }
 };
 
