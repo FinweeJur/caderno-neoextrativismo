@@ -55,14 +55,6 @@
     "licenca": "CC BY-SA 3.0",
     "pagina": "https://commons.wikimedia.org/wiki/File:Eucaliptal_Aracruz.JPG"
   },
-  "soja": {
-    "arquivo": "assets/fotos/soja.jpg",
-    "local": "Novo Barreiro, RS",
-    "legenda": "Lavoura de soja em Novo Barreiro, Rio Grande do Sul.",
-    "autor": "Lucas Friederich",
-    "licenca": "CC BY-SA 4.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Panta%C3%A7%C3%A3o_de_Soja_em_Novo_Barreiro.jpg"
-  },
   "atacama": {
     "arquivo": "assets/fotos/atacama.jpg",
     "local": "Salar de Atacama, Chile",
@@ -118,14 +110,6 @@
     "autor": "HighVoltage 5576",
     "licenca": "CC BY-SA 4.0",
     "pagina": "https://commons.wikimedia.org/wiki/File:Cerro_de_Pasco_ruins.jpg"
-  },
-  "colniza": {
-    "arquivo": "assets/fotos/colniza.jpg",
-    "local": "Colniza, MT",
-    "legenda": "Cicatriz de queimada em Colniza (MT), imagem de satélite.",
-    "autor": "INPE / OBT",
-    "licenca": "CC BY-SA 2.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Burn_scar_at_Colniza,_Mato_Grosso_State.jpg"
   },
   "mab-ato": {
     "arquivo": "assets/fotos/mab-ato.jpg",
@@ -190,14 +174,6 @@
     "pagina": "",
     "credito": "Foto: Acervo MAB — Movimento dos Atingidos por Barragens"
   },
-  "itaipu": {
-    "arquivo": "assets/fotos/itaipu.jpg",
-    "local": "Usina de Itaipu, PR",
-    "legenda": "Usina Hidroelétrica Itaipu Binacional, rio Paraná.",
-    "autor": "Deni Williams",
-    "licenca": "CC BY 2.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Usina_Hidroeletrica_Itaipu_Binacional_-_Itaipu_Dam_(17174796329).jpg"
-  },
   "soja-pampa": {
     "arquivo": "assets/fotos/soja-pampa.jpg",
     "local": "Cultivo de soja, Argentina",
@@ -237,5 +213,173 @@
     "autor": "Fabio Pontes / Amazônia Real",
     "licenca": "CC BY 2.0",
     "pagina": "https://commons.wikimedia.org/wiki/File:Draga_de_garimpo_apreendida_no_rio_Jandiatuba._(Foto_Fabio_Pontes_Amaz%C3%B4nia_Real)_(36899135654).jpg"
+  },
+  "amazonia-aerea": {
+    "arquivo": "assets/fotos/amazonia-aerea.jpg",
+    "local": "Amazônia",
+    "legenda": "Vista aérea de um rio da floresta amazônica, entremeado de mata fechada.",
+    "autor": "lubasi",
+    "licenca": "CC BY-SA 2.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Amazon_Rainforest.jpg"
+  },
+  "mina-orbita": {
+    "arquivo": "assets/fotos/mina-orbita.jpg",
+    "local": "Chuquicamata, Chile",
+    "legenda": "A cava de Chuquicamata fotografada do espaço.",
+    "autor": "Alexander Gerst",
+    "licenca": "CC BY-SA 2.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Chuquicamata_copper_mine_-_Chuquicamata-Kupfermine.jpg"
+  },
+  "chuquicamata-2": {
+    "arquivo": "assets/fotos/chuquicamata-2.jpg",
+    "local": "Chuquicamata, Chile",
+    "legenda": "As bancadas da mina de cobre de Chuquicamata, em Calama.",
+    "autor": "Reinhard Jahn",
+    "licenca": "CC BY-SA 2.0 de",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Chuquicamata-002.jpg"
+  },
+  "fundao": {
+    "arquivo": "assets/fotos/fundao.jpg",
+    "local": "Mariana, MG",
+    "legenda": "A barragem de Fundão destruída e os rejeitos que desceram o vale.",
+    "autor": "PhotoBilliam",
+    "licenca": "CC0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Barragem_de_Fund%C3%A3o_Destru%C3%ADda.jpg"
+  },
+  "sewell": {
+    "arquivo": "assets/fotos/sewell.jpg",
+    "local": "Sewell, Chile",
+    "legenda": "A cidade-operária de Sewell, junto à mina de El Teniente.",
+    "autor": "Hiroki Ogawa",
+    "licenca": "CC BY 3.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Mine_Sewell_Chile_-_panoramio.jpg"
+  },
+  "sobrevoo-rondonia": {
+    "arquivo": "assets/fotos/sobrevoo-rondonia.jpg",
+    "local": "Rondônia",
+    "legenda": "Área desmatada vista de avião, em Rondônia.",
+    "autor": "Amazônia Real from Manaus AM, Brasil",
+    "licenca": "CC BY 2.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:SOBREVVO_EM_RONDONIA_DIA_07-08-2020_(FOTO_BRUNO_KELLY)_(2)_(50224611837).jpg"
+  },
+  "no-al-litio": {
+    "arquivo": "assets/fotos/no-al-litio.jpg",
+    "local": "Salinas Grandes, Argentina",
+    "legenda": "Placa contra a mineração de lítio nas Salinas Grandes, em Jujuy.",
+    "autor": "Wikiarchivista",
+    "licenca": "CC BY-SA 4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Salinas_Grandes,_Jujuy._%22No_al_litio%22_01.jpg"
+  },
+  "queimada": {
+    "arquivo": "assets/fotos/queimada.jpg",
+    "local": "Amazônia",
+    "legenda": "Fogo e fumaça em área de floresta, na estação seca.",
+    "autor": "Amazônia Real from Manaus AM, Brasil",
+    "licenca": "CC BY 2.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Desmatamento_e_Queimdas_2020_(50223713028).jpg"
+  },
+  "queimada-2": {
+    "arquivo": "assets/fotos/queimada-2.jpg",
+    "local": "Amazônia",
+    "legenda": "Fumaça de queimada sobre a floresta amazônica.",
+    "autor": "Amazônia Real from Manaus AM, Brasil",
+    "licenca": "CC BY 2.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Desmatamento_e_Queimdas_2020_(50223721263).jpg"
+  },
+  "eucalipto-itabira": {
+    "arquivo": "assets/fotos/eucalipto-itabira.jpg",
+    "local": "Itabira, MG",
+    "legenda": "Eucaliptos às margens da MG-434, em Itabira.",
+    "autor": "HVL",
+    "licenca": "CC BY 3.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Planta%C3%A7%C3%A3o_de_eucalipto_%C3%A0s_margens_da_MG-434_em_Itabira_MG.JPG"
+  },
+  "carvao-trem": {
+    "arquivo": "assets/fotos/carvao-trem.jpg",
+    "local": "La Guajira, Colômbia",
+    "legenda": "Trem carregado de carvão da mina do Cerrejón.",
+    "autor": "Carlos A. Revelo",
+    "licenca": "CC BY-SA 3.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Transportando_carb%C3%B3n_de_la_mina_del_Cerrej%C3%B3n_-_panoramio.jpg"
+  },
+  "porto-suape": {
+    "arquivo": "assets/fotos/porto-suape.jpg",
+    "local": "Suape, PE",
+    "legenda": "Guindastes e contêineres no porto de Suape.",
+    "autor": "Complexo Industrial Portuário de Suape",
+    "licenca": "CC BY-SA 2.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Navio_de_cont%C3%AAineres_nem_opera%C3%A7%C3%A3o_no_TECON_(34157447141).jpg"
+  },
+  "cana-mata": {
+    "arquivo": "assets/fotos/cana-mata.jpg",
+    "local": "Brasil",
+    "legenda": "Canavial com mata ao fundo.",
+    "autor": "Tarciso Leão",
+    "licenca": "CC BY 2.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Mata_Atl%C3%A2ntica_em_usina_de_cana-de-a%C3%A7%C3%BAcar.jpg"
+  },
+  "salar-satelite": {
+    "arquivo": "assets/fotos/salar-satelite.jpg",
+    "local": "Salar de Atacama, Chile",
+    "legenda": "As lagoas de evaporação do lítio no Salar de Atacama, vistas do espaço.",
+    "autor": "Coordenação-Geral de Observação da Terra/INPE",
+    "licenca": "CC BY-SA 2.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Salar_de_Atacama,_Chile.jpg"
+  },
+  "salinas-02": {
+    "arquivo": "assets/fotos/salinas-02.jpg",
+    "local": "Salinas Grandes, Argentina",
+    "legenda": "Caminho sobre a crosta de sal das Salinas Grandes, em Jujuy.",
+    "autor": "Wikiarchivista",
+    "licenca": "CC BY-SA 4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Salinas_Grandes,_Jujuy._%22No_al_litio%22_02.jpg"
+  },
+  "colheita-soja": {
+    "arquivo": "assets/fotos/colheita-soja.jpg",
+    "local": "Rondonópolis, MT",
+    "legenda": "Colheita de soja no cerrado de Mato Grosso.",
+    "autor": "Roosevelt Pinheiro/ABr",
+    "licenca": "CC BY 3.0 br",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Ronodon%C3%B3polis_colheita_soja_(Roosevelt_Pinheiro)_28mar09.jpg"
+  },
+  "boiada-2": {
+    "arquivo": "assets/fotos/boiada-2.jpg",
+    "local": "Brasil",
+    "legenda": "Boiada na estrada, no interior do Brasil.",
+    "autor": "Carlos Scorzato",
+    "licenca": "CC BY-SA 3.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Boiada.JPG"
+  },
+  "carajas-7": {
+    "arquivo": "assets/fotos/carajas-7.jpg",
+    "local": "Pará",
+    "legenda": "Trem de minério na Estrada de Ferro Carajás.",
+    "autor": "Fernando Santos Cunha Filho",
+    "licenca": "CC BY 3.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Estrada_de_Ferro_Carajas_7.jpg"
+  },
+  "rio-sao-francisco": {
+    "arquivo": "assets/fotos/rio-sao-francisco.jpg",
+    "local": "Xique-Xique, BA",
+    "legenda": "O rio São Francisco ao pôr do sol, em Xique-Xique.",
+    "autor": "Webysther",
+    "licenca": "CC BY-SA 4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Webysther_20150906183737_-_Rio_S%C3%A3o_Francisco,_Xique-xique_-_Bahia.jpg"
+  },
+  "salar-hombre": {
+    "arquivo": "assets/fotos/salar-hombre.jpg",
+    "local": "Salar del Hombre Muerto, Argentina",
+    "legenda": "Piscinas de evaporação da mineração de lítio no Salar del Hombre Muerto.",
+    "autor": "Coordenação-Geral de Observação da Terra/INPE",
+    "licenca": "CC BY-SA 2.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Lithium_Mining_at_Salar_del_Hombre_Muerto,_Argentina.jpg"
+  },
+  "porto-navio": {
+    "arquivo": "assets/fotos/porto-navio.jpg",
+    "local": "Suape, PE",
+    "legenda": "Navio de contêineres atracado no porto de Suape.",
+    "autor": "Complexo Industrial Portuário de Suape",
+    "licenca": "CC BY-SA 2.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:NAVIO_PORTA-CONT%C3%8AINERES.jpg"
   }
 }

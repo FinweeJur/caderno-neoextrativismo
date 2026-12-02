@@ -35,4 +35,7 @@ E no navegador, em 390 px e em 700×520:
 - `assets/css/deck.css` usa os tokens `--cp-*` de `temas/temas.css`, iguais aos
   do portal Controle Popular e da proposta da RENAP.
 - Telas: capa → biografia → referência → como ler → prancha → sumário →
-  quatro partes → fim → créditos → fotografias.
+  quatro partes → fim → perguntas → créditos → fotografias (duas telas).
+- Cada foto de fundo aparece **uma vez só** no caderno: o gerador registra as
+  chaves usadas e para com erro se uma imagem fosse repetir. As listas de
+  `SECOES` têm exatamente o número de telas de cada parte.

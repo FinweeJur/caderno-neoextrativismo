@@ -106,56 +106,55 @@ const SECOES = {
     titulo: 'Apresentação',
     sobre: 'Texto de José Correa Leite para a edição brasileira.',
     /* Cada tela uma imagem diferente da paisagem citada no texto: barragem,
-       fogo na floresta, monocultura, mineração e pecuária. */
-    fotos: ['brumadinho-aerea', 'colniza', 'eucalipto-es', 'cerrejon', 'gado']
+       fronteira desmatada, monocultura, mineração e pecuária. */
+    fotos: ['brumadinho-aerea', 'sobrevoo-rondonia', 'eucalipto-es', 'cerrejon', 'gado']
   },
   'Introdução': {
     id: 'introducao',
     titulo: 'Introdução',
     sobre: 'Maristella Svampa apresenta o argumento do livro.',
+    /* Cinco telas, cinco imagens: o boom das commodities, a soja colhida, a
+       cana, o porto de exportação. */
     fotos: [
-      'chuquicamata',    // cobre no Chile
-      'porto-santos',    // exportação
-      'soja',            // grão
-      'cana',            // cana-de-açúcar
-      'atacama',         // lítio no Chile
-      'litio-argentina', // lítio na Argentina
-      'tucurui',         // barragem
-      'garimpo',         // ouro
-      'belo-monte',      // hidrelétrica
-      'eucalipto-es'     // monocultura de árvore
+      'salar-hombre',  // lítio na Argentina, abertura
+      'porto-navio',   // exportação de contêineres
+      'colheita-soja', // grão colhido
+      'cana-mata',     // cana-de-açúcar
+      'porto-suape'    // infraestrutura de exportação
     ]
   },
   'Capítulo 1': {
     id: 'capitulo-1',
     titulo: 'Extrativismo e neoextrativismo',
     sobre: 'Capítulo 1 — o conceito, o consenso das commodities e a ilusão desenvolvimentista.',
-    /* Uma imagem por trecho, na ordem do que está sendo dito: minério,
-       energia, terra, floresta, água, exportação. A lista cobre todas as telas
-       do capítulo para nenhuma foto voltar logo depois de aparecer. */
+    /* Uma imagem por trecho, na ordem do que está sendo dito. São 24 telas,
+       então a lista tem 24 chaves — e nenhuma delas se repete em outra parte
+       do caderno. */
     fotos: [
-      'litio-argentina',   // lítio (Argentina)
-      'belo-monte',        // hidrelétrica na Amazônia
-      'tucurui',           // outra barragem, outro rio
-      'itaipu',            // binacional no Paraná
+      'mina-orbita',       // 1.1 a cava vista do espaço
+      'belo-monte',        // barragem no Xingu
+      'tucurui',           // água e energia
+      'carvao-trem',       // carvão de exportação
       'eucalipto-estrada', // monocultura de árvore
-      'eucalipto-es',      // reflorestamento
       'reduc',             // refino de petróleo
-      'garimpo',           // ouro e floresta
-      'brumadinho-lama',   // desastre de rejeitos
-      'brumadinho-agua',   // água assoreada
-      'brumadinho-aerea',  // vista aérea da área atingida
+      'garimpo',           // garimpo no rio
+      'brumadinho-lama',   // lama e expropriação
+      'brumadinho-agua',   // rio assoreado
+      'fundao',            // rejeitos de Fundão
       'cerro-de-pasco',    // cidade escavada pela mina
       'atl-2019',          // mobilização indígena
-      'cerrejon',          // carvão a céu aberto
-      'chuquicamata',      // cobre no Chile
-      'soja',              // grão na paisagem (RS)
-      'soja-pampa',        // Pampas argentinos
-      'porto-santos',      // porto de exportação
-      'gado',              // pecuária
-      'cana',              // cana-de-açúcar
-      'colniza',           // cicatriz de queimada (MT)
-      'atacama'            // Salar de Atacama, Chile
+      'chuquicamata-2',    // 1.3 modelo socioterritorial
+      'soja-pampa',        // soja nos Pampas
+      'salar-satelite',    // lítio e grilagem
+      'queimada',          // monocultura flex e fogo
+      'eucalipto-itabira', // 1.4 consenso das commodities
+      'sewell',            // cidade-enclave mineira
+      'boiada-2',          // pecuária e rupturas
+      'carajas-7',         // logística de exportação
+      'queimada-2',        // pauta ambiental secundarizada
+      'cana',              // imaginário do Eldorado
+      'salinas-02',        // cenários paradoxais
+      'no-al-litio'        // oposição tratada como atraso
     ]
   },
   'Capítulo 2': {
@@ -181,38 +180,27 @@ let secao = null;
 let rubrica = null;
 let rubricaNova = false;
 
-/* Fotos por tela. Cada parte tem sua própria sequência temática; quando a
-   lista se esgota, retoma-se a foto usada há mais tempo — assim nenhuma imagem
-   volta logo depois de aparecer e o conjunto todo circula. */
+/* Fotos por tela. Cada parte tem sua própria sequência temática, com uma
+   imagem para cada tela; o controle global abaixo impede que a mesma foto
+   apareça em duas telas do caderno. Se a lista de uma parte não bastar, o
+   gerador para em vez de repetir — é mais fácil corrigir a lista do que
+   descobrir a repetição depois de publicado. */
 let indiceFoto = 0;
 const ultimosUsos = new Map();
 
 function fotoDaSecao() {
-  if (!secao) return 'chuquicamata';
+  if (!secao) throw new Error('tela de trecho sem seção');
   const lista = SECOES[secao].fotos;
-  const agora = telas.length;
-  // primeira escolha: a próxima ainda não usada nesta sessão de listas
   for (let k = 0; k < lista.length; k++) {
     const idx = (indiceFoto + k) % lista.length;
     const chave = lista[idx];
     if (!ultimosUsos.has(chave)) {
-      ultimosUsos.set(chave, agora);
+      ultimosUsos.set(chave, telas.length);
       indiceFoto = idx + 1;
       return chave;
     }
   }
-  // todas já usadas: escolhe a mais antiga (que não seja a imediatamente anterior)
-  const anterior = telas.length && telas[telas.length - 1] ? telas[telas.length - 1].foto : null;
-  let melhor = null, melhorTempo = Infinity;
-  for (const chave of lista) {
-    const t = ultimosUsos.get(chave);
-    if (chave === anterior) continue;
-    if (t < melhorTempo) { melhorTempo = t; melhor = chave; }
-  }
-  if (!melhor) melhor = lista[0];
-  ultimosUsos.set(melhor, agora);
-  indiceFoto = lista.indexOf(melhor) + 1;
-  return melhor;
+  throw new Error('fotos esgotadas em "' + secao + '": a mesma imagem voltaria a aparecer');
 }
 
 function abreSecao(nome) {
@@ -230,6 +218,7 @@ function abreSecao(nome) {
     foto: cfg.fotos[0],
     numero: Object.keys(SECOES).indexOf(nome) + 1
   });
+  ultimosUsos.set(cfg.fotos[0], telas.length - 1);
 }
 
 telas.push({ tipo: 'capa' });
@@ -339,8 +328,8 @@ const PRANCHAS = {
   'prancha-2': {
     olho: 'Monocultura, energia e comércio',
     titulo: 'A paisagem que o modelo produz',
-    resumo: 'Soja, eucalipto, refinaria e porto: a mesma lógica de exportar natureza com pouco valor agregado.',
-    fotos: ['soja', 'eucalipto-estrada', 'reduc', 'porto-santos']
+    resumo: 'Soja colhida, eucalipto, refinaria e porto: a mesma lógica de exportar natureza com pouco valor agregado.',
+    fotos: ['colheita-soja', 'eucalipto-estrada', 'reduc', 'porto-santos']
   },
   'prancha-3': {
     olho: 'Territórios',
@@ -354,7 +343,8 @@ telas.push({ tipo: 'prancha', chave: 'prancha-3' });
 telas.push({ tipo: 'fim' });
 telas.push({ tipo: 'perguntas' });
 telas.push({ tipo: 'creditos' });
-telas.push({ tipo: 'fotos' });
+/* A lista de fotos passa de 40 linhas e não cabe numa tela: vai em duas. */
+telas.push({ tipo: 'fotos', parte: 1 }, { tipo: 'fotos', parte: 2 });
 
 /* ── 4. Sumário com as posições reais ─────────────────────────────────── */
 const posicoes = {};
@@ -435,7 +425,7 @@ function telaFicha() {
 
 function telaNota() {
   return `
-<section class="tela" data-foto="soja" aria-label="Como ler este caderno">
+<section class="tela" data-foto="amazonia-aerea" aria-label="Como ler este caderno">
   <div class="miolo">
     <p class="olho sobe" style="--i:0">Como ler</p>
     <h2 class="titulo sobe" style="--i:1">O caderno inteiro, em telas curtas</h2>
@@ -443,10 +433,10 @@ function telaNota() {
       <li><b>Nada foi reescrito.</b> <span>Os trechos são a transcrição literal do arquivo da turma, inclusive a grafia e a pontuação originais.</span></li>
       <li><b>Até três trechos por tela.</b> <span>O corte acontece sempre entre parágrafos — nenhuma frase fica pela metade.</span></li>
       <li><b>${repetidos} passagens repetidas</b> <span>no próprio arquivo aparecem uma vez só. A ficha técnica registra quais.</span></li>
-      <li><b>As fotos são ilustrativas</b> <span>do tema — mineração no Chile, na Colômbia e no Peru; lítio na Argentina; barragem de rejeitos em Minas Gerais; eucalipto e soja no Brasil; refino e porto. Vêm do Wikimedia Commons ou do acervo do <b>MAB — Movimento dos Atingidos por Barragens</b>, com autor e licença creditados em cada tela.</span></li>
+      <li><b>As fotos são ilustrativas</b> <span>do tema - mineração a céu aberto, barragens, monoculturas, queimadas, ferrovias e portos de exportação; lítio no Chile e na Argentina; rejeitos em Minas Gerais. Vêm do Wikimedia Commons ou do acervo do <b>MAB - Movimento dos Atingidos por Barragens</b>, com autor e licença creditados em cada tela.</span></li>
       <li><b>O caderno termina no capítulo 2.</b> <span>Esta leitura termina onde o arquivo termina, sem inventar o que falta.</span></li>
     </ul>
-    ${folha(creditoFoto('soja'))}
+    ${folha(creditoFoto('amazonia-aerea'))}
   </div>
 </section>`;
 }
@@ -560,13 +550,13 @@ ${figuras}
 
 function telaFim() {
   return `
-<section class="tela tela--secao" data-foto="brumadinho-agua" aria-label="Fim do caderno">
+<section class="tela tela--secao" data-foto="rio-sao-francisco" aria-label="Fim do caderno">
   <div class="miolo estreito">
     <p class="olho sobe" style="--i:0">Fim do arquivo</p>
     <h2 class="titulo sobe" style="--i:1">O caderno para aqui</h2>
     <p class="resumo sobe" style="--i:2">O fichamento da turma termina no capítulo 2, na fase dos grandes projetos e das resistências. Os capítulos 3, 4 e 5 são anunciados na introdução, mas não estão neste arquivo — e por isso não estão aqui.</p>
     <p class="resumo sobe" style="--i:3"><b>O que fica:</b> um conceito que liga escala, território e democracia; e a conta que o modelo transfere para quem vive onde ele chega.</p>
-    ${folha(creditoFoto('brumadinho-agua'))}
+    ${folha(creditoFoto('rio-sao-francisco'))}
   </div>
 </section>`;
 }
@@ -618,8 +608,11 @@ function telaCreditos() {
 </section>`;
 }
 
-function telaFotografias() {
-  const itens = Object.values(FOTOS).map(f => {
+function telaFotografias(t) {
+  const todas = Object.values(FOTOS);
+  const metade = Math.ceil(todas.length / 2);
+  const fatia = todas.slice((t.parte - 1) * metade, t.parte * metade);
+  const itens = fatia.map(f => {
     const quem = f.pagina
       ? `<a href="${esc(f.pagina)}" target="_blank" rel="noopener">${esc(f.autor)}</a>, ${esc(f.licenca)}`
       : `${esc(f.autor)}, ${esc(f.licenca)} (acervo cedido)`;
@@ -629,7 +622,7 @@ function telaFotografias() {
   return `
 <section class="tela" aria-label="Fotografias e licenças">
   <div class="miolo">
-    <p class="olho sobe" style="--i:0">Fotografias</p>
+    <p class="olho sobe" style="--i:0">Fotografias · ${t.parte} de 2</p>
     <h2 class="titulo sobe" style="--i:1">De onde vem cada imagem</h2>
     <p class="resumo sobe" style="--i:2">Autor, licença e link em cada linha; as fotos do MAB são cedidas.</p>
     <ul class="creditos-fotos sobe" style="--i:3">${itens}</ul>
@@ -650,7 +643,7 @@ const CORPO = telas.map(t => {
     case 'fim': return telaFim();
     case 'perguntas': return telaPerguntas();
     case 'creditos': return telaCreditos();
-    case 'fotos': return telaFotografias();
+    case 'fotos': return telaFotografias(t);
     default: return '';
   }
 }).join('\n');
@@ -725,6 +718,12 @@ ${CORPO}
 </html>
 `;
 
+/* Nenhuma foto pode aparecer em duas telas: vale para capa, ficha, sumário,
+   aberturas de parte e trechos. */
+const fotosUsadas = [...HTML.matchAll(/data-foto="([^"]+)"/g)].map(m => m[1]);
+const fotosRepetidas = [...new Set(fotosUsadas.filter((k, i) => fotosUsadas.indexOf(k) !== i))];
+if (fotosRepetidas.length) throw new Error('fotos repetidas em telas: ' + fotosRepetidas.join(', '));
+
 fs.writeFileSync(path.join(RAIZ, 'index.html'), HTML, 'utf8');
 
 /* ── 6. Relatório ─────────────────────────────────────────────────────── */
@@ -733,6 +732,7 @@ telas.forEach(t => { porTipo[t.tipo] = (porTipo[t.tipo] || 0) + 1; });
 console.log('telas:', telas.length, porTipo);
 console.log('trechos publicados:', trechos.length, '| repetidos removidos:', repetidos);
 console.log('maior trecho:', Math.max(...trechos.map(t => t.length)), 'caracteres');
+console.log('fotos de fundo:', fotosUsadas.length, '| distintas:', new Set(fotosUsadas).size);
 console.log('html:', Math.round(fs.statSync(path.join(RAIZ, 'index.html')).size / 1024), 'KB');
 
 
