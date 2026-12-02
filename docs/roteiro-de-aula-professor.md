@@ -2,47 +2,35 @@
 
 **Disciplina:** História Contemporânea da América Latina — Graduação em História (UFVJM) · **Turma:** PPGER 2026.2 · **Duração sugerida:** 50 minutos · **Texto-base:** SVAMPA, Maristella. *As fronteiras do neoextrativismo na América Latina*. São Paulo: Elefante, 2019.
 
-**Professor da disciplina:** Prof. Dr. Alessandro Peregalli — currículo em https://ufvjm.academia.edu/AlessandroPeregalli
+**Professor da disciplina:** Prof. Dr. Alessandro Peregalli — https://ufvjm.academia.edu/AlessandroPeregalli
 
 **Condução desta aula:** Artur Colito, mestrando do Programa de Pós-Graduação em Estudos Rurais (PPGER-UFVJM/CAPES), em estágio de docência — MAB (Movimento dos Atingidos por Barragens), RENAP (Rede Nacional de Advogadas/os Populares) e Comissão Terra e Água do CNDH. Contato: artur.colito@ufvjm.edu.br · https://instagram.com/arturcolito
 
-**Slides da aula:** https://fronteirasneoextrativismo.pages.dev — endereço por extenso: https://fronteirasneoextrativismo.pages.dev
+**Slides da aula:** https://fronteirasneoextrativismo.pages.dev
 
 ---
 
-## 1. Abertura — 3 min (telas 1–6)
+## 1. Mística — Poema “Cinco Mulheres” — Eduardo Galeano
+
+## 2. Abertura — 3 min (telas 1–6)
 
 Apresentar quem conduz a aula e de onde vem o fichamento: trabalho coletivo da turma, publicado integralmente, trecho por trecho. Mostrar a referência do livro e combinar o contrato de leitura: nada foi reescrito; cada tela traz no máximo três trechos.
 
-> Pergunta de partida: “O que acontece quando a natureza deixa de ser morada ou território e passa a ser ‘recurso natural’?” (p. 11)
-
-## 2. Apresentação e Introdução — 7 min (telas 7–19)
+## 3. Apresentação e Introdução — 7 min (telas 7–19)
 
 Retomar o lema da ditadura “integrar pra não entregar” e a expansão de barragens, soja, cana, eucalipto e pecuária sobre o Cerrado e a Amazônia. Mostrar o ciclo progressista (2001–2016): boom das commodities, gasto social ampliado e, ao mesmo tempo, negação das desigualdades ambientais. Fixar a síntese que atravessa o livro: **“+ extrativismo = − democracia”**.
 
-> Pergunta: quem financiou a conta do superávit — e quem pagou por ela?
+## 4. Capítulo 1 — 15 min (telas 20–42)
 
-## 3. Capítulo 1 — 15 min (telas 20–52)
+Ler em voz alta, alternando alunos, os trechos que definem o conceito: o neoextrativismo como “modo particular de acumulação”, herdeiro do “DNA extrativista” da região, agora com uso intensivo de água, energia e capital. Percorrer as cenas concretas: mega mineração a céu aberto, expansão petrolífera, grandes hidrelétricas, logística e “desertos verdes” (soja, cana, eucalipto, pecuária). Discutir o “consenso das commodities” e a ilusão desenvolvimentista: por que o padrão exportador virou política de Estado independente do governo? Registrar no quadro: reprimarização, desindustrialização prematura, empresas “translatinas” e o papel da China.
 
-Ler em voz alta, alternando alunos, os trechos que definem o conceito: o neoextrativismo como “modo particular de acumulação”, herdeiro do “DNA extrativista” da região, agora com uso intensivo de água, energia e capital. Percorrer as cenas concretas: mega mineração a céu aberto, expansão petrolífera, grandes hidrelétricas, logística e “desertos verdes” (soja, cana, eucalipto, pecuária).
+## 5. Capítulo 2 — 15 min (telas 43–51)
 
-Discutir o “consenso das commodities” e a ilusão desenvolvimentista: por que o padrão exportador virou política de Estado independente do governo? Registrar no quadro: reprimarização, desindustrialização prematura, empresas “translatinas” e o papel da China.
+Abrir com a definição de conflito socioambiental e sua assimetria de poder: empresas versus atingidos. Trabalhar as duas primeiras fases: a “fase da positividade” e a fase da multiplicação dos mega projetos e das resistências — PAC, IIRSA, COSIPLAN e as represas na Amazônia, cobre no Chile e no Peru, carvão na Colômbia, lítio no Salar de Atacama e no Salar del Hombre Muerto. Usar as fotos de territórios e movimentos sociais (acervo do MAB).
 
-> Atividade relâmpago (5 min): em duplas, listar três produtos exportados pela região e indicar o que sobra localmente.
-
-## 4. Capítulo 2 — 15 min (telas 53–62)
-
-Abrir com a definição de conflito socioambiental e sua assimetria de poder: empresas versus atingidos. Trabalhar as duas primeiras fases: a “fase da positividade” e a fase da multiplicação dos mega projetos e das resistências — PAC, IIRSA, COSIPLAN e as represas na Amazônia, cobre no Chile e no Peru, carvão na Colômbia, lítio no Salar de Atacama e no Salar del Hombre Muerto.
-
-> Debate guiado (8 min): dividir em três grupos — empresa, comunidade afetada e Estado — e responder: quem decide, quem participa, quem é consultado? Usar as fotos de territórios e movimentos sociais (telas 53–62, acervo do MAB).
-
-Registrar as respostas no quadro e conectar com a ideia de giro ecoterritorial anunciada na introdução.
-
-## 5. Fecho — 5 min (telas 63–64)
+## 6. Fecho — 5 min (telas 52–53)
 
 Revisão oral das três ideias centrais: **(i)** o modelo é de escala global e decisão vertical; **(ii)** o território é onde a conta chega; **(iii)** o conflito não é acidente — é o funcionamento do modelo. Lembrete honesto: o caderno termina no capítulo 2; os capítulos 3, 4 e 5 ficam como leitura para a próxima aula.
-
-> Bilhete de saída: escreva três conceitos usados hoje e uma pergunta que ficou.
 
 ---
 
@@ -51,5 +39,8 @@ Revisão oral das três ideias centrais: **(i)** o modelo é de escala global e 
 - Pausas longas para leitura; o texto pode ser lido coletivamente a cada bloco.
 - Ative o tema “Alto contraste” na barra superior se houver projeção ruim ou pessoa com baixa visão.
 - Fotos são ilustrativas e vêm creditadas em cada tela; use-as para situar geograficamente antes de ler o trecho.
-- Se faltar tempo, reduza o bloco 3 até “consenso das commodities” e mantenha intacto o fecho.
-- Na prática extensionista do MAB, convidar a turma a relacionar o conteúdo com conflitos contemporâneos de Minas Gerais: Vale do Jequitinhonha (lítio), Brumadinho e Paraopeba (rejeitos).
+- Se faltar tempo, reduza o bloco 4 até “consenso das commodities” e mantenha intacto o fecho.
+
+---
+
+*Fichamento e revisão manual. Slide e roteiro de aula feito com inteligência artificial - IA através do programa OpenCode com modelos Deepseek 4.1 Flash e Maritaca S5.*

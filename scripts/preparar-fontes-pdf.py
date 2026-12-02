@@ -34,7 +34,10 @@ def texto_para_subconjunto() -> str:
     for rel in ["docs/roteiro-de-aula-professor.md", "docs/resumo-de-aula-alunos.md"]:
         textos.append((RAIZ / rel).read_text(encoding="utf-8"))
     base = "".join(textos)
-    return base + "0123456789—–…“”‘’•·→←áàâãéêíóôõúüçÁÀÂÃÉÊÍÓÔÕÚÜÇñÑ¿?!"
+    # sempre inclui o alfabeto e os algarismos: algum glifo pode ser pedido
+    # depois (por exemplo ao renderizar uma palavra nova no PDF)
+    return (base + "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+            + "—–…“”‘’•·→←áàâãéêíóôõúüçÁÀÂÃÉÊÍÓÔÕÚÜÇñÑ¿?!")
 
 
 def gera(ttf_origem: Path, destino: Path, texto: str) -> None:

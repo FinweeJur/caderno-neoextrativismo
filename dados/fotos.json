@@ -189,5 +189,53 @@
     "licenca": "acervo do movimento",
     "pagina": "",
     "credito": "Foto: Acervo MAB — Movimento dos Atingidos por Barragens"
+  },
+  "itaipu": {
+    "arquivo": "assets/fotos/itaipu.jpg",
+    "local": "Usina de Itaipu, PR",
+    "legenda": "Usina Hidroelétrica Itaipu Binacional, rio Paraná.",
+    "autor": "Deni Williams",
+    "licenca": "CC BY 2.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Usina_Hidroeletrica_Itaipu_Binacional_-_Itaipu_Dam_(17174796329).jpg"
+  },
+  "soja-pampa": {
+    "arquivo": "assets/fotos/soja-pampa.jpg",
+    "local": "Cultivo de soja, Argentina",
+    "legenda": "Lavoura de soja nos Pampas argentinos.",
+    "autor": "Seba864",
+    "licenca": "domínio público",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Cultivo_de_soja.jpg"
+  },
+  "cana": {
+    "arquivo": "assets/fotos/cana.jpg",
+    "local": "Cana-de-açúcar, Brasil",
+    "legenda": "Plantação de cana-de-açúcar: um dos “desertos verdes” citados no caderno.",
+    "autor": "Jose Roberto V. Morales",
+    "licenca": "CC BY 3.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Cana-de-a%C3%A7%C3%BAcar_-_panoramio.jpg"
+  },
+  "gado": {
+    "arquivo": "assets/fotos/gado.jpg",
+    "local": "Pecuária, Brasil",
+    "legenda": "Gado nelore em pastagem: a fronteira agropecuária sobre o Cerrado.",
+    "autor": "Carlos Ebert",
+    "licenca": "CC BY 2.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Nelore_cattle_Brasil.jpg"
+  },
+  "tucurui": {
+    "arquivo": "assets/fotos/tucurui.jpg",
+    "local": "Usina de Tucuruí, PA",
+    "legenda": "Vertedouro da Usina Hidrelétrica de Tucuruí, no rio Tocantins.",
+    "autor": "Sócrates Arantes / Eletronorte",
+    "licenca": "CC BY 3.0 br",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Usina_de_Tucuru%C3%AD.jpg"
+  },
+  "garimpo": {
+    "arquivo": "assets/fotos/garimpo.jpg",
+    "local": "Garimpo no rio Jandiatuba, AM",
+    "legenda": "Draga de garimpo apreendida no rio Jandiatuba, Amazonas.",
+    "autor": "Fabio Pontes / Amazônia Real",
+    "licenca": "CC BY 2.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Draga_de_garimpo_apreendida_no_rio_Jandiatuba._(Foto_Fabio_Pontes_Amaz%C3%B4nia_Real)_(36899135654).jpg"
   }
 }

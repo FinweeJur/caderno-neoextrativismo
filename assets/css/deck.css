@@ -117,7 +117,9 @@ a { color: var(--cor-link, var(--cp-primary)); text-decoration-thickness: 1px; t
 .tela {
   position: absolute; inset: 0;
   display: flex; flex-direction: column; justify-content: flex-start;
-  padding: calc(var(--altura-casca) + var(--e5)) 0 var(--e5) var(--faixa);
+  /* O rodapé fixo tem altura própria: sem reservar este espaço, o texto da
+     última linha ("folha") fica por baixo dele nas telas mais cheias. */
+  padding: calc(var(--altura-casca) + var(--e5)) 0 calc(var(--e5) + 46px) var(--faixa);
   opacity: 0; visibility: hidden; transform: translateX(22px);
   transition: opacity var(--dur-tela) var(--curva), transform var(--dur-tela) var(--curva),
               visibility 0s linear var(--dur-tela);
@@ -267,6 +269,37 @@ h2.titulo--secao { font-size: var(--t-secao); max-width: 18ch; }
 }
 
 /* ═══ 8. SUMÁRIO E FICHA TÉCNICA ══════════════════════════════════════════ */
+/* Conceitos destacados dentro dos trechos: o corpo continua idêntico, só a
+   leitura ganha pontos de apoio (primeira ocorrência de cada termo). */
+.termo { font-weight: 700; }
+.fonte-ref { color: var(--cp-text-soft); font-size: .94em; white-space: nowrap; }
+
+.perguntas {
+  list-style: none; margin: var(--e4) 0 0; padding: 0;
+  display: grid; gap: var(--e3);
+}
+.pergunta {
+  display: grid; grid-template-columns: auto 1fr; gap: var(--e3); align-items: start;
+  padding: var(--e3) var(--e4); border-radius: 12px;
+  background: color-mix(in srgb, var(--cp-surface) 62%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cp-border) 80%, transparent);
+  backdrop-filter: blur(10px);
+}
+.pergunta__num {
+  font-family: var(--font-display); font-size: var(--t-peq); font-weight: 700;
+  color: var(--cp-primary); line-height: 1.2; min-width: 2ch;
+}
+.pergunta__texto { font-size: var(--t-corpo); line-height: 1.5; }
+.pergunta__texto b { font-weight: 700; }
+/* No celular as cinco perguntas precisam caber numa tela só: o respiro
+   encolhe antes da fonte, que fica acima do mínimo de 12 px. */
+@media (max-width: 560px) {
+  .tela--perguntas .titulo--secao { font-size: clamp(1.35rem, 7.4vw, 1.8rem); max-width: 14ch; }
+  .perguntas { margin-top: var(--e3); gap: 6px; }
+  .pergunta { padding: 7px var(--e3); gap: var(--e2); }
+  .pergunta__texto { font-size: .95rem; line-height: 1.4; }
+  .tela--perguntas .folha { margin-top: var(--e3); }
+}
 .sumario { list-style: none; margin: var(--e4) 0 0; padding: 0; display: grid; gap: var(--e2); grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 640px) { .sumario { grid-template-columns: 1fr; } }
 .sumario a {
@@ -301,6 +334,12 @@ h2.titulo--secao { font-size: var(--t-secao); max-width: 18ch; }
   width: 5px; height: 5px; border-radius: 50%; background: var(--cp-primary);
 }
 .creditos-fotos b { color: var(--cp-text); font-weight: 700; }
+/* Tela larga: três colunas e entrelinha curta, para a lista inteira caber
+   sem rolagem — são 29 fotografias, quase todas com duas linhas de crédito. */
+@media (min-width: 1100px) {
+  .creditos-fotos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px 14px; margin-top: var(--e3); }
+  .creditos-fotos li { line-height: 1.36; }
+}
 @media (max-width: 700px) { .creditos-fotos { grid-template-columns: 1fr; } }
 
 /* ═══ 9. FOTO DE FUNDO ════════════════════════════════════════════════════ */

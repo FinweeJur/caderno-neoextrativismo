@@ -16,7 +16,7 @@ const RAIZ = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace
 const ORIGEM = process.argv[2] || path.join(RAIZ, 'dados', 'caderno.txt');
 const FOTOS = JSON.parse(fs.readFileSync(path.join(RAIZ, 'dados', 'fotos.json'), 'utf8'));
 
-const LIMITE_CHARS = 680;   // por tela: três trechos ainda cabem no celular
+const LIMITE_CHARS = 1300;  // três trechos por tela: fecha a apresentação em ~50 telas
 const MAX_TRECHOS = 3;
 
 /* Endereços e pessoas do curso — aparecem na capa, na ficha e nos créditos. */
@@ -105,25 +105,64 @@ const SECOES = {
     id: 'apresentacao',
     titulo: 'Apresentação',
     sobre: 'Texto de José Correa Leite para a edição brasileira.',
-    fotos: ['brumadinho-aerea', 'colniza', 'eucalipto-es', 'cerrejon']
+    /* Cada tela uma imagem diferente da paisagem citada no texto: barragem,
+       fogo na floresta, monocultura, mineração e pecuária. */
+    fotos: ['brumadinho-aerea', 'colniza', 'eucalipto-es', 'cerrejon', 'gado']
   },
   'Introdução': {
     id: 'introducao',
     titulo: 'Introdução',
     sobre: 'Maristella Svampa apresenta o argumento do livro.',
-    fotos: ['chuquicamata', 'porto-santos', 'atacama', 'soja']
+    fotos: [
+      'chuquicamata',    // cobre no Chile
+      'porto-santos',    // exportação
+      'soja',            // grão
+      'cana',            // cana-de-açúcar
+      'atacama',         // lítio no Chile
+      'litio-argentina', // lítio na Argentina
+      'tucurui',         // barragem
+      'garimpo',         // ouro
+      'belo-monte',      // hidrelétrica
+      'eucalipto-es'     // monocultura de árvore
+    ]
   },
   'Capítulo 1': {
     id: 'capitulo-1',
     titulo: 'Extrativismo e neoextrativismo',
     sobre: 'Capítulo 1 — o conceito, o consenso das commodities e a ilusão desenvolvimentista.',
-    fotos: ['cerrejon', 'chuquicamata', 'porto-santos', 'soja']
+    /* Uma imagem por trecho, na ordem do que está sendo dito: minério,
+       energia, terra, floresta, água, exportação. A lista cobre todas as telas
+       do capítulo para nenhuma foto voltar logo depois de aparecer. */
+    fotos: [
+      'litio-argentina',   // lítio (Argentina)
+      'belo-monte',        // hidrelétrica na Amazônia
+      'tucurui',           // outra barragem, outro rio
+      'itaipu',            // binacional no Paraná
+      'eucalipto-estrada', // monocultura de árvore
+      'eucalipto-es',      // reflorestamento
+      'reduc',             // refino de petróleo
+      'garimpo',           // ouro e floresta
+      'brumadinho-lama',   // desastre de rejeitos
+      'brumadinho-agua',   // água assoreada
+      'brumadinho-aerea',  // vista aérea da área atingida
+      'cerro-de-pasco',    // cidade escavada pela mina
+      'atl-2019',          // mobilização indígena
+      'cerrejon',          // carvão a céu aberto
+      'chuquicamata',      // cobre no Chile
+      'soja',              // grão na paisagem (RS)
+      'soja-pampa',        // Pampas argentinos
+      'porto-santos',      // porto de exportação
+      'gado',              // pecuária
+      'cana',              // cana-de-açúcar
+      'colniza',           // cicatriz de queimada (MT)
+      'atacama'            // Salar de Atacama, Chile
+    ]
   },
   'Capítulo 2': {
     id: 'capitulo-2',
     titulo: 'Conflitos socioambientais e linguagem de valorização',
     sobre: 'Capítulo 2 — escalas, fases e as lutas que o modelo encontra.',
-    fotos: ['mab-assembleia', 'mab-vista-aerea-1', 'mab-vista-aerea-2', 'mab-ato', 'mab-atingidos', 'mab-itinga', 'mab-ato-amazonia', 'atl-2019']
+    fotos: ['mab-assembleia', 'mab-vista-aerea-1', 'mab-vista-aerea-2', 'mab-ato', 'mab-atingidos', 'mab-itinga', 'mab-ato-amazonia']
   }
 };
 
@@ -141,14 +180,39 @@ const trechos = [];
 let secao = null;
 let rubrica = null;
 let rubricaNova = false;
+
+/* Fotos por tela. Cada parte tem sua própria sequência temática; quando a
+   lista se esgota, retoma-se a foto usada há mais tempo — assim nenhuma imagem
+   volta logo depois de aparecer e o conjunto todo circula. */
 let indiceFoto = 0;
+const ultimosUsos = new Map();
 
 function fotoDaSecao() {
   if (!secao) return 'chuquicamata';
   const lista = SECOES[secao].fotos;
-  const f = lista[indiceFoto % lista.length];
-  indiceFoto++;
-  return f || null;
+  const agora = telas.length;
+  // primeira escolha: a próxima ainda não usada nesta sessão de listas
+  for (let k = 0; k < lista.length; k++) {
+    const idx = (indiceFoto + k) % lista.length;
+    const chave = lista[idx];
+    if (!ultimosUsos.has(chave)) {
+      ultimosUsos.set(chave, agora);
+      indiceFoto = idx + 1;
+      return chave;
+    }
+  }
+  // todas já usadas: escolhe a mais antiga (que não seja a imediatamente anterior)
+  const anterior = telas.length && telas[telas.length - 1] ? telas[telas.length - 1].foto : null;
+  let melhor = null, melhorTempo = Infinity;
+  for (const chave of lista) {
+    const t = ultimosUsos.get(chave);
+    if (chave === anterior) continue;
+    if (t < melhorTempo) { melhorTempo = t; melhor = chave; }
+  }
+  if (!melhor) melhor = lista[0];
+  ultimosUsos.set(melhor, agora);
+  indiceFoto = lista.indexOf(melhor) + 1;
+  return melhor;
 }
 
 function abreSecao(nome) {
@@ -178,6 +242,38 @@ telas.push({ tipo: 'sumario' });
 let acumulado = [];
 let soma = 0;
 
+/* Parágrafos muito longos são divididos em partes, cortando sempre entre
+   frases — nunca no meio de uma — para que três trechos caibam na mesma tela
+   sem que nenhuma frase fique pela metade. O corte busca o ponto mais próximo
+   da metade, e só continua subdividindo se a parte ainda passar do limite. */
+function fatiar(texto, limite) {
+  if (texto.length <= limite) return [texto];
+  const corte = [];
+  for (let i = 60; i < texto.length - 60; i++) {
+    const c = texto[i];
+    if ((c === '.' || c === '?' || c === '!') && texto[i + 1] === ' ' && /[A-ZÀ-Ü“]/.test(texto[i + 2] || '')) {
+      corte.push(i + 1);
+    }
+  }
+  if (!corte.length) return [texto];
+  // escolhe o corte mais próximo do meio, mas não deixa pedaços minúsculos
+  const alvo = Math.round(texto.length / 2);
+  const melhor = corte.reduce((prev, c) =>
+    Math.abs(c - alvo) < Math.abs(prev - alvo) ? c : prev, corte[0]);
+  const antes = texto.slice(0, melhor).trim();
+  const depois = texto.slice(melhor).trim();
+  if (antes.length < 80 || depois.length < 80) return [texto];
+  return [...fatiar(antes, limite), ...fatiar(depois, limite)];
+}
+
+const pedaços = [];
+for (const b of limpos) {
+  if (b.tipo !== 'p') { pedaços.push(b); continue; }
+  for (const parte of fatiar(b.texto, LIMITE_CHARS - 60)) {
+    pedaços.push({ tipo: 'p', texto: parte });
+  }
+}
+
 function fechaTrechos() {
   if (!acumulado.length) return;
   telas.push({
@@ -192,7 +288,7 @@ function fechaTrechos() {
   soma = 0;
 }
 
-for (const b of limpos) {
+for (const b of pedaços) {
   if (b.tipo === 'secao') {
     fechaTrechos();
     const chave = chaveDaSecao(b.texto);
@@ -256,6 +352,7 @@ const PRANCHAS = {
 
 telas.push({ tipo: 'prancha', chave: 'prancha-3' });
 telas.push({ tipo: 'fim' });
+telas.push({ tipo: 'perguntas' });
 telas.push({ tipo: 'creditos' });
 telas.push({ tipo: 'fotos' });
 
@@ -392,10 +489,33 @@ function renderRubrica(texto) {
   return `<span>${esc(m[1])}</span>${esc(m[2])}${esc(m[3])}`;
 }
 
+/* Conceitos-chave ganham negrito na primeira ocorrência de cada tela — só a
+   apresentação visual muda, o texto permanece idêntico. */
+const CONCEITOS = [
+  '+ extrativismo = − democracia', 'neoextrativismo', 'consenso das commodities',
+  'ilusão desenvolvimentista', 'conflito socioambiental', 'giro ecoterritorial',
+  'Antropoceno', 'reprimarização', 'desindustrialização prematura', 'translatinas',
+  'mega mineração a céu aberto', 'monocultura', 'bens comuns', 'fratura metabólica',
+  'acumulação primitiva', 'bem viver', 'direitos da natureza', 'estados plurinacionais'
+];
+
+function destacar(texto) {
+  let saida = esc(texto);
+  for (const termo of CONCEITOS) {
+    const alvo = esc(termo);
+    const re = new RegExp(alvo.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+    if (re.test(saida)) {
+      saida = saida.replace(re, m => `<b class="termo">${m}</b>`);
+      break; // um destaque por trecho basta para a leitura
+    }
+  }
+  return saida;
+}
+
 function telaTrechos(t) {
   const cards = t.itens.map((texto, i) => {
     const destaque = t.itens.length === 1 && texto.length < 170;
-    return `      <p class="excerto${destaque ? ' excerto--destaque' : ''} sobe" style="--i:${i + 2}">${esc(texto)}</p>`;
+    return `      <p class="excerto${destaque ? ' excerto--destaque' : ''} sobe" style="--i:${i + 2}">${destacar(texto)}</p>`;
   }).join('\n');
 
   const rubricaHtml = t.rubrica
@@ -451,6 +571,34 @@ function telaFim() {
 </section>`;
 }
 
+/* Perguntas geradoras: cada uma sai de uma tensão presente no próprio caderno. */
+const PERGUNTAS = [
+  'Se “+ extrativismo = − democracia”, o que uma comunidade perde quando um mega projeto é decidido sem consulta?',
+  'Quem financia a renda do superávit e quem paga a conta socioambiental nos territórios atingidos?',
+  'Qual a diferença entre uma barragem hidrelétrica, uma mina a céu aberto e uma monocultura — e o que todas têm em comum?',
+  'Território como morada ou como recurso natural: qual ideia de desenvolvimento sustenta essa transformação?',
+  'Diante da ideia de “extrativismo irresistível”, quais alternativas já existem nos próprios territórios?'
+];
+
+function telaPerguntas() {
+  const itens = PERGUNTAS.map((p, i) => `
+      <li class="pergunta sobe" style="--i:${i + 2}">
+        <span class="pergunta__num">${String(i + 1).padStart(2, '0')}</span>
+        <span class="pergunta__texto">${esc(p)}</span>
+      </li>`).join('\n');
+  return `
+<section class="tela tela--perguntas" aria-label="Perguntas geradoras para debate">
+  <div class="miolo">
+    <p class="olho sobe" style="--i:0">Para debater</p>
+    <h2 class="titulo titulo--secao sobe" style="--i:1">PERGUNTAS GERADORAS PARA DEBATE</h2>
+    <ul class="perguntas">
+${itens}
+    </ul>
+    <p class="folha"><span><b>Svampa (2019)</b> · caderno PPGER 2026.2</span><span>${esc(SITE)}</span></p>
+  </div>
+</section>`;
+}
+
 function telaCreditos() {
   return `
 <section class="tela" aria-label="Créditos e notas de edição">
@@ -462,6 +610,7 @@ function telaCreditos() {
       <li><b>Repetições:</b> <span>${repetidos} passagens apareciam duas vezes no arquivo (uma com “(p. 30)”, outra com “(Svampa, 2019, p. 30)”) e foram exibidas uma vez.</span></li>
       <li><b>Imagens:</b> <span>fotos ilustrativas do tema, de duas origens: o acervo livre do Wikimedia Commons (autor, licença e link em cada tela e na lista seguinte) e o acervo do <b>MAB — Movimento dos Atingidos por Barragens</b>, cedido para esta apresentação e usado nas partes sobre conflitos, resistências e movimentos sociais.</span></li>
       <li><b>Design:</b> <span>design system do Controle Popular e da proposta do site da RENAP (MIT): tokens <code>--cp-*</code>, Clash Display e General Sans, raia de bioma e casca de navegação.</span></li>
+      <li><b>Feitura com IA:</b> <span>fichamento e revisão manual. Slide e resumo de aula feitos com inteligência artificial - IA através do programa OpenCode com modelos Deepseek 4.1 Flash e Maritaca S5.</span></li>
       <li><b>Código:</b> <span>HTML, CSS e JavaScript sem dependência externa; fonte do caderno e gerador no repositório.</span></li>
     </ul>
     <p class="folha"><span><b>Próxima tela:</b> a lista das ${Object.keys(FOTOS).length} fotografias, com autor, licença e link.</span><span>${telas.length} telas</span></p>
@@ -482,7 +631,7 @@ function telaFotografias() {
   <div class="miolo">
     <p class="olho sobe" style="--i:0">Fotografias</p>
     <h2 class="titulo sobe" style="--i:1">De onde vem cada imagem</h2>
-    <p class="resumo sobe" style="--i:2">Wikimedia Commons com autor, licença e link. As fotos do acervo do MAB foram cedidas para esta apresentação.</p>
+    <p class="resumo sobe" style="--i:2">Autor, licença e link em cada linha; as fotos do MAB são cedidas.</p>
     <ul class="creditos-fotos sobe" style="--i:3">${itens}</ul>
   </div>
 </section>`;
@@ -499,6 +648,7 @@ const CORPO = telas.map(t => {
     case 'trechos': return telaTrechos(t);
     case 'prancha': return telaPrancha(t);
     case 'fim': return telaFim();
+    case 'perguntas': return telaPerguntas();
     case 'creditos': return telaCreditos();
     case 'fotos': return telaFotografias();
     default: return '';
@@ -584,3 +734,15 @@ console.log('telas:', telas.length, porTipo);
 console.log('trechos publicados:', trechos.length, '| repetidos removidos:', repetidos);
 console.log('maior trecho:', Math.max(...trechos.map(t => t.length)), 'caracteres');
 console.log('html:', Math.round(fs.statSync(path.join(RAIZ, 'index.html')).size / 1024), 'KB');
+
+
+
+
+
+
+
+
+
+
+
+
