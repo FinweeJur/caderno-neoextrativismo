@@ -506,27 +506,77 @@ function renderRubrica(texto) {
   return `<span>${esc(m[1])}</span>${esc(m[2])}${esc(m[3])}`;
 }
 
-/* Conceitos-chave ganham negrito na primeira ocorrência de cada tela — só a
-   apresentação visual muda, o texto permanece idêntico. */
+/* Conceitos-chave ganham negrito dentro do trecho. A regra é: cada expressão
+   da lista aparece em negrito uma vez por cartão, na primeira ocorrência.
+   Só a apresentação visual muda; o texto permanece idêntico. A lista é de
+   expressões do livro, não de palavras soltas — negrito em tudo vira ruído. */
 const CONCEITOS = [
-  '+ extrativismo = − democracia', 'neoextrativismo', 'consenso das commodities',
-  'ilusão desenvolvimentista', 'conflito socioambiental', 'giro ecoterritorial',
-  'Antropoceno', 'reprimarização', 'desindustrialização prematura', 'translatinas',
-  'mega mineração a céu aberto', 'monocultura', 'bens comuns', 'fratura metabólica',
-  'acumulação primitiva', 'bem viver', 'direitos da natureza', 'estados plurinacionais'
-];
+  '+ extrativismo = − democracia', '+ extrativismo = - democracia',
+  'neoextrativismo', 'extrativismo', 'extrativismos', 'extrativista',
+  'consenso das commodities', 'consenso dos commodities', 'commodities', 'commodity',
+  'ilusão desenvolvimentista', 'desenvolvimento', 'desenvolvimentismo',
+  'conflito socioambiental', 'conflitos socioambientais', 'conflito',
+  'giro ecoterritorial', 'territorialidades criminais', 'energias extremas',
+  'Antropoceno', 'reprimarização', 'desindustrialização prematura',
+  'desindustrialização', 'translatinas', 'mega mineração a céu aberto',
+  'mega mineração', 'mineração a céu aberto', 'monocultura', 'monoculturas',
+  'bens comuns', 'fratura metabólica', 'intercâmbio metabólico',
+  'acumulação primitiva', 'acumulação por espoliação', 'acumulação de capitais',
+  'espoliação', 'espólio', 'bem viver', 'direitos da natureza',
+  'estados plurinacionais', 'desenvolvimento sustentável', 'capitalismo verde',
+  'economia verde', 'flexibilização ambiental', 'endurecimento da criminalização',
+  'criminalização', 'violências contra defensores', 'violência contra defensores',
+  'defensores de direitos humanos', 'violência estatal', 'violência paraestatal',
+  'extrativismo irresistível', 'consenso de washington', 'ciclo progressista',
+  'governos progressistas', 'esquerda progressista', 'projeto progressista',
+  'progressismo', 'progressista', 'progressistas', 'novas dependências',
+  'superexploração', 'divisão internacional do trabalho', 'padrão latinoamericano',
+  'padrão latino-americano', 'policentrismo', 'território', 'territórios',
+  'territorial', 'territorialidade', 'grilagem de terras', 'grilagem',
+  'povos originários', 'povos indígenas', 'movimentos indígenas',
+  'necropolítica', 'psicopolítica', 'cosmopolítica', 'IIRSA', 'COSIPLAN',
+  'integração regional', 'capitalismo'
+].sort((a, b) => b.length - a.length);
 
+const RE_CONCEITOS = new RegExp(
+  '(?<![\\p{L}])(' + CONCEITOS.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![\\p{L}])',
+  'giu'
+);
+const MAX_NEGRITOS = 8;
+
+/* Expressões com espaço ou longas primeiro: são as que carregam o argumento
+   (“endurecimento da criminalização”), e não podem perder a vez para uma
+   palavra solta que aparece antes no parágrafo. */
 function destacar(texto) {
-  let saida = esc(texto);
-  for (const termo of CONCEITOS) {
-    const alvo = esc(termo);
-    const re = new RegExp(alvo.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
-    if (re.test(saida)) {
-      saida = saida.replace(re, m => `<b class="termo">${m}</b>`);
-      break; // um destaque por trecho basta para a leitura
+  const base = esc(texto);
+  const marcas = [];
+  const re = new RegExp(RE_CONCEITOS.source, RE_CONCEITOS.flags);
+  let m;
+  while ((m = re.exec(base))) {
+    marcas.push({ i: m.index, f: m.index + m[0].length, t: m[0], especifica: / /.test(m[0]) || m[0].length >= 12 });
+  }
+  const vistos = new Set();
+  const escolhidas = [];
+  for (const passa of [true, false]) {
+    for (const marca of marcas) {
+      /* As expressões próprias entram todas; o teto existe só para as
+         palavras soltas, que são complemento. */
+      if (!passa && escolhidas.length >= MAX_NEGRITOS) break;
+      if (marca.especifica !== passa) continue;
+      const chave = marca.t.toLowerCase();
+      if (vistos.has(chave)) continue;
+      vistos.add(chave);
+      escolhidas.push(marca);
     }
   }
-  return saida;
+  escolhidas.sort((a, b) => a.i - b.i);
+  let saida = '';
+  let pos = 0;
+  for (const marca of escolhidas) {
+    saida += base.slice(pos, marca.i) + `<b class="termo">${marca.t}</b>`;
+    pos = marca.f;
+  }
+  return saida + base.slice(pos);
 }
 
 function telaTrechos(t) {

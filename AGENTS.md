@@ -16,6 +16,10 @@ Regras específicas desta apresentação. As globais valem igualmente.
 - **Chamadas de citação saem do corpo.** “(Svampa, 2019, p. 34)” e “(p. 30)”
   não poluem o trecho: a página vai para o rodapé da tela, ao lado do nome da
   autora. Parênteses que não são citação, como “(2003-2010)”, ficam.
+- **Conceitos em negrito.** Cada expressão da lista `CONCEITOS`, no gerador,
+  aparece em negrito uma vez por cartão, na primeira ocorrência. Expressões
+  longas (“endurecimento da criminalização”) têm prioridade sobre palavras
+  soltas. Só a apresentação muda; o texto é idêntico.
 - **Passagens repetidas:** o arquivo original tem três pares duplicados
   (ex.: “(p. 30)” e “(Svampa, 2019, p. 30)”). Aparecem uma vez só; o número
   aparece na ficha técnica e é recalculado pelo gerador.

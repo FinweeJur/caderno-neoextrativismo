@@ -42,6 +42,8 @@ contraste — a escolha fica gravada no navegador.
 - **Chamadas de citação fora do corpo:** “(Svampa, 2019, p. 34)” e “(p. 30)”
   saem do trecho e a página vai para o rodapé da tela. Ficam os parênteses
   que não são citação, como “(2003-2010)”.
+- **Conceitos em negrito:** o primeiro uso de cada expressão da lista do
+  gerador ganha negrito dentro do cartão, inclusive dentro de citação.
 - **Repetições:** três passagens aparecem duas vezes no arquivo original
   (uma terminando em “(p. 30)”, outra em “(Svampa, 2019, p. 30)”); ficam uma vez.
 - **Imagens:** vêm do Wikimedia Commons e do acervo do MAB, são ilustrativas
