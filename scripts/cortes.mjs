@@ -15,7 +15,7 @@ export const CORTES = [
   'O Cáp. 2 trata sobre conflitos socioambientais',
   'Já o Cap. 3 fala de complexidades',
   'Por sua vez, o cáp. adentra na nova fase',
-  'Por fim, o Cáp. 5 aborda do contexto geopolítico',
+  'Por fim, o Cáp. 5 aborda o contexto geopolítico',
   /* Telas de um cartão só, com ideia repetida em outra tela. */
   'Henri Lefebvre diz sobre dialética do capital',
   'Trata das diferentes escalas e histórico do neoextrativismo',

@@ -33,8 +33,9 @@ contraste — a escolha fica gravada no navegador. Ao lado do tema, o relógio
 
 ## Regras desta edição
 
-- **O caderno aparece trecho por trecho.** Nada é resumido nem reescrito —
-  inclusive grafias e pontuação originais. Esta edição de aula deixa sete
+- **O caderno aparece trecho por trecho.** Nada é resumido; a revisão
+  corrigiu ortografia, concordância e pontuação, sem trocar conceitos nem
+  escolhas de vocabulário. Esta edição de aula deixa sete
   parágrafos de fora, listados em `scripts/cortes.mjs`; o arquivo da turma
   segue completo em `dados/caderno.txt`. A conferência roda assim:
   `node scripts/conferir-texto.mjs`.

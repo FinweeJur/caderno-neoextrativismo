@@ -4,12 +4,13 @@ Regras específicas desta apresentação. As globais valem igualmente.
 
 ## Conteúdo
 
-- **O texto é intocável — no que é publicado.** Os trechos vêm de
-  `dados/caderno.txt` e saem literais: nenhuma frase reescrita, resumida ou
-  corrigida. A **edição de aula** deixa parágrafos de fora, e eles estão
-  listados em `scripts/cortes.mjs`; o gerador e a conferência pulam essa
-  lista. Devolver um parágrafo é apagar a linha correspondente. O `.txt`
-  original nunca é alterado.
+- **O texto é a fonte, não rascunho.** Os trechos vêm de
+  `dados/caderno.txt`. Nada é resumido nem reescrito; a revisão corrige
+  ortografia, concordância e pontuação, sem trocar conceitos nem vocabulário.
+  A **edição de aula** deixa parágrafos de fora, listados em
+  `scripts/cortes.mjs`; o gerador e a conferência pulam essa lista. Devolver
+  um parágrafo é apagar a linha correspondente. Alterou o `.txt`? Rode a
+  conferência.
 - **De um a cinco trechos por tela**, sempre cortando entre parágrafos. O
   número depende da altura dos cartões: parágrafos curtos rendem cinco na
   mesma tela; longos, um ou dois.

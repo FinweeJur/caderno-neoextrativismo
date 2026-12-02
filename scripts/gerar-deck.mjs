@@ -477,7 +477,7 @@ function telaReferencia() {
     <p class="resumo sobe" style="--i:4"><b>${esc(DISCIPLINA)}</b><br />Professor: ${esc(PROFESSOR)} — <b>${esc(ACADEMIA)}</b></p>
     <hr class="fio" />
     <ul class="ficha ficha--junta sobe" style="--i:5">
-      <li><b>Nada foi reescrito.</b> <span>Os trechos publicados são a transcrição do arquivo da turma, inclusive a grafia e a pontuação originais.</span></li>
+      <li><b>Revisão de texto.</b> <span>A ortografia e a concordância foram corrigidas; conceitos, escolhas de vocabulário e ordem das frases continuam as do arquivo da turma.</span></li>
       <li><b>Edição de aula.</b> <span>${cortados} parágrafos ficam de fora; a lista está na ficha técnica.</span></li>
       <li><b>De um a cinco trechos por tela.</b> <span>O número depende do tamanho dos parágrafos; o corte acontece sempre entre parágrafos, nunca no meio de uma frase.</span></li>
       <li><b>${repetidos} passagens repetidas</b> <span>no próprio arquivo aparecem uma vez só. A ficha técnica registra quais.</span></li>
@@ -558,7 +558,7 @@ const CONCEITOS = [
   'necropolítica', 'psicopolítica', 'cosmopolítica', 'IIRSA', 'COSIPLAN',
   'integração regional', 'capitalismo', 'visão eficientista',
   'socialmente esvaziados', 'desertos verdes', 'deserto verde', 'desertos',
-  'Novo Campo Constestário Latino Americano', 'Camponesa-Indígena Comunitária',
+  'Novo Campo Contestário Latino-Americano', 'Camponesa-Indígena Comunitária',
   'Populista-Movimentista', 'Classista Tradicional', 'Autonomista',
   'multiculturalismo', 'ressubalternização', 'estatização dos movimentos',
   'descolonização', 'Convenção 169/OIT', 'Declaração Universal dos Povos Indígenas',
@@ -687,7 +687,7 @@ function telaCreditos() {
     <p class="olho sobe" style="--i:0">Ficha técnica</p>
     <h2 class="titulo sobe" style="--i:1">Créditos e notas de edição</h2>
     <ul class="ficha sobe" style="--i:2">
-      <li><b>Texto:</b> <span>“Caderno Coletivo Turma PPGER 2026_2”, fichamento de <i>As fronteiras do neoextrativismo na América Latina</i>, de Maristella Svampa (Elefante, 2019). Transcrição do arquivo da turma; as chamadas de citação saíram do corpo dos trechos e a página aparece no rodapé de cada tela.</span></li>
+      <li><b>Texto:</b> <span>“Caderno Coletivo Turma PPGER 2026_2”, fichamento de <i>As fronteiras do neoextrativismo na América Latina</i>, de Maristella Svampa (Elefante, 2019). Transcrição do arquivo da turma, com revisão de ortografia, concordância e pontuação; as chamadas de citação saíram do corpo dos trechos e a página aparece no rodapé de cada tela.</span></li>
       <li><b>Edição de aula:</b> <span>${cortados} parágrafos do arquivo ficam de fora, por decisão de quem conduz a aula, para o fichamento caber em ${telas.length} telas. Nenhum trecho publicado foi reescrito; o arquivo completo está no repositório.</span></li>
       <li><b>Repetições:</b> <span>${repetidos} passagens apareciam duas vezes no arquivo (uma com “(p. 30)”, outra com “(Svampa, 2019, p. 30)”) e foram exibidas uma vez.</span></li>
       <li><b>Imagens:</b> <span>fotos ilustrativas do tema, de duas origens: o acervo livre do Wikimedia Commons (autor, licença e link em cada tela e na lista abaixo) e o acervo do <b>MAB — Movimento dos Atingidos por Barragens</b>, cedido para esta apresentação e usado nas partes sobre conflitos, resistências e movimentos sociais.</span></li>
