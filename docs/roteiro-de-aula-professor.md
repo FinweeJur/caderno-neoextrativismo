@@ -24,13 +24,13 @@ Retomar o lema da ditadura “integrar pra não entregar” e a expansão de bar
 
 Ler em voz alta, alternando alunos, os trechos que definem o conceito: o neoextrativismo como “modo particular de acumulação”, herdeiro do “DNA extrativista” da região, agora com uso intensivo de água, energia e capital. Percorrer as cenas concretas: mega mineração a céu aberto, expansão petrolífera, grandes hidrelétricas, logística e “desertos verdes” (soja, cana, eucalipto, pecuária). Discutir o “consenso das commodities” e a ilusão desenvolvimentista: por que o padrão exportador virou política de Estado independente do governo? Registrar no quadro: reprimarização, desindustrialização prematura, empresas “translatinas” e o papel da China.
 
-## 5. Capítulo 2 — 15 min (telas 31–39)
+## 5. Capítulo 2 — 15 min (telas 31–40)
 
-Abrir com a definição de conflito socioambiental e sua assimetria de poder: empresas versus atingidos. Trabalhar as duas primeiras fases: a “fase da positividade” e a fase da multiplicação dos mega projetos e das resistências — PAC, IIRSA, COSIPLAN e as represas na Amazônia, cobre no Chile e no Peru, carvão na Colômbia, lítio no Salar de Atacama e no Salar del Hombre Muerto. Fechar com a 2.2, Tensão de Territorialidades — a visão eficientista trata o território como “socialmente esvaziado”, e o discurso dos “desertos” justifica a ocupação, daí os “desertos verdes” do Chaco argentino e da Amazônia — e com a 2.3, Matrizes Político-Ideológicas: as quatro correntes (camponesa-indígena, populista-movimentista, classista e autonomista) e as duas pranchas de exemplos (EZLN, MST, MAB, APIB; peronismo, chavismo, lulismo, PCB). Usar as fotos do acervo do MAB que abrem cada tela.
+Abrir com a definição de conflito socioambiental e sua assimetria de poder: empresas versus atingidos. Trabalhar as duas primeiras fases: a “fase da positividade” e a fase da multiplicação dos mega projetos e das resistências — PAC, IIRSA, COSIPLAN e as represas na Amazônia, cobre no Chile e no Peru, carvão na Colômbia, lítio no Salar de Atacama e no Salar del Hombre Muerto. Fechar com a 2.2, Tensão de Territorialidades — a visão eficientista trata o território como “socialmente esvaziado”, e o discurso dos “desertos” justifica a ocupação, daí os “desertos verdes” do Chaco argentino e da Amazônia — e com a 2.3, Matrizes Político-Ideológicas: as quatro correntes (camponesa-indígena, populista-movimentista, classista e autonomista) e as quatro telas de matrizes, com mosaico de fotos (EZLN, MST, MAB, APIB; kirchnerismo, chavismo, cocaleros e posse de Lula; CSP-Conlutas e trabalhadores; MPL e jornadas de junho). Usar as fotos do acervo do MAB que abrem cada tela.
 
-## 6. Fecho — 5 min (telas 40–42)
+## 6. Fecho — 5 min (telas 41–43)
 
-Revisão oral das três ideias centrais: **(i)** o modelo é de escala global e decisão vertical; **(ii)** o território é onde a conta chega; **(iii)** o conflito não é acidente — é o funcionamento do modelo. Lembrete honesto: o caderno termina no capítulo 2; os capítulos 3, 4 e 5 ficam como leitura para a próxima aula. As telas 41 e 42 são apêndice: referência, modo de leitura e créditos das fotos.
+Revisão oral das três ideias centrais: **(i)** o modelo é de escala global e decisão vertical; **(ii)** o território é onde a conta chega; **(iii)** o conflito não é acidente — é o funcionamento do modelo. Lembrete honesto: o caderno termina no capítulo 2; os capítulos 3, 4 e 5 ficam como leitura para a próxima aula. As telas 42 e 43 são apêndice: referência, modo de leitura e créditos das fotos.
 
 ---
 

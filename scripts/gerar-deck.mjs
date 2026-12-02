@@ -302,11 +302,24 @@ function fechaTrechos() {
   acumulado = [];
 }
 
+let matrizBloco = null;
+
 for (const b of pedaços) {
   if (b.tipo === 'secao') {
     fechaTrechos();
     const chave = chaveDaSecao(b.texto);
     if (chave) abreSecao(chave);
+    continue;
+  }
+  /* A 2.3 sai do fluxo comum: cada matriz ganha uma tela própria, com
+     mosaico de fotos. Os cinco parágrafos são o intro e as quatro correntes. */
+  if (b.tipo === 'rubrica' && /^2\.3\s/i.test(b.texto)) {
+    fechaTrechos();
+    matrizBloco = { rubrica: b.texto, itens: [] };
+    continue;
+  }
+  if (matrizBloco && b.tipo === 'p') {
+    matrizBloco.itens.push(b.texto);
     continue;
   }
   if (b.tipo === 'rubrica') {
@@ -334,6 +347,39 @@ for (const b of pedaços) {
 }
 fechaTrechos();
 
+/* Cinco telas da 2.3: a abertura e uma por corrente. Cada matriz ganha um
+   mosaico; o parágrafo vira título + cartão, sem repetir o nome da corrente. */
+const MATRIZES_FOTOS = {
+  camponesa: ['ezln', 'mst-2007', 'mab-flickr', 'atl-2024'],
+  populista: ['kirchnerismo', 'chavismo-marcha', 'cocaleros', 'lula-posse'],
+  classista: ['conlutas-1', 'conlutas-2', 'trabalhadores-1', 'trabalhadores-2'],
+  autonomista: ['mpl-1', 'mpl-2', 'jornada-1', 'jornada-2']
+};
+
+if (matrizBloco) {
+  const itens = matrizBloco.itens;
+  if (itens.length !== 5) throw new Error('2.3: esperava 5 parágrafos, achei ' + itens.length);
+  telas.push({
+    tipo: 'matriz',
+    chave: 'intro',
+    titulo: 'Matrizes Político-Ideológicas e Giro Ecoterritorial das Lutas',
+    itens: [itens[0]],
+    fotos: []
+  });
+  ['camponesa', 'populista', 'classista', 'autonomista'].forEach((chave, k) => {
+    const texto = itens[k + 1];
+    const corte = texto.indexOf(' - ');
+    if (corte < 0) throw new Error('2.3: matriz sem separador: ' + chave);
+    telas.push({
+      tipo: 'matriz',
+      chave,
+      titulo: texto.slice(0, corte),
+      itens: [texto.slice(corte + 3)],
+      fotos: MATRIZES_FOTOS[chave]
+    });
+  });
+}
+
 /* Uma prancha: as oito cenas que definem o modelo, logo depois da ficha de
    quem conduz. A antiga prancha de fecho e a tela "O caderno para aqui"
    saíram na edição de aula. */
@@ -344,26 +390,9 @@ const PRANCHAS = {
     resumo: 'Mina, carvão, rejeitos, monocultura, soja, refinaria e porto: as cenas que o livro reúne sob o nome de neoextrativismo. Fotos ilustrativas de acervos livres.',
     fotos: ['chuquicamata', 'cerrejon', 'brumadinho-aerea', 'eucalipto-es',
             'colheita-soja', 'eucalipto-estrada', 'reduc', 'porto-santos']
-  },
-  /* Duas pranchas cobrem os exemplos citados na 2.3: os movimentos do campo
-     e dos povos, e os governos e partidos. São galerias, não fundos — as
-     imagens podem repetir as que já abrem telas. */
-  'exemplos-1': {
-    olho: 'Os exemplos',
-    titulo: 'Povos e movimentos',
-    resumo: 'Os exemplos de luta citados na 2.3: EZLN, MST, MAB e APIB. Fotos de acervos livres.',
-    fotos: ['ezln', 'mst-2007', 'mab-ato', 'atl-2024']
-  },
-  'exemplos-2': {
-    olho: 'Os exemplos',
-    titulo: 'Governos e partidos',
-    resumo: 'Peronismo, chavismo, lulismo e PCB: as matrizes que atravessam o Estado e os partidos.',
-    fotos: ['peronismo', 'chavismo', 'lulismo', 'pcb']
   }
 };
 
-telas.push({ tipo: 'prancha', chave: 'exemplos-1' });
-telas.push({ tipo: 'prancha', chave: 'exemplos-2' });
 telas.push({ tipo: 'perguntas' });
 /* Referência e modo de leitura saem da abertura e viram apêndice, junto dos
    créditos. */
@@ -659,6 +688,33 @@ ${figuras}
 </section>`;
 }
 
+/* Matriz da 2.3: uma corrente por tela. O mosaico ocupa o fundo inteiro,
+   com uma foto por coluna; o texto corre por cima, na coluna da esquerda. */
+function telaMatriz(t) {
+  const temFotos = t.fotos && t.fotos.length;
+  const mosaico = temFotos
+    ? `  <div class="mosaico" style="--colunas:${t.fotos.length}" aria-hidden="true">
+${t.fotos.map(k => `      <img src="${esc(FOTOS[k].arquivo)}" alt="" loading="lazy" />`).join('\n')}
+  </div>`
+    : '';
+  const creditos = temFotos
+    ? t.fotos.map(k => `${esc(FOTOS[k].autor)} (${esc(FOTOS[k].licenca)})`).join(' · ')
+    : '';
+  const cards = t.itens.map((texto, i) => `      <p class="excerto sobe" style="--i:${i + 2}">${destacar(texto)}</p>`).join('\n');
+  return `
+<section class="tela tela--matriz" aria-label="${esc(t.titulo)}">
+${mosaico}
+  <div class="miolo">
+    <p class="olho sobe" style="--i:0">${t.chave === 'intro' ? '2.3' : '2.3 · matriz'}</p>
+    <h2 class="titulo titulo--matriz sobe" style="--i:1">${esc(t.titulo)}</h2>
+    <div class="excertos">
+${cards}
+    </div>
+  </div>
+${creditos ? `  <p class="credito-mosaico">Fotos: ${creditos}</p>` : ''}
+</section>`;
+}
+
 /* Tela de debate: só o título, para o debate começar da turma, não de uma
    lista pronta. As perguntas ficam com quem conduz a aula. */
 function telaPerguntas() {
@@ -726,6 +782,7 @@ const CORPO = telas.map(t => {
     case 'secao': return telaSecao(t);
     case 'trechos': return telaTrechos(t);
     case 'prancha': return telaPrancha(t);
+    case 'matriz': return telaMatriz(t);
     case 'perguntas': return telaPerguntas();
     case 'creditos': return telaCreditos();
     default: return '';

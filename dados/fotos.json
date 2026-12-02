@@ -310,41 +310,115 @@
   "ezln": {
     "arquivo": "assets/fotos/ezln.jpg",
     "local": "EZLN · Chiapas, México",
-    "legenda": "Placa do território zapatista, em Chiapas.",
-    "autor": "Matthew T Rader",
+    "legenda": "Integrantes do Exército Zapatista de Libertação Nacional, em Chiapas.",
+    "autor": "The Guardian",
+    "licenca": "© The Guardian — uso educacional",
+    "pagina": "https://www.theguardian.com/world/2024/jan/01/ezln-zapatista-uprising-30-years-mexico",
+    "credito": "Foto: The Guardian"
+  },
+  "mab-flickr": {
+    "arquivo": "assets/fotos/mab-flickr.jpg",
+    "local": "Ato do MAB · Mariana, MG",
+    "legenda": "Ato “Revida Mariana”, em 2023.",
+    "autor": "MAB",
+    "licenca": "acervo do movimento",
+    "pagina": "https://www.flickr.com/photos/mabbrasil/53863451541/",
+    "credito": "Foto: Acervo MAB — Movimento dos Atingidos por Barragens"
+  },
+  "kirchnerismo": {
+    "arquivo": "assets/fotos/kirchnerismo.jpg",
+    "local": "Kirchnerismo · Buenos Aires",
+    "legenda": "Marcha em apoio a Cristina Kirchner na Plaza de Mayo.",
+    "autor": "Graciasalbertico22",
     "licenca": "CC BY-SA 4.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Zapatistas_Territory_sign_in_Chiapas,_Mexico.jpg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Plaza_de_Mayo,_marcha_CFK.jpg"
   },
-  "peronismo": {
-    "arquivo": "assets/fotos/peronismo.jpg",
-    "local": "Peronismo · Buenos Aires",
-    "legenda": "Manifestação oficialista no primeiro governo de Perón, na Plaza de Mayo.",
-    "autor": "Autor desconhecido",
-    "licenca": "Domínio público",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Manifestaci%C3%B3n_oficialista_durante_el_primer_gobierno_de_Per%C3%B3n.jpg"
-  },
-  "chavismo": {
-    "arquivo": "assets/fotos/chavismo.jpg",
+  "chavismo-marcha": {
+    "arquivo": "assets/fotos/chavismo-marcha.jpg",
     "local": "Chavismo · Caracas",
-    "legenda": "Dilma Rousseff e Hugo Chávez em Caracas.",
-    "autor": "Roberto Stuckert Filho/PR",
-    "licenca": "CC BY-SA 2.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Rousseff_and_Ch%C3%A1vez_in_Caracas,_Venezuela.jpg"
-  },
-  "lulismo": {
-    "arquivo": "assets/fotos/lulismo.jpg",
-    "local": "Lulismo · São Paulo",
-    "legenda": "Lula em comício de Fernando Haddad, em 2018.",
-    "autor": "Henrique Boney",
+    "legenda": "1º de Maio chavista em Caracas, 2011.",
+    "autor": "Wilfredo Rodríguez",
     "licenca": "CC BY-SA 3.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Ex_presidente_Lula_em_com%C3%ADcio_de_Fernando_Haddad.JPG"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Chavez_primero_de_Mayo_2011.jpg"
   },
-  "pcb": {
-    "arquivo": "assets/fotos/pcb.jpg",
-    "local": "PCB · Campinas",
-    "legenda": "Evento de pré-candidaturas do PCB na UNICAMP, em 2022.",
-    "autor": "Alebasi24",
+  "cocaleros": {
+    "arquivo": "assets/fotos/cocaleros.jpg",
+    "local": "Cocaleros e apoiadores de Evo · La Paz",
+    "legenda": "Ato de apoio a Evo Morales, em La Paz, 2024.",
+    "autor": "Radio Kausachun Coca",
+    "licenca": "CC BY 3.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Pancarta_en_apoyo_a_ReEleccion_de_Evo_Morales_en_La_Paz_-_SEP_23,_2024.jpg"
+  },
+  "conlutas-1": {
+    "arquivo": "assets/fotos/conlutas-1.jpg",
+    "local": "CSP-Conlutas · 2015",
+    "legenda": "2º Congresso Nacional da CSP-Conlutas.",
+    "autor": "Romerito Pontes",
+    "licenca": "CC BY 2.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:(2015-06-04)_2%C2%BA_Congresso_Nacional_da_CSP-Conlutas_Dia1_065_Romerito_Pontes_(18527893850).jpg"
+  },
+  "conlutas-2": {
+    "arquivo": "assets/fotos/conlutas-2.jpg",
+    "local": "CSP-Conlutas · 2015",
+    "legenda": "2º Congresso Nacional da CSP-Conlutas.",
+    "autor": "Romerito Pontes",
+    "licenca": "CC BY 2.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:(2015-06-05)_2%C2%BA_Congresso_Nacional_da_CSP-Conlutas_Dia2_098_Romerito_Pontes_(18709579515).jpg"
+  },
+  "trabalhadores-1": {
+    "arquivo": "assets/fotos/trabalhadores-1.jpg",
+    "local": "Movimentos sociais · Porto Alegre",
+    "legenda": "Manifestação de movimentos sociais, maio de 2025.",
+    "autor": "Heylenny",
     "licenca": "CC BY-SA 4.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Evento_21_desafios_para_o_Brasil_do_futuro_-_pr%C3%A9_candidaturas_do_PCB_2022_na_UNICAMP.jpg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Manifesta%C3%A7%C3%A3o_de_movimentos_sociais_a_15_de_maio_de_2025_em_Porto_Alegre.jpg"
+  },
+  "trabalhadores-2": {
+    "arquivo": "assets/fotos/trabalhadores-2.jpg",
+    "local": "Manifestação pela educação · Sorocaba",
+    "legenda": "Ato pela educação, maio de 2019.",
+    "autor": "Ogat",
+    "licenca": "CC BY-SA 4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Manifesta%C3%A7%C3%A3o_pela_educa%C3%A7%C3%A3o_(30_maio_2019)_em_sorocaba_41.jpg"
+  },
+  "mpl-1": {
+    "arquivo": "assets/fotos/mpl-1.jpg",
+    "local": "MPL · São Paulo, 2013",
+    "legenda": "Protesto do Movimento Passe Livre contra o aumento das tarifas.",
+    "autor": "Gianluca Ramalho Misiti",
+    "licenca": "CC BY 2.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Protesto_-_Movimento_Passe_Livre_07.06.2013_-_-10_(8986475317).jpg"
+  },
+  "mpl-2": {
+    "arquivo": "assets/fotos/mpl-2.jpg",
+    "local": "MPL · São Paulo, 2013",
+    "legenda": "Protesto do Movimento Passe Livre contra o aumento das tarifas.",
+    "autor": "Gianluca Ramalho Misiti",
+    "licenca": "CC BY 2.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Protesto_-_Movimento_Passe_Livre_07.06.2013_-_-18_(8986526959).jpg"
+  },
+  "jornada-1": {
+    "arquivo": "assets/fotos/jornada-1.jpg",
+    "local": "Jornadas de junho · Brasília, 2013",
+    "legenda": "Protesto em frente ao Congresso Nacional, 17 de junho de 2013.",
+    "autor": "Valter Campanato/ABr",
+    "licenca": "CC BY 3.0 BR",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Protesto_no_Congresso_Nacional_do_Brasil,_17_de_junho_de_2013.jpg"
+  },
+  "jornada-2": {
+    "arquivo": "assets/fotos/jornada-2.jpg",
+    "local": "Jornadas de junho · 2013",
+    "legenda": "Protesto de junho de 2013.",
+    "autor": "Tomaz Silva/ABr",
+    "licenca": "CC BY 3.0 BR",
+    "pagina": "https://commons.wikimedia.org/wiki/File:ABr17062013TMZ0029.jpg"
+  },
+  "lula-posse": {
+    "arquivo": "assets/fotos/lula-posse.jpg",
+    "local": "Posse de Lula · Brasília, 2003",
+    "legenda": "Multidão celebra a posse de Lula, em 1º de janeiro de 2003.",
+    "autor": "Estado de Minas",
+    "licenca": "© Estado de Minas — uso educacional",
+    "pagina": "https://i.em.com.br/Rvp643McBl_erONHMepOtvx1M9o=/790x/smart/imgsapp.em.com.br/app/noticia_127983242361/2022/09/13/1393240/milhares-de-apoiadores-de-lula-celebraram-a-sua-chegada-em-brasilia-em-1o-de-janeiro-de-2003-_2_120970.jpeg"
   }
 }
