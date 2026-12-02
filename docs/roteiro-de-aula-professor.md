@@ -24,13 +24,13 @@ Retomar o lema da ditadura “integrar pra não entregar” e a expansão de bar
 
 Ler em voz alta, alternando alunos, os trechos que definem o conceito: o neoextrativismo como “modo particular de acumulação”, herdeiro do “DNA extrativista” da região, agora com uso intensivo de água, energia e capital. Percorrer as cenas concretas: mega mineração a céu aberto, expansão petrolífera, grandes hidrelétricas, logística e “desertos verdes” (soja, cana, eucalipto, pecuária). Discutir o “consenso das commodities” e a ilusão desenvolvimentista: por que o padrão exportador virou política de Estado independente do governo? Registrar no quadro: reprimarização, desindustrialização prematura, empresas “translatinas” e o papel da China.
 
-## 5. Capítulo 2 — 15 min (telas 31–34)
+## 5. Capítulo 2 — 15 min (telas 31–35)
 
-Abrir com a definição de conflito socioambiental e sua assimetria de poder: empresas versus atingidos. Trabalhar as duas primeiras fases: a “fase da positividade” e a fase da multiplicação dos mega projetos e das resistências — PAC, IIRSA, COSIPLAN e as represas na Amazônia, cobre no Chile e no Peru, carvão na Colômbia, lítio no Salar de Atacama e no Salar del Hombre Muerto. Usar as fotos do acervo do MAB que abrem cada tela.
+Abrir com a definição de conflito socioambiental e sua assimetria de poder: empresas versus atingidos. Trabalhar as duas primeiras fases: a “fase da positividade” e a fase da multiplicação dos mega projetos e das resistências — PAC, IIRSA, COSIPLAN e as represas na Amazônia, cobre no Chile e no Peru, carvão na Colômbia, lítio no Salar de Atacama e no Salar del Hombre Muerto. Fechar com a 2.2, Tensão de Territorialidades: a visão eficientista trata o território como “socialmente esvaziado”, e o discurso dos “desertos” justifica a ocupação — daí os “desertos verdes” do Chaco argentino e da Amazônia. Usar as fotos do acervo do MAB que abrem cada tela.
 
-## 6. Fecho — 5 min (telas 35–37)
+## 6. Fecho — 5 min (telas 36–38)
 
-Revisão oral das três ideias centrais: **(i)** o modelo é de escala global e decisão vertical; **(ii)** o território é onde a conta chega; **(iii)** o conflito não é acidente — é o funcionamento do modelo. Lembrete honesto: o caderno termina no capítulo 2; os capítulos 3, 4 e 5 ficam como leitura para a próxima aula. As telas 36 e 37 são apêndice: referência, modo de leitura e créditos das fotos.
+Revisão oral das três ideias centrais: **(i)** o modelo é de escala global e decisão vertical; **(ii)** o território é onde a conta chega; **(iii)** o conflito não é acidente — é o funcionamento do modelo. Lembrete honesto: o caderno termina no capítulo 2; os capítulos 3, 4 e 5 ficam como leitura para a próxima aula. As telas 37 e 38 são apêndice: referência, modo de leitura e créditos das fotos.
 
 ---
 

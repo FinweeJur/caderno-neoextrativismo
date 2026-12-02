@@ -282,5 +282,13 @@
     "autor": "MAB",
     "licenca": "acervo do movimento",
     "pagina": ""
+  },
+  "soja-santa-fe": {
+    "arquivo": "assets/fotos/soja-santa-fe.jpg",
+    "local": "Monocultura de soja · Santa Fe, Argentina",
+    "legenda": "Lavoura de soja no sul de Santa Fe, na Pampa argentina.",
+    "autor": "Seba864",
+    "licenca": "Domínio público",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Cultivo_de_soja.jpg"
   }
 }

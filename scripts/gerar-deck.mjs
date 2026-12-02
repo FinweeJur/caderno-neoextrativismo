@@ -174,7 +174,7 @@ const SECOES = {
     id: 'capitulo-2',
     titulo: 'Conflitos socioambientais e linguagem de valorização',
     sobre: 'Capítulo 2 — escalas, fases e as lutas que o modelo encontra.',
-    fotos: ['mab-assembleia', 'mab-vista-aerea-1', 'mab-vista-aerea-2', 'mab-ato', 'mab-atingidos', 'mab-itinga']
+    fotos: ['mab-assembleia', 'mab-vista-aerea-1', 'mab-vista-aerea-2', 'mab-ato', 'soja-santa-fe']
   }
 };
 
@@ -538,7 +538,8 @@ const CONCEITOS = [
   'padrão latino-americano', 'policentrismo', 'território', 'territórios',  'territorial', 'territorialidade', 'grilagem de terras', 'grilagem',
   'povos originários', 'povos indígenas', 'movimentos indígenas',
   'necropolítica', 'psicopolítica', 'cosmopolítica', 'IIRSA', 'COSIPLAN',
-  'integração regional', 'capitalismo'
+  'integração regional', 'capitalismo', 'visão eficientista',
+  'socialmente esvaziados', 'desertos verdes', 'deserto verde', 'desertos'
 ].sort((a, b) => b.length - a.length);
 
 const RE_CONCEITOS = new RegExp(
