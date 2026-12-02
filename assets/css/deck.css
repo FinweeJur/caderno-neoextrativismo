@@ -242,8 +242,9 @@ h2.titulo--secao { font-size: var(--t-secao); max-width: 18ch; }
 }
 .secao-paginas { font-size: var(--t-peq); color: var(--cp-text-soft); margin-top: var(--e4); }
 
-/* Ficha de quem apresenta: sem foto, para o nome ficar sozinho na tela. */
-.tela--bio { justify-content: flex-start; }
+/* Ficha de quem apresenta: a foto do ato corre no fundo, fora da coluna de
+   texto, para o nome continuar legível. */
+.tela--bio { justify-content: flex-start; --fundo-op: .95; }
 @media (min-height: 700px) { .tela--bio { justify-content: center; } }
 .tela--bio .titulo { max-width: 22ch; }
 .tela--bio .ficha { margin-top: var(--e4); }
@@ -253,6 +254,9 @@ h2.titulo--secao { font-size: var(--t-secao); max-width: 18ch; }
 /* ═══ 7. PRANCHA DE FOTOS ═════════════════════════════════════════════════ */
 .prancha { display: grid; gap: var(--e3); grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--e3); }
 @media (min-width: 640px) { .prancha { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* Laptop de 768 px de altura: sem centralizar, o título da prancha não some
+   atrás da casca. */
+@media (max-height: 820px) { .tela--prancha { justify-content: flex-start; } }
 .prancha figure { margin: 0; display: grid; gap: 5px; align-content: start; }
 .prancha img {
   display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover;
@@ -321,6 +325,24 @@ h2.titulo--secao { font-size: var(--t-secao); max-width: 18ch; }
 .ficha li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 50%; background: var(--cp-primary); }
 .ficha li span { color: var(--cp-text-soft); }
 
+/* Apêndice: referência e créditos usam a mesma lista, com respiro menor. */
+.ficha--junta { gap: var(--e2); margin-top: var(--e3); }
+.tela--referencia .ficha--junta { gap: 5px; }
+.tela--referencia .ficha--junta li { line-height: 1.45; }
+.fio {
+  height: 0; border: 0;
+  border-top: 1px solid color-mix(in srgb, var(--cp-border) 80%, transparent);
+  margin: var(--e4) 0 var(--e3);
+}
+.subtitulo {
+  font-family: var(--font-display); font-weight: 600;
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height: 1.15;
+  letter-spacing: -.01em; color: var(--cp-text); margin: 0 0 var(--e3);
+}
+/* Créditos com a lista de fotos: o apêndice rola dentro da tela. */
+.tela--creditos { justify-content: flex-start; }
+.tela--creditos .creditos-fotos { margin-top: var(--e4); }
+
 .creditos-fotos {
   list-style: none; margin: var(--e4) 0 0; padding: 0;
   display: grid; gap: var(--e2); grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -366,6 +388,13 @@ h2.titulo--secao { font-size: var(--t-secao); max-width: 18ch; }
 }
 .tela .miolo { position: relative; z-index: 3; }
 
+/* A foto do condutor é ampliada e puxada para a direita: assim o rosto cai na
+   área livre, e não atrás da lista de credenciais. */
+.tela--bio::before {
+  background-size: 132% auto;
+  background-position: 14% center;
+}
+
 /* Capa e aberturas: a foto vale mais, o texto é curto. */
 .tela--capa, .tela--secao { --fundo-op: 1; }
 .tela--capa::before, .tela--secao::before {
@@ -388,6 +417,9 @@ h2.titulo--secao { font-size: var(--t-secao); max-width: 18ch; }
 /* No celular a foto fica atrás de tudo, com véu mais fechado: a coluna de
    texto passa a ocupar a largura inteira. */
 @media (max-width: 760px) {
+  /* Conteúdo alto com centralização vertical perderia o topo: na ficha do
+     condutor e na prancha de fotos o texto começa no alto e rola na tela. */
+  .tela--bio, .tela--prancha { justify-content: flex-start; }
   .tela::before {
     background-position: 60% center;
     opacity: calc(var(--fundo-op, .72) * .8);

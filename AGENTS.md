@@ -7,7 +7,12 @@ Regras específicas desta apresentação. As globais valem igualmente.
 - **O texto é intocável.** Os trechos vêm de `dados/caderno.txt` e devem sair
   na íntegra: nenhuma frase reescrita, resumida ou corrigida. Alterou o
   `.txt`? Rode a conferência.
-- **Máximo três trechos por tela**, sempre cortando entre parágrafos.
+- **De um a cinco trechos por tela**, sempre cortando entre parágrafos. O
+  número depende da altura dos cartões: parágrafos curtos rendem cinco na
+  mesma tela; longos, um ou dois.
+- **Chamadas de citação saem do corpo.** “(Svampa, 2019, p. 34)” e “(p. 30)”
+  não poluem o trecho: a página vai para o rodapé da tela, ao lado do nome da
+  autora. Parênteses que não são citação, como “(2003-2010)”, ficam.
 - **Passagens repetidas:** o arquivo original tem três pares duplicados
   (ex.: “(p. 30)” e “(Svampa, 2019, p. 30)”). Aparecem uma vez só; o número
   aparece na ficha técnica e é recalculado pelo gerador.
@@ -34,8 +39,9 @@ E no navegador, em 390 px e em 700×520:
 - `index.html` é **gerado** — não edite à mão, mexa no gerador.
 - `assets/css/deck.css` usa os tokens `--cp-*` de `temas/temas.css`, iguais aos
   do portal Controle Popular e da proposta da RENAP.
-- Telas: capa → biografia → referência → como ler → prancha → sumário →
-  quatro partes → fim → perguntas → créditos → fotografias (duas telas).
+- Telas: capa → biografia → prancha de abertura → sumário → quatro partes
+  → prancha de fecho → fim → perguntas → referência → créditos com a lista
+  de fotos.
 - Cada foto de fundo aparece **uma vez só** no caderno: o gerador registra as
   chaves usadas e para com erro se uma imagem fosse repetir. As listas de
   `SECOES` têm exatamente o número de telas de cada parte.

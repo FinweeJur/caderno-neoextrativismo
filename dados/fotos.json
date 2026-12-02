@@ -63,14 +63,6 @@
     "licenca": "CC BY-SA 2.0",
     "pagina": "https://commons.wikimedia.org/wiki/File:Salar_de_Atacama_(26530969695).jpg"
   },
-  "litio-argentina": {
-    "arquivo": "assets/fotos/litio-argentina.jpg",
-    "local": "Salar del Hombre Muerto, Argentina",
-    "legenda": "Salar del Hombre Muerto (Argentina): piscinas de evaporação de lítio.",
-    "autor": "INPE / OBT",
-    "licenca": "CC BY-SA 2.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Lithium_Mining_at_Salar_del_Hombre_Muerto,_Argentina.jpg"
-  },
   "belo-monte": {
     "arquivo": "assets/fotos/belo-monte.jpg",
     "local": "Rio Xingu, PA",
@@ -156,15 +148,6 @@
     "pagina": "",
     "credito": "Foto: Acervo MAB — Movimento dos Atingidos por Barragens"
   },
-  "mab-ato-amazonia": {
-    "arquivo": "assets/fotos/mab-ato-amazonia.jpg",
-    "local": "Dia da Amazônia, 2025",
-    "legenda": "Ato público pelo Dia da Amazônia, setembro de 2025.",
-    "autor": "MAB",
-    "licenca": "acervo do movimento",
-    "pagina": "",
-    "credito": "Foto: Acervo MAB — Movimento dos Atingidos por Barragens"
-  },
   "mab-atingidos": {
     "arquivo": "assets/fotos/mab-atingidos.jpg",
     "local": "Participantes",
@@ -181,22 +164,6 @@
     "autor": "Seba864",
     "licenca": "domínio público",
     "pagina": "https://commons.wikimedia.org/wiki/File:Cultivo_de_soja.jpg"
-  },
-  "cana": {
-    "arquivo": "assets/fotos/cana.jpg",
-    "local": "Cana-de-açúcar, Brasil",
-    "legenda": "Plantação de cana-de-açúcar: um dos “desertos verdes” citados no caderno.",
-    "autor": "Jose Roberto V. Morales",
-    "licenca": "CC BY 3.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Cana-de-a%C3%A7%C3%BAcar_-_panoramio.jpg"
-  },
-  "gado": {
-    "arquivo": "assets/fotos/gado.jpg",
-    "local": "Pecuária, Brasil",
-    "legenda": "Gado nelore em pastagem: a fronteira agropecuária sobre o Cerrado.",
-    "autor": "Carlos Ebert",
-    "licenca": "CC BY 2.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Nelore_cattle_Brasil.jpg"
   },
   "tucurui": {
     "arquivo": "assets/fotos/tucurui.jpg",
@@ -262,14 +229,6 @@
     "licenca": "CC BY 2.0",
     "pagina": "https://commons.wikimedia.org/wiki/File:SOBREVVO_EM_RONDONIA_DIA_07-08-2020_(FOTO_BRUNO_KELLY)_(2)_(50224611837).jpg"
   },
-  "no-al-litio": {
-    "arquivo": "assets/fotos/no-al-litio.jpg",
-    "local": "Salinas Grandes, Argentina",
-    "legenda": "Placa contra a mineração de lítio nas Salinas Grandes, em Jujuy.",
-    "autor": "Wikiarchivista",
-    "licenca": "CC BY-SA 4.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Salinas_Grandes,_Jujuy._%22No_al_litio%22_01.jpg"
-  },
   "queimada": {
     "arquivo": "assets/fotos/queimada.jpg",
     "local": "Amazônia",
@@ -302,14 +261,6 @@
     "licenca": "CC BY-SA 3.0",
     "pagina": "https://commons.wikimedia.org/wiki/File:Transportando_carb%C3%B3n_de_la_mina_del_Cerrej%C3%B3n_-_panoramio.jpg"
   },
-  "porto-suape": {
-    "arquivo": "assets/fotos/porto-suape.jpg",
-    "local": "Suape, PE",
-    "legenda": "Guindastes e contêineres no porto de Suape.",
-    "autor": "Complexo Industrial Portuário de Suape",
-    "licenca": "CC BY-SA 2.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Navio_de_cont%C3%AAineres_nem_opera%C3%A7%C3%A3o_no_TECON_(34157447141).jpg"
-  },
   "cana-mata": {
     "arquivo": "assets/fotos/cana-mata.jpg",
     "local": "Brasil",
@@ -325,14 +276,6 @@
     "autor": "Coordenação-Geral de Observação da Terra/INPE",
     "licenca": "CC BY-SA 2.0",
     "pagina": "https://commons.wikimedia.org/wiki/File:Salar_de_Atacama,_Chile.jpg"
-  },
-  "salinas-02": {
-    "arquivo": "assets/fotos/salinas-02.jpg",
-    "local": "Salinas Grandes, Argentina",
-    "legenda": "Caminho sobre a crosta de sal das Salinas Grandes, em Jujuy.",
-    "autor": "Wikiarchivista",
-    "licenca": "CC BY-SA 4.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Salinas_Grandes,_Jujuy._%22No_al_litio%22_02.jpg"
   },
   "colheita-soja": {
     "arquivo": "assets/fotos/colheita-soja.jpg",
@@ -381,5 +324,13 @@
     "autor": "Complexo Industrial Portuário de Suape",
     "licenca": "CC BY-SA 2.0",
     "pagina": "https://commons.wikimedia.org/wiki/File:NAVIO_PORTA-CONT%C3%8AINERES.jpg"
+  },
+  "condutor": {
+    "arquivo": "assets/fotos/condutor.jpg",
+    "local": "Ato do MAB",
+    "legenda": "Artur Colito discursa em ato do MAB.",
+    "autor": "MAB",
+    "licenca": "acervo do movimento",
+    "pagina": ""
   }
 }

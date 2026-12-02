@@ -12,25 +12,25 @@
 
 ## 1. Mística — Poema “Cinco Mulheres” — Eduardo Galeano
 
-## 2. Abertura — 3 min (telas 1–6)
+## 2. Abertura — 3 min (telas 1–4)
 
-Apresentar quem conduz a aula e de onde vem o fichamento: trabalho coletivo da turma, publicado integralmente, trecho por trecho. Mostrar a referência do livro e combinar o contrato de leitura: nada foi reescrito; cada tela traz no máximo três trechos.
+Apresentar quem conduz a aula e de onde vem o fichamento: trabalho coletivo da turma, publicado integralmente, trecho por trecho. A referência do livro e o contrato de leitura (nada foi reescrito; de um a cinco trechos por tela) ficam no apêndice final, para consulta.
 
-## 3. Apresentação e Introdução — 7 min (telas 7–19)
+## 3. Apresentação e Introdução — 7 min (telas 5–12)
 
 Retomar o lema da ditadura “integrar pra não entregar” e a expansão de barragens, soja, cana, eucalipto e pecuária sobre o Cerrado e a Amazônia. Mostrar o ciclo progressista (2001–2016): boom das commodities, gasto social ampliado e, ao mesmo tempo, negação das desigualdades ambientais. Fixar a síntese que atravessa o livro: **“+ extrativismo = − democracia”**.
 
-## 4. Capítulo 1 — 15 min (telas 20–42)
+## 4. Capítulo 1 — 15 min (telas 13–33)
 
 Ler em voz alta, alternando alunos, os trechos que definem o conceito: o neoextrativismo como “modo particular de acumulação”, herdeiro do “DNA extrativista” da região, agora com uso intensivo de água, energia e capital. Percorrer as cenas concretas: mega mineração a céu aberto, expansão petrolífera, grandes hidrelétricas, logística e “desertos verdes” (soja, cana, eucalipto, pecuária). Discutir o “consenso das commodities” e a ilusão desenvolvimentista: por que o padrão exportador virou política de Estado independente do governo? Registrar no quadro: reprimarização, desindustrialização prematura, empresas “translatinas” e o papel da China.
 
-## 5. Capítulo 2 — 15 min (telas 43–51)
+## 5. Capítulo 2 — 15 min (telas 34–40)
 
 Abrir com a definição de conflito socioambiental e sua assimetria de poder: empresas versus atingidos. Trabalhar as duas primeiras fases: a “fase da positividade” e a fase da multiplicação dos mega projetos e das resistências — PAC, IIRSA, COSIPLAN e as represas na Amazônia, cobre no Chile e no Peru, carvão na Colômbia, lítio no Salar de Atacama e no Salar del Hombre Muerto. Usar as fotos de territórios e movimentos sociais (acervo do MAB).
 
-## 6. Fecho — 5 min (telas 52–53)
+## 6. Fecho — 5 min (telas 41–42)
 
-Revisão oral das três ideias centrais: **(i)** o modelo é de escala global e decisão vertical; **(ii)** o território é onde a conta chega; **(iii)** o conflito não é acidente — é o funcionamento do modelo. Lembrete honesto: o caderno termina no capítulo 2; os capítulos 3, 4 e 5 ficam como leitura para a próxima aula.
+Revisão oral das três ideias centrais: **(i)** o modelo é de escala global e decisão vertical; **(ii)** o território é onde a conta chega; **(iii)** o conflito não é acidente — é o funcionamento do modelo. Lembrete honesto: o caderno termina no capítulo 2; os capítulos 3, 4 e 5 ficam como leitura para a próxima aula. As telas 43 e 44 são apêndice: referência, modo de leitura e créditos das fotos.
 
 ---
 

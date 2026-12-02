@@ -35,11 +35,16 @@ contraste — a escolha fica gravada no navegador.
 - **O caderno aparece na íntegra.** Nenhum parágrafo foi cortado, resumido ou
   reescrito — inclusive grafias e pontuação originais. A conferência roda assim:
   `node scripts/conferir-texto.mjs`.
-- **No máximo três trechos por tela**, sempre com corte entre parágrafos.
+- **De um a cinco trechos por tela**, sempre com corte entre parágrafos. O
+  gerador mede os cartões e só fecha a tela quando o próximo não cabe.
+- **Chamadas de citação fora do corpo:** “(Svampa, 2019, p. 34)” e “(p. 30)”
+  saem do trecho e a página vai para o rodapé da tela. Ficam os parênteses
+  que não são citação, como “(2003-2010)”.
 - **Repetições:** três passagens aparecem duas vezes no arquivo original
   (uma terminando em “(p. 30)”, outra em “(Svampa, 2019, p. 30)”); ficam uma vez.
-- **Imagens:** todas vêm do Wikimedia Commons, são ilustrativas do tema e estão
-  creditadas na última tela e no rodapé de cada tela onde aparecem.
+- **Imagens:** vêm do Wikimedia Commons e do acervo do MAB, são ilustrativas
+  do tema e estão creditadas no rodapé de cada tela e na última tela, que
+  reúne ficha técnica e lista de fotos.
 - **Limite do arquivo:** o caderno da turma termina no capítulo 2. A apresentação
   termina ali também, sem completar o que não foi fichado.
 

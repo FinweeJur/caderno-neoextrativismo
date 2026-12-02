@@ -7,7 +7,9 @@
 
    A conferência é por linha, e não por parágrafo, de propósito: o gerador
    junta linhas em um parágrafo só, e assim cada linha continua contígua no
-   HTML. Também é uma leitura independente do gerador.
+   HTML. Também é uma leitura independente do gerador. As chamadas de citação
+   — “(Svampa, 2019, p. 34)”, “(p. 30)” — saem dos dois lados antes da
+   comparação, porque o deck as leva para o rodapé da tela.
 
    Uso: node scripts/conferir-texto.mjs
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -24,6 +26,22 @@ const limpo = html
   .replace(/<[^>]+>/g, ' ');
 
 const soLetras = s => s.toLowerCase().normalize('NFC').replace(/[^a-z0-9à-ÿ]/g, '');
+
+/* O deck retira do corpo as chamadas de citação e leva a página para o
+   rodapé da tela. A conferência faz a mesma retirada no texto original, para
+   comparar o que resta: as palavras do caderno. Ficam os parênteses que não
+   são citação, como “(2003-2010)”. */
+const ehChamada = dentro => {
+  const d = dentro.trim();
+  const ano = /\b(?:19|20)\d{2}[a-z]?\b/i.test(d);
+  if (/^(?:p|pg)\.?\s*\d+(?:\s*[-–]\s*\d+)?$/i.test(d)) return true;
+  if (!ano) return false;
+  if (/apud|\bin\b/i.test(d)) return true;
+  if (/,/.test(d)) return true;
+  return /^(?:19|20)\d{2}[a-z]?$/.test(d);
+};
+const semChamadas = s => s.replace(/\s*\(([^()]*)\)/g, (todo, dentro) => ehChamada(dentro) ? '' : todo);
+
 const deck = soLetras(limpo);
 
 const linhas = txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
@@ -64,7 +82,8 @@ for (const linha of linhas) {
   }
   anterior = linha;
   conferidas++;
-  if (!deck.includes(soLetras(linha))) faltando.push(linha);
+  const alvo = semChamadas(linha);
+  if (!deck.includes(soLetras(alvo))) faltando.push(linha);
 }
 
 console.log('linhas conferidas:', conferidas, '| repetidas do original:', repetidas);

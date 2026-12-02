@@ -2,7 +2,7 @@
    GERADOR DO DECK — lê o caderno .txt e escreve o index.html
 
    Por que gerar em vez de escrever à mão: o caderno tem 90 parágrafos e a
-   regra é publicá-los na íntegra, no máximo três por tela. O gerador garante
+   regra é publicá-los na íntegra, de um a cinco por tela. O gerador garante
    que nenhuma frase se perca, que o corte entre telas seja só entre parágrafos
    e que o mesmo trecho não apareça duas vezes (o arquivo repete três).
 
@@ -16,8 +16,19 @@ const RAIZ = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace
 const ORIGEM = process.argv[2] || path.join(RAIZ, 'dados', 'caderno.txt');
 const FOTOS = JSON.parse(fs.readFileSync(path.join(RAIZ, 'dados', 'fotos.json'), 'utf8'));
 
-const LIMITE_CHARS = 1300;  // três trechos por tela: fecha a apresentação em ~50 telas
-const MAX_TRECHOS = 3;
+/* Quantos trechos cabem numa tela não é número fixo: depende do tamanho de
+   cada um. O gerador estima a altura dos cartões — 70 caracteres por linha,
+   linha de 27 px, 24 px de respiro por cartão e 12 px entre cartões — e só
+   fecha a tela quando o próximo trecho passaria do teto. Parágrafos curtos
+   rendem cinco por tela; longos, um ou dois. */
+const LIMITE_CHARS = 1300;   // parágrafo acima disso é dividido entre telas
+const MAX_TRECHOS = 5;
+const ALTURA_MAX_CARDS = 660;
+const ALTURA_RUBRICA = 40;
+const LINHA_PX = 27;
+const CHARS_LINHA = 70;
+const PAD_CARTAO = 24;
+const GAP_CARTAO = 12;
 
 /* Endereços e pessoas do curso — aparecem na capa, na ficha e nos créditos. */
 const SITE = 'https://fronteirasneoextrativismo.pages.dev';
@@ -73,15 +84,13 @@ for (const linha of linhas) {
 }
 fechaBuffer();
 
-/* Metadados: título, referência e formas de citação vêm antes da Apresentação. */
+/* Metadados: título, referência e formas de citação vêm antes da Apresentação.
+   Ficam todos, inclusive as linhas curtas: a chamada “(SVAMPA, 2019)” está
+   sozinha num parágrafo e precisa ser encontrada. */
 const meta = [];
-while (blocos.length && blocos[0].tipo === 'p') {
-  const b = blocos.shift();
-  if (b.texto.length > 60) meta.push(b.texto);
-}
+while (blocos.length && blocos[0].tipo === 'p') meta.push(blocos.shift().texto);
 const referencia = (meta.find(t => /^Referência:/i.test(t)) || '').replace(/^Referência:\s*/i, '');
-const blocoCitacao = meta.find(t => /Citação no texto/i.test(t)) || '';
-const citacao = (blocoCitacao.match(/\(SVAMPA[^)]*\)/) || [''])[0];
+const citacao = (meta.join(' ').match(/\(\s*SVAMPA[^)]*\)/i) || ['(SVAMPA, 2019)'])[0];
 
 /* Rede de segurança: se um parágrafo inteiro repetir o anterior, ele sai. */
 const limpos = [];
@@ -107,29 +116,27 @@ const SECOES = {
     sobre: 'Texto de José Correa Leite para a edição brasileira.',
     /* Cada tela uma imagem diferente da paisagem citada no texto: barragem,
        fronteira desmatada, monocultura, mineração e pecuária. */
-    fotos: ['brumadinho-aerea', 'sobrevoo-rondonia', 'eucalipto-es', 'cerrejon', 'gado']
+    fotos: ['brumadinho-aerea', 'sobrevoo-rondonia', 'eucalipto-es', 'cerrejon']
   },
   'Introdução': {
     id: 'introducao',
     titulo: 'Introdução',
     sobre: 'Maristella Svampa apresenta o argumento do livro.',
-    /* Cinco telas, cinco imagens: o boom das commodities, a soja colhida, a
-       cana, o porto de exportação. */
+    /* Imagens da paisagem citada no texto: o boom das commodities, a soja
+       colhida, a cana, o porto de exportação. */
     fotos: [
       'salar-hombre',  // lítio na Argentina, abertura
       'porto-navio',   // exportação de contêineres
       'colheita-soja', // grão colhido
-      'cana-mata',     // cana-de-açúcar
-      'porto-suape'    // infraestrutura de exportação
+      'cana-mata'      // cana-de-açúcar
     ]
   },
   'Capítulo 1': {
     id: 'capitulo-1',
     titulo: 'Extrativismo e neoextrativismo',
     sobre: 'Capítulo 1 — o conceito, o consenso das commodities e a ilusão desenvolvimentista.',
-    /* Uma imagem por trecho, na ordem do que está sendo dito. São 24 telas,
-       então a lista tem 24 chaves — e nenhuma delas se repete em outra parte
-       do caderno. */
+    /* Uma imagem por trecho, na ordem do que está sendo dito — e nenhuma
+       delas se repete em outra parte do caderno. */
     fotos: [
       'mina-orbita',       // 1.1 a cava vista do espaço
       'belo-monte',        // barragem no Xingu
@@ -151,17 +158,14 @@ const SECOES = {
       'sewell',            // cidade-enclave mineira
       'boiada-2',          // pecuária e rupturas
       'carajas-7',         // logística de exportação
-      'queimada-2',        // pauta ambiental secundarizada
-      'cana',              // imaginário do Eldorado
-      'salinas-02',        // cenários paradoxais
-      'no-al-litio'        // oposição tratada como atraso
+      'queimada-2'         // pauta ambiental secundarizada
     ]
   },
   'Capítulo 2': {
     id: 'capitulo-2',
     titulo: 'Conflitos socioambientais e linguagem de valorização',
     sobre: 'Capítulo 2 — escalas, fases e as lutas que o modelo encontra.',
-    fotos: ['mab-assembleia', 'mab-vista-aerea-1', 'mab-vista-aerea-2', 'mab-ato', 'mab-atingidos', 'mab-itinga', 'mab-ato-amazonia']
+    fotos: ['mab-assembleia', 'mab-vista-aerea-1', 'mab-vista-aerea-2', 'mab-ato', 'mab-atingidos', 'mab-itinga']
   }
 };
 
@@ -223,16 +227,28 @@ function abreSecao(nome) {
 
 telas.push({ tipo: 'capa' });
 telas.push({ tipo: 'bio' });
-telas.push({ tipo: 'ficha' });
-telas.push({ tipo: 'nota' });
 telas.push({ tipo: 'prancha', chave: 'prancha-1' });
 telas.push({ tipo: 'sumario' });
 
 let acumulado = [];
-let soma = 0;
+
+/* Altura estimada dos cartões de um conjunto de trechos, em pixels. Serve
+   para decidir se o próximo parágrafo ainda cabe na mesma tela. */
+function alturaDosCards(itens) {
+  const linhas = itens.reduce((s, t) => s + Math.ceil(t.length / CHARS_LINHA), 0);
+  return linhas * LINHA_PX + itens.length * PAD_CARTAO + (itens.length - 1) * GAP_CARTAO;
+}
+
+function cabeNaTela(itens, novo) {
+  if (!itens.length) return true;
+  const lista = [...itens, novo];
+  if (lista.length > MAX_TRECHOS) return false;
+  const teto = ALTURA_MAX_CARDS - (rubricaNova ? ALTURA_RUBRICA : 0);
+  return alturaDosCards(lista) <= teto;
+}
 
 /* Parágrafos muito longos são divididos em partes, cortando sempre entre
-   frases — nunca no meio de uma — para que três trechos caibam na mesma tela
+   frases — nunca no meio de uma — para que os trechos caibam na mesma tela
    sem que nenhuma frase fique pela metade. O corte busca o ponto mais próximo
    da metade, e só continua subdividindo se a parte ainda passar do limite. */
 function fatiar(texto, limite) {
@@ -274,7 +290,6 @@ function fechaTrechos() {
   });
   rubricaNova = false;
   acumulado = [];
-  soma = 0;
 }
 
 for (const b of pedaços) {
@@ -303,48 +318,37 @@ for (const b of pedaços) {
     rubricaNova = true;
     continue;
   }
-  const cabe = acumulado.length < MAX_TRECHOS &&
-    (acumulado.length === 0 || soma + b.texto.length <= LIMITE_CHARS);
-  if (!cabe) fechaTrechos();
+  if (!cabeNaTela(acumulado, b.texto)) fechaTrechos();
   acumulado.push(b.texto);
-  soma += b.texto.length;
   trechos.push(b.texto);
 }
 fechaTrechos();
 
-/* Prancha no meio do capítulo 1, antes do consenso das commodities. */
-const posPrancha2 = telas.findIndex(t => t.tipo === 'trechos' && t.rubrica && /^1\.4/.test(t.rubrica));
-if (posPrancha2 > -1) {
-  telas.splice(posPrancha2, 0, { tipo: 'prancha', chave: 'prancha-2' });
-}
-
+/* Duas pranchas: a primeira reúne as oito cenas que definem o modelo; a
+   segunda fecha a leitura, antes das perguntas. Antes eram três telas. */
 const PRANCHAS = {
   'prancha-1': {
-    olho: 'Quatro cenas',
+    olho: 'Oito cenas',
     titulo: 'O que o caderno chama de neoextrativismo',
-    resumo: 'Mina a céu aberto, carvão, barragem de rejeitos e monocultura de árvore. As fotos são ilustrativas e vêm de acervos livres.',
-    fotos: ['chuquicamata', 'cerrejon', 'brumadinho-aerea', 'eucalipto-es']
-  },
-  'prancha-2': {
-    olho: 'Monocultura, energia e comércio',
-    titulo: 'A paisagem que o modelo produz',
-    resumo: 'Soja colhida, eucalipto, refinaria e porto: a mesma lógica de exportar natureza com pouco valor agregado.',
-    fotos: ['colheita-soja', 'eucalipto-estrada', 'reduc', 'porto-santos']
+    resumo: 'Mina, carvão, rejeitos, monocultura, soja, refinaria e porto: as cenas que o livro reúne sob o nome de neoextrativismo. Fotos ilustrativas de acervos livres.',
+    fotos: ['chuquicamata', 'cerrejon', 'brumadinho-aerea', 'eucalipto-es',
+            'colheita-soja', 'eucalipto-estrada', 'reduc', 'porto-santos']
   },
   'prancha-3': {
     olho: 'Territórios',
     titulo: 'Territórios onde isso acontece',
-    resumo: 'A usina na Amazônia, a cidade escavada pelo minério, a lama do desastre e a refinaria ao lado da comunidade.',
-    fotos: ['belo-monte', 'cerro-de-pasco', 'brumadinho-lama', 'reduc']
+    resumo: 'A usina na Amazônia, a cidade escavada pelo minério, a lama do desastre e a cidade-enclave da mina.',
+    fotos: ['belo-monte', 'cerro-de-pasco', 'brumadinho-lama', 'sewell']
   }
 };
 
 telas.push({ tipo: 'prancha', chave: 'prancha-3' });
 telas.push({ tipo: 'fim' });
 telas.push({ tipo: 'perguntas' });
+/* Referência e modo de leitura saem da abertura e viram apêndice, junto dos
+   créditos. */
+telas.push({ tipo: 'referencia' });
 telas.push({ tipo: 'creditos' });
-/* A lista de fotos passa de 40 linhas e não cabe numa tela: vai em duas. */
-telas.push({ tipo: 'fotos', parte: 1 }, { tipo: 'fotos', parte: 2 });
 
 /* ── 4. Sumário com as posições reais ─────────────────────────────────── */
 const posicoes = {};
@@ -366,8 +370,38 @@ function creditoFoto(chave) {
   return `<span class="credito-foto">Foto: ${quem} / ${esc(f.licenca)} — ${esc(f.local)}</span>`;
 }
 
-function folha(extraDireita) {
-  return `<p class="folha"><span><b>Svampa (2019)</b> · caderno PPGER 2026.2</span>${extraDireita || ''}</p>`;
+function folha(extraDireita, paginas) {
+  const fonte = paginas && paginas.length ? ` · p. ${paginas.join(', ')}` : '';
+  return `<p class="folha"><span><b>Svampa (2019)</b>${fonte} · caderno PPGER 2026.2</span>${extraDireita || ''}</p>`;
+}
+
+/* Tira do corpo do trecho as chamadas de citação — “(Svampa, 2019, p. 34)”,
+   “(LEITE, 2019, apud SVAMPA, 2019, p. 11)”, “(p.30)”. A página não se perde:
+   ela vai para o rodapé da tela, junto do nome da autora. Ficam intactos
+   parênteses que não são citação, como “(2003-2010)” e “(2008 por exemplo)”. */
+function semCitacoes(texto) {
+  const paginas = [];
+  const ehChamada = dentro => {
+    const d = dentro.trim();
+    const ano = /\b(?:19|20)\d{2}[a-z]?\b/i.test(d);
+    const pagina = /^(?:p|pg)\.?\s*\d+(?:\s*[-–]\s*\d+)?$/i.test(d);
+    if (pagina) return true;
+    if (!ano) return false;
+    if (/apud|\bin\b/i.test(d)) return true;
+    if (/,/.test(d)) return true;
+    return /^(?:19|20)\d{2}[a-z]?$/.test(d);
+  };
+  const limpo = texto
+    .replace(/\s*\(([^()]*)\)/g, (todo, dentro) => {
+      if (!ehChamada(dentro)) return todo;
+      const achados = dentro.match(/\b(?:p|pg)\.?\s*\d+(?:\s*[-–]\s*\d+)?/gi) || [];
+      achados.forEach(a => paginas.push(a.replace(/^(?:p|pg)\.?\s*/i, '').replace(/\s+/g, '')));
+      return '';
+    })
+    .replace(/\s+([.,;:!?])/g, '$1')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+  return { texto: limpo, paginas };
 }
 
 function telaCapa() {
@@ -386,7 +420,7 @@ function telaCapa() {
 
 function telaBiografia() {
   return `
-<section class="tela tela--bio" aria-label="Quem conduz esta aula">
+<section class="tela tela--bio" data-foto="condutor" aria-label="Quem conduz esta aula">
   <div class="miolo estreito">
     <p class="olho sobe" style="--i:0">Quem conduz</p>
     <h2 class="titulo sobe" style="--i:1">Artur Colito</h2>
@@ -400,40 +434,32 @@ function telaBiografia() {
       <li><b>Comissão Terra e Água</b> do Conselho Nacional de Direitos Humanos — <b>CNDH</b>.</li>
     </ul>
     <p class="resumo sobe" style="--i:4"><b>Professor da disciplina:</b> ${esc(PROFESSOR)} — currículo em <b>${esc(ACADEMIA)}</b></p>
-    <p class="folha"><span><b>Contato:</b> artur.colito@ufvjm.edu.br · instagram.com/arturcolito</span><span><b>Slides:</b> ${esc(SITE)}</span></p>
+    <p class="folha"><span><b>Contato:</b> artur.colito@ufvjm.edu.br · instagram.com/arturcolito</span><span><b>Slides:</b> ${esc(SITE)}</span>${creditoFoto('condutor')}</p>
   </div>
 </section>`;
 }
 
-function telaFicha() {
+/* Referência e modo de leitura, juntos no fim: é página de consulta, não de
+   leitura corrida. A metade de cima traz o livro e a forma de citar; a de
+   baixo, as regras de leitura do caderno. */
+function telaReferencia() {
   return `
-<section class="tela" data-foto="litio-argentina" aria-label="Referência do livro">
+<section class="tela tela--referencia" data-foto="amazonia-aerea" aria-label="Referência e como ler">
   <div class="miolo estreito">
-    <p class="olho sobe" style="--i:0">Referência</p>
-    <h2 class="titulo sobe" style="--i:1">O livro e a forma de citar</h2>
-    <ul class="ficha sobe" style="--i:2">
+    <p class="olho sobe" style="--i:0">Apêndice</p>
+    <h2 class="titulo sobe" style="--i:1">Referência e como ler</h2>
+    <ul class="ficha ficha--junta sobe" style="--i:2">
       <li>${esc(referencia)}</li>
-      <li><b>Citação no texto:</b> <span>${esc(citacao.replace(/^\(|\)$/g, ''))}</span></li>
-      <li><b>Citação narrativa:</b> <span>Svampa (2019)</span></li>
+      <li><b>No texto:</b> <span>${esc(citacao)}</span> · <b>Narrativa:</b> <span>Svampa (2019)</span></li>
     </ul>
-    <p class="resumo sobe" style="--i:3">O caderno é um fichamento de turma: reúne paráfrases e citações diretas do livro, com a página indicada no fim de cada passagem, como no original.</p>
+    <p class="resumo sobe" style="--i:3">O caderno é um fichamento de turma: reúne paráfrases e citações diretas do livro. As chamadas de citação saíram do corpo dos trechos — a página de cada passagem aparece no rodapé da tela.</p>
     <p class="resumo sobe" style="--i:4"><b>${esc(DISCIPLINA)}</b><br />Professor: ${esc(PROFESSOR)} — <b>${esc(ACADEMIA)}</b></p>
-    ${folha(creditoFoto('litio-argentina'))}
-  </div>
-</section>`;
-}
-
-function telaNota() {
-  return `
-<section class="tela" data-foto="amazonia-aerea" aria-label="Como ler este caderno">
-  <div class="miolo">
-    <p class="olho sobe" style="--i:0">Como ler</p>
-    <h2 class="titulo sobe" style="--i:1">O caderno inteiro, em telas curtas</h2>
-    <ul class="ficha sobe" style="--i:2">
-      <li><b>Nada foi reescrito.</b> <span>Os trechos são a transcrição literal do arquivo da turma, inclusive a grafia e a pontuação originais.</span></li>
-      <li><b>Até três trechos por tela.</b> <span>O corte acontece sempre entre parágrafos — nenhuma frase fica pela metade.</span></li>
+    <hr class="fio" />
+    <ul class="ficha ficha--junta sobe" style="--i:5">
+      <li><b>Nada foi reescrito.</b> <span>Os trechos são a transcrição do arquivo da turma, inclusive a grafia e a pontuação originais.</span></li>
+      <li><b>De um a cinco trechos por tela.</b> <span>O número depende do tamanho dos parágrafos; o corte acontece sempre entre parágrafos, nunca no meio de uma frase.</span></li>
       <li><b>${repetidos} passagens repetidas</b> <span>no próprio arquivo aparecem uma vez só. A ficha técnica registra quais.</span></li>
-      <li><b>As fotos são ilustrativas</b> <span>do tema - mineração a céu aberto, barragens, monoculturas, queimadas, ferrovias e portos de exportação; lítio no Chile e na Argentina; rejeitos em Minas Gerais. Vêm do Wikimedia Commons ou do acervo do <b>MAB - Movimento dos Atingidos por Barragens</b>, com autor e licença creditados em cada tela.</span></li>
+      <li><b>As fotos são ilustrativas</b> <span>do tema: mineração, barragens, monoculturas, queimadas, ferrovias e portos; lítio no Chile e na Argentina; rejeitos em Minas Gerais. Vêm do Wikimedia Commons ou do acervo do <b>MAB</b>, com autor e licença em cada tela.</span></li>
       <li><b>O caderno termina no capítulo 2.</b> <span>Esta leitura termina onde o arquivo termina, sem inventar o que falta.</span></li>
     </ul>
     ${folha(creditoFoto('amazonia-aerea'))}
@@ -503,13 +529,19 @@ function destacar(texto) {
 }
 
 function telaTrechos(t) {
-  const cards = t.itens.map((texto, i) => {
-    const destaque = t.itens.length === 1 && texto.length < 170;
+  const limpos = t.itens.map(semCitacoes);
+  const rubricaLimpa = t.rubrica ? semCitacoes(t.rubrica) : null;
+  const paginas = [...new Set([
+    ...limpos.flatMap(l => l.paginas),
+    ...(rubricaLimpa ? rubricaLimpa.paginas : [])
+  ])].sort((a, b) => parseInt(a, 10) - parseInt(b, 10));
+  const cards = limpos.map(({ texto }, i) => {
+    const destaque = limpos.length === 1 && texto.length < 170;
     return `      <p class="excerto${destaque ? ' excerto--destaque' : ''} sobe" style="--i:${i + 2}">${destacar(texto)}</p>`;
   }).join('\n');
 
-  const rubricaHtml = t.rubrica
-    ? `<p class="rubrica sobe" style="--i:1">${renderRubrica(t.rubrica)}</p>`
+  const rubricaHtml = rubricaLimpa
+    ? `<p class="rubrica sobe" style="--i:1">${renderRubrica(rubricaLimpa.texto)}</p>`
     : '';
 
   const cfg = SECOES[t.secao];
@@ -521,7 +553,7 @@ ${rubricaHtml}
     <div class="excertos">
 ${cards}
     </div>
-    ${folha(creditoFoto(t.foto))}
+    ${folha(creditoFoto(t.foto), paginas)}
   </div>
 </section>`;
 }
@@ -589,30 +621,10 @@ ${itens}
 </section>`;
 }
 
+/* Ficha técnica e lista de fotos na mesma tela, como apêndice único: a tela
+   rola dentro de si, em vez de ocupar três telas no fim da apresentação. */
 function telaCreditos() {
-  return `
-<section class="tela" aria-label="Créditos e notas de edição">
-  <div class="miolo">
-    <p class="olho sobe" style="--i:0">Ficha técnica</p>
-    <h2 class="titulo sobe" style="--i:1">Créditos e notas de edição</h2>
-    <ul class="ficha sobe" style="--i:2">
-      <li><b>Texto:</b> <span>“Caderno Coletivo Turma PPGER 2026_2”, fichamento de <i>As fronteiras do neoextrativismo na América Latina</i>, de Maristella Svampa (Elefante, 2019). Transcrição literal; nenhuma frase foi reescrita.</span></li>
-      <li><b>Repetições:</b> <span>${repetidos} passagens apareciam duas vezes no arquivo (uma com “(p. 30)”, outra com “(Svampa, 2019, p. 30)”) e foram exibidas uma vez.</span></li>
-      <li><b>Imagens:</b> <span>fotos ilustrativas do tema, de duas origens: o acervo livre do Wikimedia Commons (autor, licença e link em cada tela e na lista seguinte) e o acervo do <b>MAB — Movimento dos Atingidos por Barragens</b>, cedido para esta apresentação e usado nas partes sobre conflitos, resistências e movimentos sociais.</span></li>
-      <li><b>Design:</b> <span>design system do Controle Popular e da proposta do site da RENAP (MIT): tokens <code>--cp-*</code>, Clash Display e General Sans, raia de bioma e casca de navegação.</span></li>
-      <li><b>Feitura com IA:</b> <span>fichamento e revisão manual. Slide e resumo de aula feitos com inteligência artificial - IA através do programa OpenCode com modelos Deepseek 4.1 Flash e Maritaca S5.</span></li>
-      <li><b>Código:</b> <span>HTML, CSS e JavaScript sem dependência externa; fonte do caderno e gerador no repositório.</span></li>
-    </ul>
-    <p class="folha"><span><b>Próxima tela:</b> a lista das ${Object.keys(FOTOS).length} fotografias, com autor, licença e link.</span><span>${telas.length} telas</span></p>
-  </div>
-</section>`;
-}
-
-function telaFotografias(t) {
-  const todas = Object.values(FOTOS);
-  const metade = Math.ceil(todas.length / 2);
-  const fatia = todas.slice((t.parte - 1) * metade, t.parte * metade);
-  const itens = fatia.map(f => {
+  const itens = Object.values(FOTOS).map(f => {
     const quem = f.pagina
       ? `<a href="${esc(f.pagina)}" target="_blank" rel="noopener">${esc(f.autor)}</a>, ${esc(f.licenca)}`
       : `${esc(f.autor)}, ${esc(f.licenca)} (acervo cedido)`;
@@ -620,12 +632,24 @@ function telaFotografias(t) {
       <li><b>${esc(f.local)}</b> — ${esc(f.legenda)} Foto: ${quem}.</li>`;
   }).join('');
   return `
-<section class="tela" aria-label="Fotografias e licenças">
+<section class="tela tela--creditos" aria-label="Créditos e fotografias">
   <div class="miolo">
-    <p class="olho sobe" style="--i:0">Fotografias · ${t.parte} de 2</p>
-    <h2 class="titulo sobe" style="--i:1">De onde vem cada imagem</h2>
-    <p class="resumo sobe" style="--i:2">Autor, licença e link em cada linha; as fotos do MAB são cedidas.</p>
-    <ul class="creditos-fotos sobe" style="--i:3">${itens}</ul>
+    <p class="olho sobe" style="--i:0">Ficha técnica</p>
+    <h2 class="titulo sobe" style="--i:1">Créditos e notas de edição</h2>
+    <ul class="ficha sobe" style="--i:2">
+      <li><b>Texto:</b> <span>“Caderno Coletivo Turma PPGER 2026_2”, fichamento de <i>As fronteiras do neoextrativismo na América Latina</i>, de Maristella Svampa (Elefante, 2019). Transcrição do arquivo da turma; as chamadas de citação saíram do corpo dos trechos e a página aparece no rodapé de cada tela.</span></li>
+      <li><b>Repetições:</b> <span>${repetidos} passagens apareciam duas vezes no arquivo (uma com “(p. 30)”, outra com “(Svampa, 2019, p. 30)”) e foram exibidas uma vez.</span></li>
+      <li><b>Imagens:</b> <span>fotos ilustrativas do tema, de duas origens: o acervo livre do Wikimedia Commons (autor, licença e link em cada tela e na lista abaixo) e o acervo do <b>MAB — Movimento dos Atingidos por Barragens</b>, cedido para esta apresentação e usado nas partes sobre conflitos, resistências e movimentos sociais.</span></li>
+      <li><b>Design:</b> <span>design system do Controle Popular e da proposta do site da RENAP (MIT): tokens <code>--cp-*</code>, Clash Display e General Sans, raia de bioma e casca de navegação.</span></li>
+      <li><b>Feitura com IA:</b> <span>fichamento e revisão manual. Slide e resumo de aula feitos com inteligência artificial - IA através do programa OpenCode com modelos Deepseek 4.1 Flash e Maritaca S5.</span></li>
+      <li><b>Código:</b> <span>HTML, CSS e JavaScript sem dependência externa; fonte do caderno e gerador no repositório.</span></li>
+    </ul>
+    <hr class="fio" />
+    <p class="olho sobe" style="--i:3">Fotografias</p>
+    <h3 class="subtitulo sobe" style="--i:4">De onde vem cada imagem</h3>
+    <p class="resumo sobe" style="--i:5">As ${Object.keys(FOTOS).length} fotos do caderno, com autor, licença e link em cada linha; as do MAB são cedidas.</p>
+    <ul class="creditos-fotos sobe" style="--i:6">${itens}</ul>
+    <p class="folha"><span><b>Svampa (2019)</b> · caderno PPGER 2026.2</span><span>${telas.length} telas · ${trechos.length} trechos</span></p>
   </div>
 </section>`;
 }
@@ -634,8 +658,7 @@ const CORPO = telas.map(t => {
   switch (t.tipo) {
     case 'capa': return telaCapa();
     case 'bio': return telaBiografia();
-    case 'ficha': return telaFicha();
-    case 'nota': return telaNota();
+    case 'referencia': return telaReferencia();
     case 'sumario': return telaSumario();
     case 'secao': return telaSecao(t);
     case 'trechos': return telaTrechos(t);
@@ -643,7 +666,6 @@ const CORPO = telas.map(t => {
     case 'fim': return telaFim();
     case 'perguntas': return telaPerguntas();
     case 'creditos': return telaCreditos();
-    case 'fotos': return telaFotografias(t);
     default: return '';
   }
 }).join('\n');
@@ -734,6 +756,8 @@ console.log('trechos publicados:', trechos.length, '| repetidos removidos:', rep
 console.log('maior trecho:', Math.max(...trechos.map(t => t.length)), 'caracteres');
 console.log('fotos de fundo:', fotosUsadas.length, '| distintas:', new Set(fotosUsadas).size);
 console.log('html:', Math.round(fs.statSync(path.join(RAIZ, 'index.html')).size / 1024), 'KB');
+
+
 
 
 
