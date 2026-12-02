@@ -109,6 +109,20 @@ a { color: var(--cor-link, var(--cp-primary)); text-decoration-thickness: 1px; t
 }
 .contador { font-size: var(--t-min); color: var(--cp-text-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
+/* Relógio do avanço automático: mesmo desenho dos controles da barra. */
+.cronometro {
+  font: inherit; font-family: var(--font-body); font-size: var(--t-min);
+  min-height: 36px; padding: 0 .6rem;
+  color: var(--cp-text); background: var(--cp-surface);
+  border: 1px solid var(--cp-border); border-radius: 8px;
+  cursor: pointer; font-variant-numeric: tabular-nums;
+}
+.cronometro:hover { border-color: var(--cp-primary); color: var(--cp-primary); }
+.cronometro[data-pausado="true"] { opacity: .6; }
+@media (max-width: 560px) {
+  .cronometro { padding: 0 .45rem; }
+}
+
 .progresso { position: fixed; left: var(--faixa); right: 0; top: 0; height: 3px; z-index: 35; }
 .progresso b { display: block; height: 100%; width: 0; background: var(--cp-primary); transition: width var(--dur-tela) var(--curva); }
 
@@ -120,6 +134,9 @@ a { color: var(--cor-link, var(--cp-primary)); text-decoration-thickness: 1px; t
   /* O rodapé fixo tem altura própria: sem reservar este espaço, o texto da
      última linha ("folha") fica por baixo dele nas telas mais cheias. */
   padding: calc(var(--altura-casca) + var(--e5)) 0 calc(var(--e5) + 46px) var(--faixa);
+  /* O navegador cuida da rolagem vertical; o deslize horizontal fica para o
+     JS — sem isto, o toque vira rolagem e o gesto não chega ao fim. */
+  touch-action: pan-y;
   opacity: 0; visibility: hidden; transform: translateX(22px);
   transition: opacity var(--dur-tela) var(--curva), transform var(--dur-tela) var(--curva),
               visibility 0s linear var(--dur-tela);

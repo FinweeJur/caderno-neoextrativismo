@@ -174,7 +174,8 @@ const SECOES = {
     id: 'capitulo-2',
     titulo: 'Conflitos socioambientais e linguagem de valorização',
     sobre: 'Capítulo 2 — escalas, fases e as lutas que o modelo encontra.',
-    fotos: ['mab-assembleia', 'mab-vista-aerea-1', 'mab-vista-aerea-2', 'mab-ato', 'soja-formosa']
+    fotos: ['mab-assembleia', 'mab-vista-aerea-1', 'mab-vista-aerea-2', 'mab-ato', 'soja-formosa',
+            'atl-2024', 'mst-2007', 'chile-2019']
   }
 };
 
@@ -252,7 +253,7 @@ function cabeNaTela(itens, novo) {
   if (!itens.length) return true;
   const lista = [...itens, novo];
   if (lista.length > MAX_TRECHOS) return false;
-  const teto = ALTURA_MAX_CARDS - (rubricaNova ? ALTURA_RUBRICA : 0);
+  const teto = ALTURA_MAX_CARDS - (rubricaNova ? ALTURA_RUBRICA + 40 : 0);
   return alturaDosCards(lista) <= teto;
 }
 
@@ -343,9 +344,26 @@ const PRANCHAS = {
     resumo: 'Mina, carvão, rejeitos, monocultura, soja, refinaria e porto: as cenas que o livro reúne sob o nome de neoextrativismo. Fotos ilustrativas de acervos livres.',
     fotos: ['chuquicamata', 'cerrejon', 'brumadinho-aerea', 'eucalipto-es',
             'colheita-soja', 'eucalipto-estrada', 'reduc', 'porto-santos']
+  },
+  /* Duas pranchas cobrem os exemplos citados na 2.3: os movimentos do campo
+     e dos povos, e os governos e partidos. São galerias, não fundos — as
+     imagens podem repetir as que já abrem telas. */
+  'exemplos-1': {
+    olho: 'Os exemplos',
+    titulo: 'Povos e movimentos',
+    resumo: 'Os exemplos de luta citados na 2.3: EZLN, MST, MAB e APIB. Fotos de acervos livres.',
+    fotos: ['ezln', 'mst-2007', 'mab-ato', 'atl-2024']
+  },
+  'exemplos-2': {
+    olho: 'Os exemplos',
+    titulo: 'Governos e partidos',
+    resumo: 'Peronismo, chavismo, lulismo e PCB: as matrizes que atravessam o Estado e os partidos.',
+    fotos: ['peronismo', 'chavismo', 'lulismo', 'pcb']
   }
 };
 
+telas.push({ tipo: 'prancha', chave: 'exemplos-1' });
+telas.push({ tipo: 'prancha', chave: 'exemplos-2' });
 telas.push({ tipo: 'perguntas' });
 /* Referência e modo de leitura saem da abertura e viram apêndice, junto dos
    créditos. */
@@ -539,7 +557,13 @@ const CONCEITOS = [
   'povos originários', 'povos indígenas', 'movimentos indígenas',
   'necropolítica', 'psicopolítica', 'cosmopolítica', 'IIRSA', 'COSIPLAN',
   'integração regional', 'capitalismo', 'visão eficientista',
-  'socialmente esvaziados', 'desertos verdes', 'deserto verde', 'desertos'
+  'socialmente esvaziados', 'desertos verdes', 'deserto verde', 'desertos',
+  'Novo Campo Constestário Latino Americano', 'Camponesa-Indígena Comunitária',
+  'Populista-Movimentista', 'Classista Tradicional', 'Autonomista',
+  'multiculturalismo', 'ressubalternização', 'estatização dos movimentos',
+  'descolonização', 'Convenção 169/OIT', 'Declaração Universal dos Povos Indígenas',
+  'luta de classes', 'socialismo', 'anarquista', 'horizontalidade',
+  'democracia por consenso'
 ].sort((a, b) => b.length - a.length);
 
 const RE_CONCEITOS = new RegExp(
@@ -733,6 +757,7 @@ const HTML = `<!doctype html>
   </div>
   <div class="vao"></div>
   <a class="casca__link" href="#${posSumario}">Sumário</a>
+  <button class="cronometro" id="cronometro" type="button" aria-label="Pausar o avanço automático">2:00</button>
   <div class="campo-tema">
     <label for="tema">Tema</label>
     <select id="tema">

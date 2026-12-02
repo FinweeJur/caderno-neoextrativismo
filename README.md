@@ -28,7 +28,8 @@ Abra o arquivo no navegador (duplo clique). Navegue com as setas, com as teclas
 `←`, `→`, `Home`, `End`, `PageUp`, `PageDown`, `espaço`, deslizando o dedo ou
 pelos botões da barra inferior. A tecla `S` volta ao sumário; o endereço guarda
 a tela (`#12`). No canto superior direito há oito temas de cor, incluindo alto
-contraste — a escolha fica gravada no navegador.
+contraste — a escolha fica gravada no navegador. Ao lado do tema, o relógio
+`2:00` conta o tempo da tela e avança sozinho; um clique pausa, outro retoma.
 
 ## Regras desta edição
 

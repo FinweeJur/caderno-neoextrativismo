@@ -19,6 +19,7 @@
   var navEsq = document.getElementById('nav-anterior');
   var navDir = document.getElementById('nav-proxima');
   var caixaRolagem = document.getElementById('rolagem');
+  var reiniciaTimer = null;
 
   var cache = {};
 
@@ -77,6 +78,8 @@
     if (navEsq) navEsq.disabled = atual === 0;
     if (navDir) navDir.disabled = atual === total - 1;
 
+    if (reiniciaTimer) reiniciaTimer();
+
     if (!semEndereco) {
       history.replaceState(null, '', '#' + (atual + 1));
     }
@@ -106,10 +109,13 @@
     }
   });
 
-  /* Toque: um deslize horizontal muda de tela. */
+  /* Toque: um deslize horizontal muda de tela. O `touch-action: pan-y` na
+     tela deixa a rolagem vertical com o navegador e entrega o gesto
+     horizontal para aqui; sem isso o toque virava rolagem e não avançava. */
   var x0 = null, y0 = null;
+  function zeraToque() { x0 = null; y0 = null; }
   document.addEventListener('touchstart', function (e) {
-    if (e.touches.length !== 1) return;
+    if (e.touches.length !== 1) { zeraToque(); return; }
     x0 = e.touches[0].clientX;
     y0 = e.touches[0].clientY;
   }, { passive: true });
@@ -118,11 +124,12 @@
     var t = e.changedTouches[0];
     var dx = t.clientX - x0;
     var dy = t.clientY - y0;
-    x0 = null;
-    if (Math.abs(dx) > 54 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+    zeraToque();
+    if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
       if (dx < 0) proxima(); else anterior();
     }
   }, { passive: true });
+  document.addEventListener('touchcancel', zeraToque, { passive: true });
 
   /* Rolagem interna da tela, quando o texto não cabe. */
   var rolarCima = document.getElementById('rolar-cima');
@@ -136,6 +143,56 @@
     });
   }
   window.addEventListener('resize', avaliaRolagem);
+
+  /* ── Avanço automático ─────────────────────────────────────────────────
+     Cada tela tem dois minutos. O botão na barra mostra a contagem e serve
+     de pausa: um clique para, outro retoma. Ao trocar de tela, o relógio
+     volta a 2:00; na última, para em 0:00. Com a aba escondida ele não
+     corre, para não pular telas enquanto o projetor está em outra janela. */
+  var botaoTempo = document.getElementById('cronometro');
+  var SEGUNDOS = 120;
+  var restante = SEGUNDOS;
+  var rodando = true;
+  var oculto = false;
+  var relogio = null;
+
+  function pintaTempo() {
+    if (!botaoTempo) return;
+    var m = Math.floor(restante / 60);
+    var s = restante % 60;
+    botaoTempo.textContent = (rodando ? '' : '▶ ') + m + ':' + (s < 10 ? '0' : '') + s;
+    botaoTempo.setAttribute('data-pausado', rodando ? 'false' : 'true');
+    botaoTempo.setAttribute('aria-label', rodando ? 'Pausar o avanço automático' : 'Retomar o avanço automático');
+  }
+
+  reiniciaTimer = function () {
+    restante = SEGUNDOS;
+    pintaTempo();
+  };
+
+  if (botaoTempo) {
+    botaoTempo.addEventListener('click', function () {
+      rodando = !rodando;
+      pintaTempo();
+    });
+  }
+
+  document.addEventListener('visibilitychange', function () {
+    oculto = document.visibilityState !== 'visible';
+  });
+
+  relogio = setInterval(function () {
+    if (!rodando || oculto) return;
+    restante--;
+    if (restante <= 0) {
+      restante = 0;
+      pintaTempo();
+      if (atual < total - 1) { proxima(); return; }
+      rodando = false;
+      return;
+    }
+    pintaTempo();
+  }, 1000);
 
   /* ── Tema ───────────────────────────────────────────────────────────── */
   var NOMES = ['light', 'dark', 'high-contrast', 'pequi', 'cerrado', 'mata-atlantica', 'caatinga', 'pantanal'];

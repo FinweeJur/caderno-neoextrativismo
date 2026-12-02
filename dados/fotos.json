@@ -290,5 +290,61 @@
     "autor": "Nicofsa",
     "licenca": "CC0",
     "pagina": "https://commons.wikimedia.org/wiki/File:ProducciónDeSojaEnFormosa.JPG"
+  },
+  "atl-2024": {
+    "arquivo": "assets/fotos/atl-2024.jpg",
+    "local": "Acampamento Terra Livre · Brasília, DF",
+    "legenda": "Marcha do Acampamento Terra Livre 2024 na Esplanada, em Brasília.",
+    "autor": "Agência Senado",
+    "licenca": "CC BY 2.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Acampamento_Terra_Livre_2024_(53678989748).jpg"
+  },
+  "mst-2007": {
+    "arquivo": "assets/fotos/mst-2007.jpg",
+    "local": "Marcha do MST · Brasília, DF",
+    "legenda": "Marcha de encerramento do 5º Congresso do MST, com cerca de 18 mil militantes.",
+    "autor": "Wilson Dias/ABr",
+    "licenca": "CC BY 3.0 BR",
+    "pagina": "https://commons.wikimedia.org/wiki/File:MST_06142007.jpg"
+  },
+  "ezln": {
+    "arquivo": "assets/fotos/ezln.jpg",
+    "local": "EZLN · Chiapas, México",
+    "legenda": "Placa do território zapatista, em Chiapas.",
+    "autor": "Matthew T Rader",
+    "licenca": "CC BY-SA 4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Zapatistas_Territory_sign_in_Chiapas,_Mexico.jpg"
+  },
+  "peronismo": {
+    "arquivo": "assets/fotos/peronismo.jpg",
+    "local": "Peronismo · Buenos Aires",
+    "legenda": "Manifestação oficialista no primeiro governo de Perón, na Plaza de Mayo.",
+    "autor": "Autor desconhecido",
+    "licenca": "Domínio público",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Manifestaci%C3%B3n_oficialista_durante_el_primer_gobierno_de_Per%C3%B3n.jpg"
+  },
+  "chavismo": {
+    "arquivo": "assets/fotos/chavismo.jpg",
+    "local": "Chavismo · Caracas",
+    "legenda": "Dilma Rousseff e Hugo Chávez em Caracas.",
+    "autor": "Roberto Stuckert Filho/PR",
+    "licenca": "CC BY-SA 2.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Rousseff_and_Ch%C3%A1vez_in_Caracas,_Venezuela.jpg"
+  },
+  "lulismo": {
+    "arquivo": "assets/fotos/lulismo.jpg",
+    "local": "Lulismo · São Paulo",
+    "legenda": "Lula em comício de Fernando Haddad, em 2018.",
+    "autor": "Henrique Boney",
+    "licenca": "CC BY-SA 3.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Ex_presidente_Lula_em_com%C3%ADcio_de_Fernando_Haddad.JPG"
+  },
+  "pcb": {
+    "arquivo": "assets/fotos/pcb.jpg",
+    "local": "PCB · Campinas",
+    "legenda": "Evento de pré-candidaturas do PCB na UNICAMP, em 2022.",
+    "autor": "Alebasi24",
+    "licenca": "CC BY-SA 4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Evento_21_desafios_para_o_Brasil_do_futuro_-_pr%C3%A9_candidaturas_do_PCB_2022_na_UNICAMP.jpg"
   }
 }
