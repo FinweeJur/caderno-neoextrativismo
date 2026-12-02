@@ -1,7 +1,7 @@
 {
   "chuquicamata": {
     "arquivo": "assets/fotos/chuquicamata.jpg",
-    "local": "Chuquicamata, Chile",
+    "local": "Mina de cobre · Chuquicamata, Chile",
     "legenda": "Mina de cobre a céu aberto de Chuquicamata, Calama, Chile.",
     "autor": "Diego Delso",
     "licenca": "CC BY-SA 4.0",
@@ -9,7 +9,7 @@
   },
   "cerrejon": {
     "arquivo": "assets/fotos/cerrejon.jpg",
-    "local": "La Guajira, Colômbia",
+    "local": "Mina de carvão · La Guajira, Colômbia",
     "legenda": "Mina de carvão de Cerrejón, La Guajira, Colômbia.",
     "autor": "Hour.poing",
     "licenca": "CC BY-SA 3.0",
@@ -17,7 +17,7 @@
   },
   "brumadinho-aerea": {
     "arquivo": "assets/fotos/brumadinho-aerea.jpg",
-    "local": "Brumadinho, MG",
+    "local": "Mina de ferro · Brumadinho, MG",
     "legenda": "Brumadinho (MG) após o rompimento da barragem da Vale, em 2019.",
     "autor": "Ibama",
     "licenca": "CC BY-SA 2.0",
@@ -25,7 +25,7 @@
   },
   "brumadinho-lama": {
     "arquivo": "assets/fotos/brumadinho-lama.jpg",
-    "local": "Brumadinho, MG",
+    "local": "Rejeitos de minério de ferro · Brumadinho, MG",
     "legenda": "Lama de rejeitos no vale, vista por equipe do ICMBio, Brumadinho (MG).",
     "autor": "Ibama",
     "licenca": "CC BY-SA 2.0",
@@ -33,7 +33,7 @@
   },
   "brumadinho-agua": {
     "arquivo": "assets/fotos/brumadinho-agua.jpg",
-    "local": "Brumadinho, MG",
+    "local": "Água com rejeitos de minério · Brumadinho, MG",
     "legenda": "Água barrenta por rejeitos após o rompimento, Brumadinho (MG).",
     "autor": "Ibama",
     "licenca": "CC BY-SA 2.0",
@@ -41,7 +41,7 @@
   },
   "eucalipto-es": {
     "arquivo": "assets/fotos/eucalipto-es.jpg",
-    "local": "Espírito Santo",
+    "local": "Monocultura de eucalipto · Espírito Santo",
     "legenda": "Plantação de eucalipto no Espírito Santo.",
     "autor": "Fábio Pozzebom/ABr",
     "licenca": "CC BY 3.0 BR",
@@ -49,7 +49,7 @@
   },
   "eucalipto-estrada": {
     "arquivo": "assets/fotos/eucalipto-estrada.jpg",
-    "local": "Aracruz, ES",
+    "local": "Monocultura de eucalipto · Aracruz, ES",
     "legenda": "Eucaliptal em Aracruz, Espírito Santo.",
     "autor": "Denis Rizzoli",
     "licenca": "CC BY-SA 3.0",
@@ -57,7 +57,7 @@
   },
   "atacama": {
     "arquivo": "assets/fotos/atacama.jpg",
-    "local": "Salar de Atacama, Chile",
+    "local": "Extração de lítio · Salar de Atacama, Chile",
     "legenda": "Salar de Atacama, Chile: o salar de onde se extrai lítio.",
     "autor": "Jorge Pacheco",
     "licenca": "CC BY-SA 2.0",
@@ -65,7 +65,7 @@
   },
   "belo-monte": {
     "arquivo": "assets/fotos/belo-monte.jpg",
-    "local": "Rio Xingu, PA",
+    "local": "Hidrelétrica Belo Monte · Rio Xingu, PA",
     "legenda": "Usina hidrelétrica de Belo Monte, rio Xingu, Pará.",
     "autor": "Fernanda Brandt",
     "licenca": "CC BY-SA 4.0",
@@ -73,7 +73,7 @@
   },
   "reduc": {
     "arquivo": "assets/fotos/reduc.jpg",
-    "local": "Duque de Caxias, RJ",
+    "local": "Refinaria de petróleo · Duque de Caxias, RJ",
     "legenda": "Refinaria Duque de Caxias (REDUC), vista do Morro do Céu, Rio de Janeiro.",
     "autor": "Filipo Tardim",
     "licenca": "CC BY-SA 4.0",
@@ -81,7 +81,7 @@
   },
   "porto-santos": {
     "arquivo": "assets/fotos/porto-santos.jpg",
-    "local": "Santos, SP",
+    "local": "Porto de contêineres · Santos, SP",
     "legenda": "Navio de contêineres no Porto de Santos, São Paulo.",
     "autor": "Marinha do Brasil",
     "licenca": "CC BY-SA 2.0",
@@ -89,7 +89,7 @@
   },
   "atl-2019": {
     "arquivo": "assets/fotos/atl-2019.jpg",
-    "local": "Brasília, DF",
+    "local": "Acampamento Terra Livre · Brasília, DF",
     "legenda": "Acampamento Terra Livre, Brasília, 2019.",
     "autor": "Mídia Índia",
     "licenca": "CC BY-SA 2.0",
@@ -97,7 +97,7 @@
   },
   "cerro-de-pasco": {
     "arquivo": "assets/fotos/cerro-de-pasco.jpg",
-    "local": "Cerro de Pasco, Peru",
+    "local": "Mineração a céu aberto · Cerro de Pasco, Peru",
     "legenda": "Cerro de Pasco (Peru), cidade escavada pela mineração.",
     "autor": "HighVoltage 5576",
     "licenca": "CC BY-SA 4.0",
@@ -105,7 +105,7 @@
   },
   "mab-ato": {
     "arquivo": "assets/fotos/mab-ato.jpg",
-    "local": "Ato do MAB",
+    "local": "Ato do MAB · Brasil",
     "legenda": "Mobilização de atingidos e atingidas por barragens em ato público.",
     "autor": "MAB",
     "licenca": "acervo do movimento",
@@ -114,7 +114,7 @@
   },
   "mab-itinga": {
     "arquivo": "assets/fotos/mab-itinga.jpg",
-    "local": "Base do MAB",
+    "local": "Atividade de base do MAB · Brasil",
     "legenda": "Registro de atividade de base do movimento.",
     "autor": "MAB",
     "licenca": "acervo do movimento",
@@ -123,7 +123,7 @@
   },
   "mab-vista-aerea-1": {
     "arquivo": "assets/fotos/mab-vista-aerea-1.jpg",
-    "local": "Território visto de cima",
+    "local": "Área atingida por barragem · Brasil",
     "legenda": "Imagem aérea de acompanhamento de área atingida (drone).",
     "autor": "MAB",
     "licenca": "acervo do movimento",
@@ -132,7 +132,7 @@
   },
   "mab-vista-aerea-2": {
     "arquivo": "assets/fotos/mab-vista-aerea-2.jpg",
-    "local": "Território visto de cima",
+    "local": "Área atingida por barragem · Brasil",
     "legenda": "Imagem aérea de acompanhamento de área atingida (drone).",
     "autor": "MAB",
     "licenca": "acervo do movimento",
@@ -141,7 +141,7 @@
   },
   "mab-assembleia": {
     "arquivo": "assets/fotos/mab-assembleia.jpg",
-    "local": "Assembleia",
+    "local": "Assembleia do MAB · Brasil",
     "legenda": "Reunião de atingidos e atingidas por barragens.",
     "autor": "MAB",
     "licenca": "acervo do movimento",
@@ -150,7 +150,7 @@
   },
   "mab-atingidos": {
     "arquivo": "assets/fotos/mab-atingidos.jpg",
-    "local": "Participantes",
+    "local": "Atingidos por barragens · Brasil",
     "legenda": "Atingidos e atingidas em atividade do MAB.",
     "autor": "MAB",
     "licenca": "acervo do movimento",
@@ -159,7 +159,7 @@
   },
   "soja-pampa": {
     "arquivo": "assets/fotos/soja-pampa.jpg",
-    "local": "Cultivo de soja, Argentina",
+    "local": "Monocultura de soja · Pampas, Argentina",
     "legenda": "Lavoura de soja nos Pampas argentinos.",
     "autor": "Seba864",
     "licenca": "domínio público",
@@ -167,7 +167,7 @@
   },
   "tucurui": {
     "arquivo": "assets/fotos/tucurui.jpg",
-    "local": "Usina de Tucuruí, PA",
+    "local": "Hidrelétrica de Tucuruí · Rio Tocantins, PA",
     "legenda": "Vertedouro da Usina Hidrelétrica de Tucuruí, no rio Tocantins.",
     "autor": "Sócrates Arantes / Eletronorte",
     "licenca": "CC BY 3.0 br",
@@ -175,7 +175,7 @@
   },
   "garimpo": {
     "arquivo": "assets/fotos/garimpo.jpg",
-    "local": "Garimpo no rio Jandiatuba, AM",
+    "local": "Garimpo em rio · Rio Jandiatuba, AM",
     "legenda": "Draga de garimpo apreendida no rio Jandiatuba, Amazonas.",
     "autor": "Fabio Pontes / Amazônia Real",
     "licenca": "CC BY 2.0",
@@ -183,7 +183,7 @@
   },
   "amazonia-aerea": {
     "arquivo": "assets/fotos/amazonia-aerea.jpg",
-    "local": "Amazônia",
+    "local": "Floresta amazônica · Amazônia",
     "legenda": "Vista aérea de um rio da floresta amazônica, entremeado de mata fechada.",
     "autor": "lubasi",
     "licenca": "CC BY-SA 2.0",
@@ -191,7 +191,7 @@
   },
   "mina-orbita": {
     "arquivo": "assets/fotos/mina-orbita.jpg",
-    "local": "Chuquicamata, Chile",
+    "local": "Mina de cobre · Chuquicamata, Chile",
     "legenda": "A cava de Chuquicamata fotografada do espaço.",
     "autor": "Alexander Gerst",
     "licenca": "CC BY-SA 2.0",
@@ -199,7 +199,7 @@
   },
   "chuquicamata-2": {
     "arquivo": "assets/fotos/chuquicamata-2.jpg",
-    "local": "Chuquicamata, Chile",
+    "local": "Mina de cobre · Calama, Chile",
     "legenda": "As bancadas da mina de cobre de Chuquicamata, em Calama.",
     "autor": "Reinhard Jahn",
     "licenca": "CC BY-SA 2.0 de",
@@ -207,7 +207,7 @@
   },
   "fundao": {
     "arquivo": "assets/fotos/fundao.jpg",
-    "local": "Mariana, MG",
+    "local": "Barragem de rejeitos de ferro · Mariana, MG",
     "legenda": "A barragem de Fundão destruída e os rejeitos que desceram o vale.",
     "autor": "PhotoBilliam",
     "licenca": "CC0",
@@ -215,7 +215,7 @@
   },
   "sewell": {
     "arquivo": "assets/fotos/sewell.jpg",
-    "local": "Sewell, Chile",
+    "local": "Mina de cobre El Teniente · Sewell, Chile",
     "legenda": "A cidade-operária de Sewell, junto à mina de El Teniente.",
     "autor": "Hiroki Ogawa",
     "licenca": "CC BY 3.0",
@@ -223,7 +223,7 @@
   },
   "sobrevoo-rondonia": {
     "arquivo": "assets/fotos/sobrevoo-rondonia.jpg",
-    "local": "Rondônia",
+    "local": "Desmatamento · Rondônia",
     "legenda": "Área desmatada vista de avião, em Rondônia.",
     "autor": "Amazônia Real from Manaus AM, Brasil",
     "licenca": "CC BY 2.0",
@@ -231,7 +231,7 @@
   },
   "queimada": {
     "arquivo": "assets/fotos/queimada.jpg",
-    "local": "Amazônia",
+    "local": "Queimada · Amazônia",
     "legenda": "Fogo e fumaça em área de floresta, na estação seca.",
     "autor": "Amazônia Real from Manaus AM, Brasil",
     "licenca": "CC BY 2.0",
@@ -239,7 +239,7 @@
   },
   "queimada-2": {
     "arquivo": "assets/fotos/queimada-2.jpg",
-    "local": "Amazônia",
+    "local": "Queimada · Amazônia",
     "legenda": "Fumaça de queimada sobre a floresta amazônica.",
     "autor": "Amazônia Real from Manaus AM, Brasil",
     "licenca": "CC BY 2.0",
@@ -247,7 +247,7 @@
   },
   "eucalipto-itabira": {
     "arquivo": "assets/fotos/eucalipto-itabira.jpg",
-    "local": "Itabira, MG",
+    "local": "Monocultura de eucalipto · Itabira, MG",
     "legenda": "Eucaliptos às margens da MG-434, em Itabira.",
     "autor": "HVL",
     "licenca": "CC BY 3.0",
@@ -255,7 +255,7 @@
   },
   "carvao-trem": {
     "arquivo": "assets/fotos/carvao-trem.jpg",
-    "local": "La Guajira, Colômbia",
+    "local": "Trem de carvão · La Guajira, Colômbia",
     "legenda": "Trem carregado de carvão da mina do Cerrejón.",
     "autor": "Carlos A. Revelo",
     "licenca": "CC BY-SA 3.0",
@@ -263,7 +263,7 @@
   },
   "cana-mata": {
     "arquivo": "assets/fotos/cana-mata.jpg",
-    "local": "Brasil",
+    "local": "Monocultura de cana-de-açúcar · Brasil",
     "legenda": "Canavial com mata ao fundo.",
     "autor": "Tarciso Leão",
     "licenca": "CC BY 2.0",
@@ -271,7 +271,7 @@
   },
   "salar-satelite": {
     "arquivo": "assets/fotos/salar-satelite.jpg",
-    "local": "Salar de Atacama, Chile",
+    "local": "Lagoas de evaporação de lítio · Salar de Atacama, Chile",
     "legenda": "As lagoas de evaporação do lítio no Salar de Atacama, vistas do espaço.",
     "autor": "Coordenação-Geral de Observação da Terra/INPE",
     "licenca": "CC BY-SA 2.0",
@@ -279,7 +279,7 @@
   },
   "colheita-soja": {
     "arquivo": "assets/fotos/colheita-soja.jpg",
-    "local": "Rondonópolis, MT",
+    "local": "Colheita de soja · Rondonópolis, MT",
     "legenda": "Colheita de soja no cerrado de Mato Grosso.",
     "autor": "Roosevelt Pinheiro/ABr",
     "licenca": "CC BY 3.0 br",
@@ -287,7 +287,7 @@
   },
   "boiada-2": {
     "arquivo": "assets/fotos/boiada-2.jpg",
-    "local": "Brasil",
+    "local": "Pecuária bovina · Brasil",
     "legenda": "Boiada na estrada, no interior do Brasil.",
     "autor": "Carlos Scorzato",
     "licenca": "CC BY-SA 3.0",
@@ -295,7 +295,7 @@
   },
   "carajas-7": {
     "arquivo": "assets/fotos/carajas-7.jpg",
-    "local": "Pará",
+    "local": "Ferrovia de minério · Pará",
     "legenda": "Trem de minério na Estrada de Ferro Carajás.",
     "autor": "Fernando Santos Cunha Filho",
     "licenca": "CC BY 3.0",
@@ -303,7 +303,7 @@
   },
   "rio-sao-francisco": {
     "arquivo": "assets/fotos/rio-sao-francisco.jpg",
-    "local": "Xique-Xique, BA",
+    "local": "Rio São Francisco · Xique-Xique, BA",
     "legenda": "O rio São Francisco ao pôr do sol, em Xique-Xique.",
     "autor": "Webysther",
     "licenca": "CC BY-SA 4.0",
@@ -311,7 +311,7 @@
   },
   "salar-hombre": {
     "arquivo": "assets/fotos/salar-hombre.jpg",
-    "local": "Salar del Hombre Muerto, Argentina",
+    "local": "Extração de lítio · Salar del Hombre Muerto, Argentina",
     "legenda": "Piscinas de evaporação da mineração de lítio no Salar del Hombre Muerto.",
     "autor": "Coordenação-Geral de Observação da Terra/INPE",
     "licenca": "CC BY-SA 2.0",
@@ -319,7 +319,7 @@
   },
   "porto-navio": {
     "arquivo": "assets/fotos/porto-navio.jpg",
-    "local": "Suape, PE",
+    "local": "Porto de contêineres · Suape, PE",
     "legenda": "Navio de contêineres atracado no porto de Suape.",
     "autor": "Complexo Industrial Portuário de Suape",
     "licenca": "CC BY-SA 2.0",
@@ -327,7 +327,7 @@
   },
   "condutor": {
     "arquivo": "assets/fotos/condutor.jpg",
-    "local": "Ato do MAB",
+    "local": "Ato do MAB · Brasil",
     "legenda": "Artur Colito discursa em ato do MAB.",
     "autor": "MAB",
     "licenca": "acervo do movimento",

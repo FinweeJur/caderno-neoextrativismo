@@ -257,13 +257,13 @@ h2.titulo--secao { font-size: var(--t-secao); max-width: 18ch; }
 /* Laptop de 768 px de altura: sem centralizar, o título da prancha não some
    atrás da casca. */
 @media (max-height: 820px) { .tela--prancha { justify-content: flex-start; } }
-.prancha figure { margin: 0; display: grid; gap: 5px; align-content: start; }
+.prancha figure { margin: 0; display: grid; gap: 3px; align-content: start; }
 .prancha img {
   display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover;
   border-radius: 10px; border: 1px solid var(--cp-border);
   background: var(--cp-surface-2);
 }
-.prancha figcaption { font-size: var(--t-min); color: var(--cp-text-soft); line-height: 1.35; }
+.prancha figcaption { font-size: var(--t-min); color: var(--cp-text-soft); line-height: 1.25; }
 .prancha figcaption b { display: block; color: var(--cp-text); font-size: var(--t-min); font-weight: 700; }
 .prancha figcaption span { display: block; }
 .prancha figcaption span:last-child { color: color-mix(in srgb, var(--cp-text-soft) 82%, transparent); }

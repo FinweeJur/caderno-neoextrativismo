@@ -481,7 +481,7 @@ function telaSumario() {
     <h2 class="titulo sobe" style="--i:1">As quatro partes do caderno</h2>
     <p class="resumo sobe" style="--i:2">Cada parte abre com uma foto e o texto segue na ordem do arquivo. Toque para ir direto.</p>
     <ul class="sumario sobe" style="--i:3">${itens}</ul>
-    <p class="folha"><span><b>Atalho:</b> a tecla <b>S</b> volta para este sumário.</span><span>${esc(String(telas.length))} telas</span></p>
+    <p class="folha"><span><b>Atalho:</b> a tecla <b>S</b> volta para este sumário.</span><span>${esc(String(telas.length))} telas</span>${creditoFoto('atacama')}</p>
   </div>
 </section>`;
 }
@@ -564,7 +564,7 @@ function telaPrancha(t) {
     const f = FOTOS[chave];
     return `      <figure>
         <img src="${esc(f.arquivo)}" alt="${esc(f.legenda)}" loading="lazy" width="1700" height="1200" />
-        <figcaption><b>${esc(f.local)}</b><span>${esc(f.legenda)}</span><span>Foto: ${esc(f.autor)} / ${esc(f.licenca)}</span></figcaption>
+        <figcaption><b>${esc(f.local)}</b><span>Foto: ${esc(f.autor)} / ${esc(f.licenca)}</span></figcaption>
       </figure>`;
   }).join('\n');
   return `
