@@ -43,9 +43,10 @@ contraste — a escolha fica gravada no navegador.
 - **Repetições:** três passagens aparecem duas vezes no arquivo original
   (uma terminando em “(p. 30)”, outra em “(Svampa, 2019, p. 30)”); ficam uma vez.
 - **Imagens:** vêm do Wikimedia Commons e do acervo do MAB, são ilustrativas
-  do tema e estão creditadas no rodapé de cada tela e na última tela, que
-  reúne ficha técnica e lista de fotos. A legenda diz o tipo de empreendimento
-  ou produção e o lugar — por exemplo, “Mina de ferro · Brumadinho, MG”.
+  do tema e estão creditadas no alto de cada tela, logo abaixo da barra, e na
+  última tela, que reúne ficha técnica e lista de fotos. A legenda diz o tipo
+  de empreendimento ou produção e o lugar — por exemplo, “Mina de ferro ·
+  Brumadinho, MG”.
 - **Limite do arquivo:** o caderno da turma termina no capítulo 2. A apresentação
   termina ali também, sem completar o que não foi fichado.
 

@@ -412,7 +412,7 @@ function telaCapa() {
     <h1 class="titulo-capa sobe" style="--i:1">As fronteiras do neoextrativismo na América Latina</h1>
     <div class="capa-fio sobe" style="--i:2"></div>
     <p class="resumo sobe" style="--i:3">Conflitos socioambientais, giro ecoterritorial e novas dependências. Fichamento do livro de Maristella Svampa, trecho por trecho, com imagens de mineração, barragens, monocultura e petróleo na América Latina.</p>
-    <p class="capa-autoria sobe" style="--i:4"><b>Maristella Svampa</b> · tradução de Ligia Azevedo · São Paulo: Elefante, 2019<br />Leitura integral do caderno da turma, em ${trechos.length} trechos.<br />Condução: <b>Artur Colito</b> — MAB, PPGER-UFVJM/CAPES, RENAP, CNDH.</p>
+    <p class="capa-autoria sobe" style="--i:4"><b>Maristella Svampa</b> · tradução de Ligia Azevedo · São Paulo: Elefante, 2019<br />Leitura integral do caderno da turma.<br />Condução: <b>Artur Colito</b> — MAB, PPGER-UFVJM/CAPES, RENAP, CNDH.</p>
     <p class="folha sobe" style="--i:5"><span><b>Use as setas</b>, o teclado ou deslize o dedo.</span><span><b>${esc(SITE)}</b> · ${creditoFoto('chuquicamata')}</span></p>
   </div>
 </section>`;
@@ -434,6 +434,7 @@ function telaBiografia() {
       <li><b>Comissão Terra e Água</b> do Conselho Nacional de Direitos Humanos — <b>CNDH</b>.</li>
     </ul>
     <p class="resumo sobe" style="--i:4"><b>Professor da disciplina:</b> ${esc(PROFESSOR)} — currículo em <b>${esc(ACADEMIA)}</b></p>
+    <p class="resumo sobe" style="--i:5"><b>Material de apoio:</b> <a href="docs/resumo-de-aula-alunos.pdf" target="_blank" rel="noopener">resumo da aula (1 página)</a> · <a href="docs/roteiro-de-aula-professor.pdf" target="_blank" rel="noopener">roteiro do professor (1 página)</a></p>
     <p class="folha"><span><b>Contato:</b> artur.colito@ufvjm.edu.br · instagram.com/arturcolito</span><span><b>Slides:</b> ${esc(SITE)}</span>${creditoFoto('condutor')}</p>
   </div>
 </section>`;
@@ -481,7 +482,7 @@ function telaSumario() {
     <h2 class="titulo sobe" style="--i:1">As quatro partes do caderno</h2>
     <p class="resumo sobe" style="--i:2">Cada parte abre com uma foto e o texto segue na ordem do arquivo. Toque para ir direto.</p>
     <ul class="sumario sobe" style="--i:3">${itens}</ul>
-    <p class="folha"><span><b>Atalho:</b> a tecla <b>S</b> volta para este sumário.</span><span>${esc(String(telas.length))} telas</span>${creditoFoto('atacama')}</p>
+    <p class="folha"><span><b>Atalho:</b> a tecla <b>S</b> volta para este sumário.</span>${creditoFoto('atacama')}</p>
   </div>
 </section>`;
 }
@@ -593,29 +594,13 @@ function telaFim() {
 </section>`;
 }
 
-/* Perguntas geradoras: cada uma sai de uma tensão presente no próprio caderno. */
-const PERGUNTAS = [
-  'Se “+ extrativismo = − democracia”, o que uma comunidade perde quando um mega projeto é decidido sem consulta?',
-  'Quem financia a renda do superávit e quem paga a conta socioambiental nos territórios atingidos?',
-  'Qual a diferença entre uma barragem hidrelétrica, uma mina a céu aberto e uma monocultura — e o que todas têm em comum?',
-  'Território como morada ou como recurso natural: qual ideia de desenvolvimento sustenta essa transformação?',
-  'Diante da ideia de “extrativismo irresistível”, quais alternativas já existem nos próprios territórios?'
-];
-
+/* Tela de debate: só o título, para o debate começar da turma, não de uma
+   lista pronta. As perguntas ficam com quem conduz a aula. */
 function telaPerguntas() {
-  const itens = PERGUNTAS.map((p, i) => `
-      <li class="pergunta sobe" style="--i:${i + 2}">
-        <span class="pergunta__num">${String(i + 1).padStart(2, '0')}</span>
-        <span class="pergunta__texto">${esc(p)}</span>
-      </li>`).join('\n');
   return `
 <section class="tela tela--perguntas" aria-label="Perguntas geradoras para debate">
   <div class="miolo">
-    <p class="olho sobe" style="--i:0">Para debater</p>
-    <h2 class="titulo titulo--secao sobe" style="--i:1">PERGUNTAS GERADORAS PARA DEBATE</h2>
-    <ul class="perguntas">
-${itens}
-    </ul>
+    <h2 class="titulo titulo--secao sobe" style="--i:0">PERGUNTAS GERADORAS PARA DEBATE</h2>
     <p class="folha"><span><b>Svampa (2019)</b> · caderno PPGER 2026.2</span><span>${esc(SITE)}</span></p>
   </div>
 </section>`;
@@ -643,15 +628,27 @@ function telaCreditos() {
       <li><b>Design:</b> <span>design system do Controle Popular e da proposta do site da RENAP (MIT): tokens <code>--cp-*</code>, Clash Display e General Sans, raia de bioma e casca de navegação.</span></li>
       <li><b>Feitura com IA:</b> <span>fichamento e revisão manual. Slide e resumo de aula feitos com inteligência artificial - IA através do programa OpenCode com modelos Deepseek 4.1 Flash e Maritaca S5.</span></li>
       <li><b>Código:</b> <span>HTML, CSS e JavaScript sem dependência externa; fonte do caderno e gerador no repositório.</span></li>
+      <li><b>Material de apoio:</b> <span><a href="docs/resumo-de-aula-alunos.pdf" target="_blank" rel="noopener">resumo da aula, uma página</a> · <a href="docs/roteiro-de-aula-professor.pdf" target="_blank" rel="noopener">roteiro do professor, uma página</a></span></li>
     </ul>
     <hr class="fio" />
     <p class="olho sobe" style="--i:3">Fotografias</p>
     <h3 class="subtitulo sobe" style="--i:4">De onde vem cada imagem</h3>
     <p class="resumo sobe" style="--i:5">As ${Object.keys(FOTOS).length} fotos do caderno, com autor, licença e link em cada linha; as do MAB são cedidas.</p>
     <ul class="creditos-fotos sobe" style="--i:6">${itens}</ul>
-    <p class="folha"><span><b>Svampa (2019)</b> · caderno PPGER 2026.2</span><span>${telas.length} telas · ${trechos.length} trechos</span></p>
+    <p class="folha"><span><b>Svampa (2019)</b> · caderno PPGER 2026.2</span></p>
   </div>
 </section>`;
+}
+
+/* A legenda da foto sai do rodapé e sobe para o alto da tela, logo abaixo da
+   barra de navegação: o rodapé fica só com a fonte e a página. */
+function sobeCredito(html) {
+  const achado = html.match(/<span class="credito-foto">([\s\S]*?)<\/span>/);
+  if (!achado) return html;
+  const limpo = html
+    .replace(/\s*—\s*<span class="credito-foto">[\s\S]*?<\/span>/, '')
+    .replace(/<span class="credito-foto">[\s\S]*?<\/span>/, '');
+  return limpo.replace(/(<section class="[^"]*"[^>]*>)/, `$1\n  <p class="credito-topo">${achado[1]}</p>`);
 }
 
 const CORPO = telas.map(t => {
@@ -668,7 +665,7 @@ const CORPO = telas.map(t => {
     case 'creditos': return telaCreditos();
     default: return '';
   }
-}).join('\n');
+}).map(sobeCredito).join('\n');
 
 const HTML = `<!doctype html>
 <html lang="pt-BR" data-theme="cerrado">
@@ -732,7 +729,6 @@ ${CORPO}
     <button type="button" id="nav-proxima" aria-label="Próxima tela">→</button>
   </span>
   <span class="vao"></span>
-  <span class="rodape-nav__conta">${trechos.length} trechos · ${telas.length} telas</span>
 </footer>
 
 <script src="assets/js/deck.js"></script>

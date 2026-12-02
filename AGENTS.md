@@ -22,6 +22,8 @@ Regras específicas desta apresentação. As globais valem igualmente.
 - **A legenda diz o que é:** tipo de empreendimento ou produção + lugar, como
   “Mina de ferro · Brumadinho, MG” ou “Monocultura de eucalipto · Aracruz, ES”.
   Só o nome da cidade não basta.
+- **O crédito da foto fica no alto:** logo abaixo da barra, alinhado à direita
+  da coluna de texto. O rodapé guarda só a fonte (`Svampa (2019)`) e a página.
 
 ## Verificação obrigatória antes de entregar
 
