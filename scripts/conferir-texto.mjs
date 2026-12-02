@@ -4,6 +4,8 @@
    Lê o .txt original e o index.html gerado. Confere, linha por linha, se o
    texto aparece inteiro no HTML, comparando só letras e números (ignora a
    pontuação, as etiquetas que o deck insere e a diferença de fim de frase).
+   Os parágrafos que a edição de aula deixa de fora (`scripts/cortes.mjs`)
+   saem dos dois lados antes da comparação.
 
    A conferência é por linha, e não por parágrafo, de propósito: o gerador
    junta linhas em um parágrafo só, e assim cada linha continua contígua no
@@ -15,6 +17,7 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 import fs from 'node:fs';
 import path from 'node:path';
+import { cortado } from './cortes.mjs';
 
 const RAIZ = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const txt = fs.readFileSync(path.join(RAIZ, 'dados', 'caderno.txt'), 'utf8');
@@ -44,7 +47,13 @@ const semChamadas = s => s.replace(/\s*\(([^()]*)\)/g, (todo, dentro) => ehChama
 
 const deck = soLetras(limpo);
 
-const linhas = txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+const linhas = txt
+  .split(/\r?\n\s*\r?\n/)
+  .filter(p => !cortado(p))
+  .join('\n')
+  .split(/\r?\n/)
+  .map(l => l.trim())
+  .filter(Boolean);
 
 /* O bloco de referência é ficha bibliográfica, não trecho de tela; a
    referência aparece na tela 2 e a citação no corpo do texto. */

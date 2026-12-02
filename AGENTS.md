@@ -4,9 +4,12 @@ Regras específicas desta apresentação. As globais valem igualmente.
 
 ## Conteúdo
 
-- **O texto é intocável.** Os trechos vêm de `dados/caderno.txt` e devem sair
-  na íntegra: nenhuma frase reescrita, resumida ou corrigida. Alterou o
-  `.txt`? Rode a conferência.
+- **O texto é intocável — no que é publicado.** Os trechos vêm de
+  `dados/caderno.txt` e saem literais: nenhuma frase reescrita, resumida ou
+  corrigida. A **edição de aula** deixa parágrafos de fora, e eles estão
+  listados em `scripts/cortes.mjs`; o gerador e a conferência pulam essa
+  lista. Devolver um parágrafo é apagar a linha correspondente. O `.txt`
+  original nunca é alterado.
 - **De um a cinco trechos por tela**, sempre cortando entre parágrafos. O
   número depende da altura dos cartões: parágrafos curtos rendem cinco na
   mesma tela; longos, um ou dois.
@@ -45,8 +48,7 @@ E no navegador, em 390 px e em 700×520:
 - `assets/css/deck.css` usa os tokens `--cp-*` de `temas/temas.css`, iguais aos
   do portal Controle Popular e da proposta da RENAP.
 - Telas: capa → biografia → prancha de abertura → sumário → quatro partes
-  → prancha de fecho → fim → perguntas → referência → créditos com a lista
-  de fotos.
+  → perguntas → referência → créditos com a lista de fotos.
 - Cada foto de fundo aparece **uma vez só** no caderno: o gerador registra as
   chaves usadas e para com erro se uma imagem fosse repetir. As listas de
   `SECOES` têm exatamente o número de telas de cada parte.

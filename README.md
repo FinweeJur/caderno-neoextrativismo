@@ -32,8 +32,10 @@ contraste — a escolha fica gravada no navegador.
 
 ## Regras desta edição
 
-- **O caderno aparece na íntegra.** Nenhum parágrafo foi cortado, resumido ou
-  reescrito — inclusive grafias e pontuação originais. A conferência roda assim:
+- **O caderno aparece trecho por trecho.** Nada é resumido nem reescrito —
+  inclusive grafias e pontuação originais. Esta edição de aula deixa oito
+  parágrafos de fora, listados em `scripts/cortes.mjs`; o arquivo da turma
+  segue completo em `dados/caderno.txt`. A conferência roda assim:
   `node scripts/conferir-texto.mjs`.
 - **De um a cinco trechos por tela**, sempre com corte entre parágrafos. O
   gerador mede os cartões e só fecha a tela quando o próximo não cabe.

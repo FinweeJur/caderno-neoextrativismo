@@ -2,15 +2,18 @@
    GERADOR DO DECK — lê o caderno .txt e escreve o index.html
 
    Por que gerar em vez de escrever à mão: o caderno tem 90 parágrafos e a
-   regra é publicá-los na íntegra, de um a cinco por tela. O gerador garante
-   que nenhuma frase se perca, que o corte entre telas seja só entre parágrafos
-   e que o mesmo trecho não apareça duas vezes (o arquivo repete três).
+   regra é publicá-los de um a cinco por tela, sem reescrever nada. O gerador
+   garante que nenhuma frase se perca, que o corte entre telas seja só entre
+   parágrafos e que o mesmo trecho não apareça duas vezes (o arquivo repete
+   três). Nesta edição de aula, os parágrafos listados em `scripts/cortes.mjs`
+   ficam de fora por decisão do dono; o arquivo original não muda.
 
    Uso:  node scripts/gerar-deck.mjs "caminho/do/caderno.txt"
    Saída: index.html na raiz do projeto.
    ═══════════════════════════════════════════════════════════════════════════ */
 import fs from 'node:fs';
 import path from 'node:path';
+import { cortado } from './cortes.mjs';
 
 const RAIZ = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const ORIGEM = process.argv[2] || path.join(RAIZ, 'dados', 'caderno.txt');
@@ -24,7 +27,7 @@ const FOTOS = JSON.parse(fs.readFileSync(path.join(RAIZ, 'dados', 'fotos.json'),
 const LIMITE_CHARS = 1300;   // parágrafo acima disso é dividido entre telas
 const MAX_TRECHOS = 5;
 const ALTURA_MAX_CARDS = 660;
-const ALTURA_RUBRICA = 40;
+const ALTURA_RUBRICA = 52;
 const LINHA_PX = 27;
 const CHARS_LINHA = 70;
 const PAD_CARTAO = 24;
@@ -92,10 +95,13 @@ while (blocos.length && blocos[0].tipo === 'p') meta.push(blocos.shift().texto);
 const referencia = (meta.find(t => /^Referência:/i.test(t)) || '').replace(/^Referência:\s*/i, '');
 const citacao = (meta.join(' ').match(/\(\s*SVAMPA[^)]*\)/i) || ['(SVAMPA, 2019)'])[0];
 
-/* Rede de segurança: se um parágrafo inteiro repetir o anterior, ele sai. */
+/* Rede de segurança: se um parágrafo inteiro repetir o anterior, ele sai.
+   Os parágrafos desta edição de aula saem antes, por lista declarada. */
 const limpos = [];
 let ultimo = '';
+let cortados = 0;
 for (const b of blocos) {
+  if (cortado(b.texto)) { cortados++; ultimo = ''; continue; }
   if (b.tipo === 'p') {
     if (b.texto.length > 120 && inicio(b.texto) === inicio(ultimo)) {
       repetidos++;
@@ -324,8 +330,9 @@ for (const b of pedaços) {
 }
 fechaTrechos();
 
-/* Duas pranchas: a primeira reúne as oito cenas que definem o modelo; a
-   segunda fecha a leitura, antes das perguntas. Antes eram três telas. */
+/* Uma prancha: as oito cenas que definem o modelo, logo depois da ficha de
+   quem conduz. A antiga prancha de fecho e a tela "O caderno para aqui"
+   saíram na edição de aula. */
 const PRANCHAS = {
   'prancha-1': {
     olho: 'Oito cenas',
@@ -333,17 +340,9 @@ const PRANCHAS = {
     resumo: 'Mina, carvão, rejeitos, monocultura, soja, refinaria e porto: as cenas que o livro reúne sob o nome de neoextrativismo. Fotos ilustrativas de acervos livres.',
     fotos: ['chuquicamata', 'cerrejon', 'brumadinho-aerea', 'eucalipto-es',
             'colheita-soja', 'eucalipto-estrada', 'reduc', 'porto-santos']
-  },
-  'prancha-3': {
-    olho: 'Territórios',
-    titulo: 'Territórios onde isso acontece',
-    resumo: 'A usina na Amazônia, a cidade escavada pelo minério, a lama do desastre e a cidade-enclave da mina.',
-    fotos: ['belo-monte', 'cerro-de-pasco', 'brumadinho-lama', 'sewell']
   }
 };
 
-telas.push({ tipo: 'prancha', chave: 'prancha-3' });
-telas.push({ tipo: 'fim' });
 telas.push({ tipo: 'perguntas' });
 /* Referência e modo de leitura saem da abertura e viram apêndice, junto dos
    créditos. */
@@ -412,7 +411,7 @@ function telaCapa() {
     <h1 class="titulo-capa sobe" style="--i:1">As fronteiras do neoextrativismo na América Latina</h1>
     <div class="capa-fio sobe" style="--i:2"></div>
     <p class="resumo sobe" style="--i:3">Conflitos socioambientais, giro ecoterritorial e novas dependências. Fichamento do livro de Maristella Svampa, trecho por trecho, com imagens de mineração, barragens, monocultura e petróleo na América Latina.</p>
-    <p class="capa-autoria sobe" style="--i:4"><b>Maristella Svampa</b> · tradução de Ligia Azevedo · São Paulo: Elefante, 2019<br />Leitura integral do caderno da turma.<br />Condução: <b>Artur Colito</b> — MAB, PPGER-UFVJM/CAPES, RENAP, CNDH.</p>
+    <p class="capa-autoria sobe" style="--i:4"><b>Maristella Svampa</b> · tradução de Ligia Azevedo · São Paulo: Elefante, 2019<br />Edição de aula do caderno da turma.<br />Condução: <b>Artur Colito</b> — MAB, PPGER-UFVJM/CAPES, RENAP, CNDH.</p>
     <p class="folha sobe" style="--i:5"><span><b>Use as setas</b>, o teclado ou deslize o dedo.</span><span><b>${esc(SITE)}</b> · ${creditoFoto('chuquicamata')}</span></p>
   </div>
 </section>`;
@@ -457,7 +456,8 @@ function telaReferencia() {
     <p class="resumo sobe" style="--i:4"><b>${esc(DISCIPLINA)}</b><br />Professor: ${esc(PROFESSOR)} — <b>${esc(ACADEMIA)}</b></p>
     <hr class="fio" />
     <ul class="ficha ficha--junta sobe" style="--i:5">
-      <li><b>Nada foi reescrito.</b> <span>Os trechos são a transcrição do arquivo da turma, inclusive a grafia e a pontuação originais.</span></li>
+      <li><b>Nada foi reescrito.</b> <span>Os trechos publicados são a transcrição do arquivo da turma, inclusive a grafia e a pontuação originais.</span></li>
+      <li><b>Edição de aula.</b> <span>${cortados} parágrafos ficam de fora; a lista está na ficha técnica.</span></li>
       <li><b>De um a cinco trechos por tela.</b> <span>O número depende do tamanho dos parágrafos; o corte acontece sempre entre parágrafos, nunca no meio de uma frase.</span></li>
       <li><b>${repetidos} passagens repetidas</b> <span>no próprio arquivo aparecem uma vez só. A ficha técnica registra quais.</span></li>
       <li><b>As fotos são ilustrativas</b> <span>do tema: mineração, barragens, monoculturas, queimadas, ferrovias e portos; lítio no Chile e na Argentina; rejeitos em Minas Gerais. Vêm do Wikimedia Commons ou do acervo do <b>MAB</b>, com autor e licença em cada tela.</span></li>
@@ -581,19 +581,6 @@ ${figuras}
 </section>`;
 }
 
-function telaFim() {
-  return `
-<section class="tela tela--secao" data-foto="rio-sao-francisco" aria-label="Fim do caderno">
-  <div class="miolo estreito">
-    <p class="olho sobe" style="--i:0">Fim do arquivo</p>
-    <h2 class="titulo sobe" style="--i:1">O caderno para aqui</h2>
-    <p class="resumo sobe" style="--i:2">O fichamento da turma termina no capítulo 2, na fase dos grandes projetos e das resistências. Os capítulos 3, 4 e 5 são anunciados na introdução, mas não estão neste arquivo — e por isso não estão aqui.</p>
-    <p class="resumo sobe" style="--i:3"><b>O que fica:</b> um conceito que liga escala, território e democracia; e a conta que o modelo transfere para quem vive onde ele chega.</p>
-    ${folha(creditoFoto('rio-sao-francisco'))}
-  </div>
-</section>`;
-}
-
 /* Tela de debate: só o título, para o debate começar da turma, não de uma
    lista pronta. As perguntas ficam com quem conduz a aula. */
 function telaPerguntas() {
@@ -623,6 +610,7 @@ function telaCreditos() {
     <h2 class="titulo sobe" style="--i:1">Créditos e notas de edição</h2>
     <ul class="ficha sobe" style="--i:2">
       <li><b>Texto:</b> <span>“Caderno Coletivo Turma PPGER 2026_2”, fichamento de <i>As fronteiras do neoextrativismo na América Latina</i>, de Maristella Svampa (Elefante, 2019). Transcrição do arquivo da turma; as chamadas de citação saíram do corpo dos trechos e a página aparece no rodapé de cada tela.</span></li>
+      <li><b>Edição de aula:</b> <span>${cortados} parágrafos do arquivo ficam de fora, por decisão de quem conduz a aula, para o fichamento caber em ${telas.length} telas. Nenhum trecho publicado foi reescrito; o arquivo completo está no repositório.</span></li>
       <li><b>Repetições:</b> <span>${repetidos} passagens apareciam duas vezes no arquivo (uma com “(p. 30)”, outra com “(Svampa, 2019, p. 30)”) e foram exibidas uma vez.</span></li>
       <li><b>Imagens:</b> <span>fotos ilustrativas do tema, de duas origens: o acervo livre do Wikimedia Commons (autor, licença e link em cada tela e na lista abaixo) e o acervo do <b>MAB — Movimento dos Atingidos por Barragens</b>, cedido para esta apresentação e usado nas partes sobre conflitos, resistências e movimentos sociais.</span></li>
       <li><b>Design:</b> <span>design system do Controle Popular e da proposta do site da RENAP (MIT): tokens <code>--cp-*</code>, Clash Display e General Sans, raia de bioma e casca de navegação.</span></li>
@@ -660,7 +648,6 @@ const CORPO = telas.map(t => {
     case 'secao': return telaSecao(t);
     case 'trechos': return telaTrechos(t);
     case 'prancha': return telaPrancha(t);
-    case 'fim': return telaFim();
     case 'perguntas': return telaPerguntas();
     case 'creditos': return telaCreditos();
     default: return '';

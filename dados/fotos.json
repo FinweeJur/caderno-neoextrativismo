@@ -112,15 +112,6 @@
     "pagina": "",
     "credito": "Foto: Acervo MAB — Movimento dos Atingidos por Barragens"
   },
-  "mab-itinga": {
-    "arquivo": "assets/fotos/mab-itinga.jpg",
-    "local": "Atividade de base do MAB · Brasil",
-    "legenda": "Registro de atividade de base do movimento.",
-    "autor": "MAB",
-    "licenca": "acervo do movimento",
-    "pagina": "",
-    "credito": "Foto: Acervo MAB — Movimento dos Atingidos por Barragens"
-  },
   "mab-vista-aerea-1": {
     "arquivo": "assets/fotos/mab-vista-aerea-1.jpg",
     "local": "Área atingida por barragem · Brasil",
@@ -143,15 +134,6 @@
     "arquivo": "assets/fotos/mab-assembleia.jpg",
     "local": "Assembleia do MAB · Brasil",
     "legenda": "Reunião de atingidos e atingidas por barragens.",
-    "autor": "MAB",
-    "licenca": "acervo do movimento",
-    "pagina": "",
-    "credito": "Foto: Acervo MAB — Movimento dos Atingidos por Barragens"
-  },
-  "mab-atingidos": {
-    "arquivo": "assets/fotos/mab-atingidos.jpg",
-    "local": "Atingidos por barragens · Brasil",
-    "legenda": "Atingidos e atingidas em atividade do MAB.",
     "autor": "MAB",
     "licenca": "acervo do movimento",
     "pagina": "",
@@ -237,14 +219,6 @@
     "licenca": "CC BY 2.0",
     "pagina": "https://commons.wikimedia.org/wiki/File:Desmatamento_e_Queimdas_2020_(50223713028).jpg"
   },
-  "queimada-2": {
-    "arquivo": "assets/fotos/queimada-2.jpg",
-    "local": "Queimada · Amazônia",
-    "legenda": "Fumaça de queimada sobre a floresta amazônica.",
-    "autor": "Amazônia Real from Manaus AM, Brasil",
-    "licenca": "CC BY 2.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Desmatamento_e_Queimdas_2020_(50223721263).jpg"
-  },
   "eucalipto-itabira": {
     "arquivo": "assets/fotos/eucalipto-itabira.jpg",
     "local": "Monocultura de eucalipto · Itabira, MG",
@@ -260,14 +234,6 @@
     "autor": "Carlos A. Revelo",
     "licenca": "CC BY-SA 3.0",
     "pagina": "https://commons.wikimedia.org/wiki/File:Transportando_carb%C3%B3n_de_la_mina_del_Cerrej%C3%B3n_-_panoramio.jpg"
-  },
-  "cana-mata": {
-    "arquivo": "assets/fotos/cana-mata.jpg",
-    "local": "Monocultura de cana-de-açúcar · Brasil",
-    "legenda": "Canavial com mata ao fundo.",
-    "autor": "Tarciso Leão",
-    "licenca": "CC BY 2.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Mata_Atl%C3%A2ntica_em_usina_de_cana-de-a%C3%A7%C3%BAcar.jpg"
   },
   "salar-satelite": {
     "arquivo": "assets/fotos/salar-satelite.jpg",
@@ -292,22 +258,6 @@
     "autor": "Carlos Scorzato",
     "licenca": "CC BY-SA 3.0",
     "pagina": "https://commons.wikimedia.org/wiki/File:Boiada.JPG"
-  },
-  "carajas-7": {
-    "arquivo": "assets/fotos/carajas-7.jpg",
-    "local": "Ferrovia de minério · Pará",
-    "legenda": "Trem de minério na Estrada de Ferro Carajás.",
-    "autor": "Fernando Santos Cunha Filho",
-    "licenca": "CC BY 3.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Estrada_de_Ferro_Carajas_7.jpg"
-  },
-  "rio-sao-francisco": {
-    "arquivo": "assets/fotos/rio-sao-francisco.jpg",
-    "local": "Rio São Francisco · Xique-Xique, BA",
-    "legenda": "O rio São Francisco ao pôr do sol, em Xique-Xique.",
-    "autor": "Webysther",
-    "licenca": "CC BY-SA 4.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Webysther_20150906183737_-_Rio_S%C3%A3o_Francisco,_Xique-xique_-_Bahia.jpg"
   },
   "salar-hombre": {
     "arquivo": "assets/fotos/salar-hombre.jpg",

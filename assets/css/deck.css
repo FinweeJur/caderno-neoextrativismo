@@ -170,7 +170,7 @@ h2.titulo--secao { font-size: var(--t-secao); max-width: 18ch; }
   margin: 0 0 var(--e4);
   padding: 2px 0 2px var(--e3);
   border-left: 3px solid color-mix(in srgb, var(--cp-primary) 70%, transparent);
-  font-size: var(--t-peq); font-weight: 600; line-height: 1.5;
+  font-size: var(--t-corpo); font-weight: 600; line-height: 1.45;
   color: var(--cp-text);
   max-width: 62ch;
 }
@@ -332,8 +332,9 @@ h2.titulo--secao { font-size: var(--t-secao); max-width: 18ch; }
 
 /* Apêndice: referência e créditos usam a mesma lista, com respiro menor. */
 .ficha--junta { gap: var(--e2); margin-top: var(--e3); }
-.tela--referencia .ficha--junta { gap: 5px; }
+.tela--referencia .ficha--junta { gap: 4px; }
 .tela--referencia .ficha--junta li { line-height: 1.45; }
+.tela--referencia .fio { margin: var(--e3) 0 var(--e2); }
 .fio {
   height: 0; border: 0;
   border-top: 1px solid color-mix(in srgb, var(--cp-border) 80%, transparent);
