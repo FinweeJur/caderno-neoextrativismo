@@ -12,10 +12,10 @@
 
 export const CORTES = [
   /* Tela 12 — só anunciavam os capítulos 2 a 5, que o caderno não traz. */
-  'O Cáp. 2 trata sobre conflitos socioambientais',
+  'O Cap. 2 trata sobre conflitos socioambientais',
   'Já o Cap. 3 fala de complexidades',
-  'Por sua vez, o cáp. adentra na nova fase',
-  'Por fim, o Cáp. 5 aborda o contexto geopolítico',
+  'Por sua vez, o cap. adentra na nova fase',
+  'Por fim, o Cap. 5 aborda o contexto geopolítico',
   /* Telas de um cartão só, com ideia repetida em outra tela. */
   'Henri Lefebvre diz sobre dialética do capital',
   'Trata das diferentes escalas e histórico do neoextrativismo',
